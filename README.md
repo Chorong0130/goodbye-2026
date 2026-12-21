@@ -6,7 +6,7 @@
 
 - 프론트엔드: 외부 라이브러리 없는 **단일 HTML 파일** (HTML + CSS + Vanilla JS + Canvas/SVG) + **PWA**(manifest·Service Worker·아이콘)
 - 백엔드: **Python 표준 라이브러리** 기반 경량 HTTP 서버 + `cryptography` 기반 **Web Push(VAPID, RFC 8291 / RFC 8292)** 발송
-- 배포 형태: 정적 프론트엔드(Cloudflare Pages `https://goodbye2026-2027.pages.dev`) + 자체 서버의 API(Cloudflare Quick Tunnel)
+- 배포 형태: 정적 프론트엔드(Cloudflare Pages `https://goodbye-2026.pages.dev`) + 자체 서버의 API(Cloudflare Quick Tunnel)
 
 ---
 
@@ -65,14 +65,14 @@ daejin-2027/
 - Web Push 발송에는 `cryptography` 패키지가 필요합니다. (Raspberry Pi OS 등에서는 `python3-cryptography` 또는 `pip install cryptography`)
   없으면 서버는 그대로 동작하되 `GET /api/xmas/push/key`가 `503`을 돌려주고 알림 기능만 꺼집니다.
 - VAPID 키쌍은 첫 실행 때 `data/vapid_keys.json`에 **0600 권한**으로 1회 생성·보관됩니다.
-  - `VAPID_SUBJECT`는 제네릭 `mailto:noreply@goodbye2026-2027.pages.dev`를 사용합니다.
+  - `VAPID_SUBJECT`는 제네릭 `mailto:noreply@goodbye-2026.pages.dev`를 사용합니다.
   - 이 파일을 잃어버리면 기존 구독이 모두 무효가 되므로 백업해 두세요. (저장소에 커밋 금지!)
 - VAPID JWT는 **ES256**(P-256, 64바이트 raw `R||S` 서명)이며 `Authorization: vapid t=<jwt>, k=<공개키>` 헤더로 보냅니다.
 - 페이로드는 **RFC 8291 `aes128gcm`** 단일 레코드로 암호화합니다(ECDH P-256 + HKDF-SHA256 + AES-128-GCM).
 - 알림 내용:
   - 제목: `🎆 새 메시지가 도착했어요!`
   - 본문: `누군가 내 2026·2027 타임캡슐에 한마디를 남겼어요 (현재 N개) · 1월 1일 0시에 열려요!`
-  - 클릭: `https://goodbye2026-2027.pages.dev/?t=<treeId>` (이미 열린 탭이 있으면 그 탭으로 이동)
+  - 클릭: `https://goodbye-2026.pages.dev/?t=<treeId>` (이미 열린 탭이 있으면 그 탭으로 이동)
   - **1월 1일 이전에는 한마디 본문을 절대 포함하지 않습니다.**
 - 발송 결과가 `404`/`410`인 구독은 만료된 것으로 보고 `data/xmas_push.json`에서 자동 삭제합니다.
 
@@ -109,7 +109,7 @@ python3 xmas_server.py
 ### 2) 프론트엔드를 Cloudflare Pages로 배포할 때
 
 1. `frontend/` 폴더의 6개 파일(`index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`)을
-   Cloudflare Pages 프로젝트(예: `goodbye2026-2027` → `https://goodbye2026-2027.pages.dev`)에 Direct Upload 합니다.
+   Cloudflare Pages 프로젝트(예: `goodbye-2026` → `https://goodbye-2026.pages.dev`)에 Direct Upload 합니다.
    (폴더를 zip으로 묶어 업로드할 수도 있습니다. zip 안에 파일이 루트에 바로 오도록 묶으세요.)
 2. 파일 안의 `PAGES_API_ORIGIN` 값을 **본인 백엔드가 노출된 터널 주소**로 바꿉니다.
 
@@ -119,7 +119,7 @@ python3 xmas_server.py
    ```
 
 3. 다른 오리진에서 프론트를 열어도 API가 호출되도록, 백엔드 `xmas_server.py`의 `ALLOWED_ORIGINS`에
-   실제 프론트 오리진을 추가하세요. (예: `"https://goodbye2026-2027.pages.dev"` — 기본값으로 들어 있습니다.)
+   실제 프론트 오리진을 추가하세요. (예: `"https://goodbye-2026.pages.dev"` — 기본값으로 들어 있습니다.)
 4. 푸시 알림 클릭 주소(`PUSH_CLICK_BASE`)와 `VAPID_SUBJECT`도 사용하는 도메인에 맞춰 주세요.
 
 ### 3) 라즈베리파이(또는 상시 켜 두는 리눅스 서버)에서 실행할 때
@@ -222,7 +222,7 @@ sudo systemctl enable --now xmas-server.service xmas-tunnel.service
   IP는 `CF-Connecting-IP`(없으면 `X-Forwarded-For`/소켓 주소)에서 읽어 메모리 내 제한 용도로만 쓰고 저장하지 않습니다.
 - **용량 상한**: 사용자 300명, 타임캡슐 300개, 타임캡슐당 한마디 200개, 전체 2,000개, 제보 200건, 요청 본문 16KB.
 - **입력 검증**: 아이디·타임캡슐 ID·모양·색상은 허용 목록(정규식·상수 집합)으로 검사하고, 제어문자를 제거한 뒤 길이를 제한합니다.
-- **CORS**: `ALLOWED_ORIGINS`에 명시된 오리진(기본 `https://goodbye2026-2027.pages.dev`)에만 허용 헤더를 붙입니다.
+- **CORS**: `ALLOWED_ORIGINS`에 명시된 오리진(기본 `https://goodbye-2026.pages.dev`)에만 허용 헤더를 붙입니다.
 - **보안 헤더**: CSP(`default-src 'self'; script-src 'self' 'unsafe-inline'; ...; frame-ancestors 'none'`),
   `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`.
   Service Worker는 `/api/` 요청과 교차 출처 요청을 캐시하지 않습니다.
@@ -238,9 +238,9 @@ sudo systemctl enable --now xmas-server.service xmas-tunnel.service
 | 환경 변수 | `XMAS_PORT` | `8788` — 서버가 바인딩할 로컬 포트 |
 | `backend/xmas_server.py` | `UNLOCK_AT` / `UNLOCK_AT_ISO` | `2027-01-01 00:00:00 KST` — 타임캡슐 공개 시각 |
 | `backend/xmas_server.py` | `ORNAMENTS` / `COLORS` | 별빛 모양 8종 / 색상 8종 |
-| `backend/xmas_server.py` | `ALLOWED_ORIGINS` | CORS 허용 오리진 목록 (기본 `https://goodbye2026-2027.pages.dev`) |
-| `backend/xmas_server.py` | `VAPID_SUBJECT` | `mailto:noreply@goodbye2026-2027.pages.dev` |
-| `backend/xmas_server.py` | `PUSH_CLICK_BASE` | `https://goodbye2026-2027.pages.dev/?t=` — 알림 클릭 시 이동 주소 |
+| `backend/xmas_server.py` | `ALLOWED_ORIGINS` | CORS 허용 오리진 목록 (기본 `https://goodbye-2026.pages.dev`) |
+| `backend/xmas_server.py` | `VAPID_SUBJECT` | `mailto:noreply@goodbye-2026.pages.dev` |
+| `backend/xmas_server.py` | `PUSH_CLICK_BASE` | `https://goodbye-2026.pages.dev/?t=` — 알림 클릭 시 이동 주소 |
 | `backend/xmas_server.py` | `PUSH_TITLE` / `PUSH_BODY_FMT` | `🎆 새 메시지가 도착했어요!` / `누군가 내 2026·2027 타임캡슐에 한마디를 남겼어요 (현재 {count}개) · 1월 1일 0시에 열려요!` |
 | `backend/xmas_server.py` | `MAX_USERS` / `MAX_TREES` / `MAX_TREE_ITEMS` / `MAX_TOTAL_ITEMS` / `MAX_FEEDBACK` | `300` / `300` / `200` / `2000` / `200` |
 | `backend/xmas_server.py` | `MAX_PUSH_SUBS_PER_TREE` / `PUSH_TTL` | `10`대 / `86400`초(24시간) |
