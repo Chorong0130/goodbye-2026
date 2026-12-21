@@ -1,0 +1,2418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1420">
+<meta name="description" content="대진대 크리스마스 덕담 트리 — 12월 25일 0시에 열리는 나만의 덕담 트리. 친구들이 무가입으로 덕담 장식을 달아 줄 수 있어요!">
+<title>대진대 크리스마스 덕담 트리 🎄</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg-0:#0b1420;
+    --bg-1:#132638;
+    --ink:#f3f7fc;
+    --muted:#9fb4cc;
+    --gold:#f6c453;
+    --gold-soft:#ffe08a;
+    --green:#3ddc97;
+    --line:rgba(255,255,255,.12);
+    --card:rgba(17,32,50,.86);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    min-height:100dvh;
+    background:linear-gradient(180deg,#0b1420 0%,#0f1e30 45%,#132638 100%) fixed;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 7% 11%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(1.2px 1.2px at 19% 24%, rgba(255,255,255,.75), transparent 60%),
+      radial-gradient(1.6px 1.6px at 31% 8%, rgba(255,246,214,.9), transparent 60%),
+      radial-gradient(1.1px 1.1px at 44% 17%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1.4px 1.4px at 58% 6%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(1.2px 1.2px at 69% 20%, rgba(255,246,214,.8), transparent 60%),
+      radial-gradient(1.6px 1.6px at 82% 10%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(1.1px 1.1px at 93% 27%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1.3px 1.3px at 12% 46%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.2px 1.2px at 88% 52%, rgba(255,255,255,.65), transparent 60%),
+      radial-gradient(1.4px 1.4px at 26% 72%, rgba(255,246,214,.55), transparent 60%),
+      radial-gradient(1.2px 1.2px at 76% 78%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1.3px 1.3px at 50% 40%, rgba(255,255,255,.45), transparent 60%);
+    background-repeat:no-repeat;
+    animation:starTwinkle 5.5s ease-in-out infinite alternate;
+  }
+  @keyframes starTwinkle{from{opacity:.5}to{opacity:1}}
+
+  .glow{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;opacity:.35}
+  .glow-a{width:340px;height:340px;background:#1f6b4a;top:-130px;right:-110px}
+  .glow-b{width:300px;height:300px;background:#27406e;bottom:-150px;left:-110px}
+
+  #snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+  .app{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:0 20px 46px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding-top:34px}
+  .eyebrow{margin:0 0 8px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);opacity:.92;font-weight:700}
+  h1{margin:0;font-size:clamp(23px,5.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.28;text-shadow:0 0 26px rgba(246,196,83,.25);word-break:keep-all}
+  .sub{margin:10px auto 0;max-width:440px;color:var(--muted);font-size:14px;line-height:1.65;word-break:keep-all}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;color:#dbe8f6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .pill .pill-label{color:var(--muted);font-size:12px}
+  .countdown strong{color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:.02em;font-weight:700}
+  .countdown.open strong{color:var(--green)}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(61,220,151,.9)}
+  .badge strong{color:#fff}
+
+  /* ---------- tree bar ---------- */
+  .treebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .tree-chip{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#dbe8f6;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer;font-family:inherit;line-height:1.2;transition:background .15s,border-color .15s}
+  .tree-chip:hover{background:rgba(255,255,255,.13)}
+  .tree-chip.active{border-color:var(--gold);color:#ffe9a8}
+  .tree-chip.create{background:rgba(61,220,151,.14);border-color:rgba(61,220,151,.5);color:#d9fff0}
+  .tree-chip.create:hover{background:rgba(61,220,151,.24)}
+
+  /* ---------- welcome card / not found ---------- */
+  .mine-card{margin:18px auto 0;max-width:520px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(246,196,83,.16),rgba(61,220,151,.12));border:1px solid rgba(246,196,83,.45);text-align:center}
+  .mine-card h2{margin:0 0 6px;font-size:16px;font-weight:800;color:#fff3d6}
+  .mine-card p{margin:0 0 12px;font-size:12.5px;color:#c2d5e8;line-height:1.55;word-break:break-all}
+  .mine-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .notfound{margin:40px auto 0;max-width:420px;text-align:center;padding:26px 20px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+  .notfound p{margin:0 0 16px;color:#dbe8f6;font-size:15px;line-height:1.6}
+  .notfound a{text-decoration:none;display:inline-block}
+
+  /* ---------- tree ---------- */
+  .stage{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+  .tree-wrap{width:min(92vw,400px);filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+  #tree{width:100%;height:auto;display:block;overflow:visible}
+
+  .light{fill:currentColor;filter:drop-shadow(0 0 2.5px currentColor);animation:twinkle 2s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.3}to{opacity:1}}
+
+  .star-glow{fill:url(#starGlow);transform-origin:center;transform-box:fill-box;animation:glowPulse 3s ease-in-out infinite alternate}
+  @keyframes glowPulse{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+  .star-core{transform-origin:center;transform-box:fill-box;animation:starSway 4s ease-in-out infinite alternate}
+  @keyframes starSway{from{transform:rotate(-4deg) scale(.98)}to{transform:rotate(4deg) scale(1.04)}}
+
+  .slot-empty{fill:none;stroke:rgba(255,224,138,.26);stroke-width:1.4;stroke-dasharray:2.5 3.5}
+
+  .orn{cursor:pointer;outline:none;transform-origin:center;transform-box:fill-box;transition:transform .18s ease}
+  .orn:hover,.orn:focus-visible{transform:scale(1.14)}
+  .orn:focus-visible svg{filter:drop-shadow(0 0 6px rgba(255,224,138,.95))}
+  .orn svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+  .orn.orn-new{animation:ornDrop .55s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes ornDrop{0%{transform:translateY(-16px) scale(.4);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+  .orn.shake{animation:ornShake .55s ease}
+  @keyframes ornShake{0%,100%{transform:rotate(0)}20%{transform:rotate(15deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-6deg)}}
+
+  .hint{margin:8px 0 0;font-size:12.5px;color:var(--muted);text-align:center;min-height:19px;padding:0 8px;line-height:1.5}
+
+  /* ---------- overflow chips ---------- */
+  .overflow{margin-top:6px}
+  .overflow h2{font-size:14px;font-weight:700;color:var(--gold-soft);text-align:center;margin:16px 0 10px;letter-spacing:.01em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 7px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#e8f1fb;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;transition:background .15s, transform .15s}
+  .chip:hover{background:rgba(255,255,255,.13)}
+  .chip svg{width:24px;height:24px;display:block}
+  .chip.orn-new{animation:ornDrop .55s cubic-bezier(.2,1.4,.4,1) both}
+  .chip.shake{animation:chipShake .5s ease}
+  @keyframes chipShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+  /* ---------- actions ---------- */
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn{appearance:none;border:0;border-radius:16px;padding:14px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .15s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;color:#0b1a14;line-height:1.2;text-decoration:none;text-align:center}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(135deg,#ffd76a 0%,#f6c453 35%,#3ddc97 100%);color:#10241a;box-shadow:0 10px 24px rgba(61,220,151,.28), inset 0 0 0 1px rgba(255,255,255,.2)}
+  .btn.primary:hover{box-shadow:0 12px 30px rgba(246,196,83,.4), inset 0 0 0 1px rgba(255,255,255,.2)}
+  .btn.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn.ghost{background:rgba(255,255,255,.07);color:#e9f2fc;border:1px solid var(--line)}
+  .btn.ghost:hover{background:rgba(255,255,255,.13)}
+  .btn.ghost:disabled{opacity:.4;cursor:not-allowed}
+  .btn.wide{width:100%;padding:15px 20px;margin-top:6px}
+  .btn.small{padding:10px 16px;font-size:13.5px;border-radius:13px}
+  .footnote{text-align:center;color:#7e95ad;font-size:12px;margin:18px 0 0;line-height:1.6;padding:0 8px}
+  .feedback-link{display:inline-block;margin-top:8px;background:transparent;border:0;color:#8ea5bd;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;padding:4px 8px}
+  .feedback-link:hover{color:#cfe0f2}
+
+  /* ---------- modals ---------- */
+  body.modal-open{overflow:hidden}
+  .modal-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,10,18,.64);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .18s ease}
+  .modal-backdrop.open{opacity:1}
+  .modal{position:relative;width:100%;max-width:440px;max-height:min(88vh,820px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:26px;padding:26px 22px 22px;background:linear-gradient(165deg,#16293f 0%,#0f1d2f 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(246,196,83,.07);transform:translateY(14px) scale(.97);transition:transform .22s cubic-bezier(.2,1.1,.3,1)}
+  .modal-backdrop.open .modal{transform:translateY(0) scale(1)}
+  .modal-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#cfdcea;font-size:14px;cursor:pointer;display:grid;place-items:center;font-family:inherit;line-height:1}
+  .modal-x:hover{background:rgba(255,255,255,.14)}
+
+  /* letter card */
+  .modal.letter{background:linear-gradient(170deg,#fffaf0 0%,#ffedcd 100%);color:#33291a;border:1px solid rgba(246,196,83,.65);text-align:center}
+  .letter-kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a8761c;font-weight:800;margin:2px 0 8px}
+  .letter-orn{width:78px;height:78px;margin:2px auto 10px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#237a56,#0f3b2b);box-shadow:0 8px 18px rgba(18,59,43,.35)}
+  .letter-orn svg{width:54px;height:54px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  .letter h2{margin:0 0 12px;font-size:19px;line-height:1.45;color:#3a2c12;font-weight:800;padding:0 4px;word-break:keep-all}
+  .letter-msg{margin:0 0 16px;font-size:16.5px;line-height:1.78;white-space:pre-wrap;word-break:break-word;color:#33281a;text-align:left;background:rgba(255,255,255,.6);border:1px solid rgba(168,118,28,.25);border-radius:16px;padding:16px}
+  .letter.locked .letter-msg{text-align:center;font-weight:700;color:#5a4217;background:rgba(255,255,255,.48);font-size:15.5px;line-height:1.65}
+  .letter-from{margin:0 0 4px;font-weight:800;color:#5a4217;font-size:14.5px}
+  .letter-date{margin:0 0 16px;font-size:12.5px;color:#8b7448}
+  .letter .modal-x{color:#6b552a;border-color:rgba(120,90,30,.3);background:rgba(255,255,255,.55)}
+  .letter .btn.primary{color:#10241a}
+  .view-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .view-actions .btn.wide{margin-top:0}
+  .letter-delete{margin-top:2px;background:transparent;border:1px solid rgba(176,69,58,.4);color:#b0453a;border-radius:13px;padding:10px 14px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .15s}
+  .letter-delete:hover{background:rgba(176,69,58,.1)}
+  .letter-delete.armed{background:#c0392b;color:#fff;border-color:#c0392b}
+
+  /* forms */
+  .add h2,.share-modal h2,.auth-modal h2,.feedback-modal h2{margin:0 0 6px;font-size:20px;font-weight:800}
+  .modal-sub{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+  .preview{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:radial-gradient(circle at 20% 20%,rgba(61,220,151,.16),rgba(255,255,255,.03));border:1px solid var(--line);margin-bottom:14px}
+  .preview-orn{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#237a56,#0f3b2b);flex:none}
+  .preview-orn svg{width:44px;height:44px;display:block}
+  #addPreviewName{font-size:13px;color:#d7e6f5;font-weight:600}
+  .field{display:block;margin-bottom:14px}
+  .label{display:block;font-size:12.5px;font-weight:700;color:#c9dbee;margin-bottom:8px}
+  .label em{font-style:normal;font-weight:500;color:#8298b0;font-size:11.5px;margin-left:4px}
+  .shape-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .shape-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#c5d7ea;font-size:11px;font-family:inherit;cursor:pointer;transition:all .15s}
+  .shape-btn svg{width:30px;height:30px;display:block}
+  .shape-btn[aria-pressed="true"]{border-color:var(--gold);background:rgba(246,196,83,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(246,196,83,.5)}
+  .color-row{display:flex;gap:10px;flex-wrap:wrap}
+  .color-btn{width:36px;height:36px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;padding:0;transition:transform .15s;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+  .color-btn:hover{transform:scale(1.08)}
+  .color-btn[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--c),0 0 12px var(--c)}
+  input[type=text],input[type=password],textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(4,12,22,.55);color:#f0f6fc;padding:12px 14px;font-size:15px;font-family:inherit;outline:none;transition:border-color .15s, box-shadow .15s}
+  input::placeholder,textarea::placeholder{color:#6f849b}
+  input:focus,textarea:focus{border-color:rgba(246,196,83,.75);box-shadow:0 0 0 3px rgba(246,196,83,.18)}
+  textarea{resize:vertical;min-height:108px;line-height:1.6}
+  .counter{display:block;text-align:right;font-size:11.5px;color:#8298b0;margin-top:5px;font-variant-numeric:tabular-nums}
+  .counter.near{color:#ffb84d}
+  .form-error{background:rgba(229,72,77,.16);border:1px solid rgba(229,72,77,.5);color:#ffc9c9;font-size:13px;border-radius:12px;padding:10px 12px;margin:0 0 10px;line-height:1.5}
+
+  /* auth modal */
+  .auth-tabs{display:flex;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:4px;margin:12px 0 14px}
+  .auth-tab{flex:1;padding:10px 8px;border-radius:11px;border:0;background:transparent;color:#9fb4cc;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .15s}
+  .auth-tab[aria-selected="true"]{background:linear-gradient(135deg,rgba(246,196,83,.3),rgba(61,220,151,.25));color:#fff}
+  .auth-note{margin:2px 0 12px;font-size:11.5px;color:#8ea5bd;line-height:1.5;background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.25);border-radius:12px;padding:9px 11px}
+
+  /* feedback modal */
+  .check-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#c9dbee;margin-bottom:14px;cursor:pointer;line-height:1.4}
+  .check-row input[type=checkbox]{width:18px;height:18px;accent-color:#3ddc97;flex:none;margin:0}
+
+  /* share modal */
+  .share-desc{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+  .share-canvas-host{display:flex;justify-content:center;align-items:center;min-height:160px;margin-bottom:14px}
+  .share-canvas{width:100%;max-width:300px;height:auto;border-radius:18px;box-shadow:0 16px 36px rgba(0,0,0,.5);display:block}
+  .share-loading{color:var(--muted);font-size:13px;padding:50px 0}
+  .share-row{display:flex;gap:8px}
+  .share-row .btn{flex:1;padding:13px 10px;font-size:13.5px}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);z-index:80;max-width:calc(100vw - 36px);width:max-content;background:rgba(12,24,38,.95);border:1px solid rgba(246,196,83,.4);color:#fff;padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;text-align:center;line-height:1.4}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  [hidden]{display:none !important}
+
+  @media (max-width:420px){
+    .app{padding:0 14px 38px}
+    .hero{padding-top:24px}
+    .modal{padding:22px 16px 18px;border-radius:22px}
+    .actions{flex-direction:column;align-items:stretch}
+    .actions .btn{width:100%}
+    .shape-btn{font-size:10.5px}
+  }
+  @media (min-width:720px){
+    .tree-wrap{width:400px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="hero">
+    <p class="eyebrow">Merry Christmas</p>
+    <h1 id="treeTitle">대진대 크리스마스 덕담 트리 🎄</h1>
+    <p class="sub" id="treeSub">12월 25일 0시에 열리는 나만의 덕담 트리</p>
+    <div class="meta">
+      <div class="pill countdown" id="countdownPill">
+        <span class="pill-label">트리 열림까지</span>
+        <strong id="countdown">D-2 · 00:00:00</strong>
+      </div>
+      <div class="pill badge" id="badgePill" hidden><span class="dot" aria-hidden="true"></span>달린 장식 <strong id="ornamentCount">0</strong>개</div>
+    </div>
+    <nav class="treebar" id="treeBar" aria-label="계정 · 트리 이동"></nav>
+  </header>
+
+  <main>
+    <section class="mine-card" id="welcomeCard" hidden>
+      <h2>🎉 내 트리가 만들어졌어요!</h2>
+      <p id="welcomeUrl"></p>
+      <div class="mine-actions">
+        <button class="btn primary small" id="copyWelcomeBtn" type="button">내 트리 링크 복사</button>
+        <button class="btn ghost small" id="shareWelcomeBtn" type="button">공유 카드 만들기 📸</button>
+      </div>
+    </section>
+
+    <section class="notfound" id="notFoundCard" hidden>
+      <p>앗, 이 트리를 찾을 수 없어요.<br>주소가 바뀌었거나 삭제된 트리예요.</p>
+      <a class="btn primary" href="./">홈으로 가기 🎄</a>
+    </section>
+
+    <section class="stage" id="stage" aria-label="크리스마스 트리">
+      <div class="tree-wrap">
+        <svg id="tree" viewBox="0 0 400 520" role="img" aria-label="장식이 달린 크리스마스 트리">
+          <defs>
+            <linearGradient id="tierGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2e9468"/>
+              <stop offset="1" stop-color="#124a35"/>
+            </linearGradient>
+            <linearGradient id="tierGradDeep" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#247a55"/>
+              <stop offset="1" stop-color="#0d3a2a"/>
+            </linearGradient>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/>
+              <stop offset=".45" stop-color="#ffd166" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bfd8f2" stop-opacity=".26"/>
+              <stop offset="1" stop-color="#bfd8f2" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- snow ground -->
+          <ellipse cx="200" cy="498" rx="192" ry="24" fill="url(#groundGrad)"/>
+          <ellipse cx="200" cy="492" rx="150" ry="13" fill="#081320" opacity=".4"/>
+
+          <!-- trunk -->
+          <rect x="186" y="436" width="28" height="50" rx="5" fill="#5a3a24"/>
+          <rect x="186" y="436" width="9" height="50" rx="3" fill="#7a5235" opacity=".7"/>
+
+          <!-- tiers (bottom to top) -->
+          <polygon points="200,230 62,450 338,450" fill="url(#tierGradDeep)" stroke="#0a2e21" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="200,230 62,450 122,450 200,292" fill="#fff" opacity=".045"/>
+          <polygon points="200,140 96,320 304,320" fill="url(#tierGrad)" stroke="#0a2e21" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="200,140 96,320 136,320 200,182" fill="#fff" opacity=".06"/>
+          <polygon points="200,58 128,200 272,200" fill="url(#tierGrad)" stroke="#0a2e21" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="200,58 128,200 152,200 200,84" fill="#fff" opacity=".07"/>
+
+          <!-- gifts -->
+          <g>
+            <g transform="translate(58,466)">
+              <rect x="0" y="6" width="30" height="25" rx="4" fill="#b48cff"/>
+              <rect x="-2" y="2" width="34" height="9" rx="3" fill="#c7a6ff"/>
+              <rect x="12" y="2" width="6" height="29" fill="#f6c453"/>
+              <circle cx="11" cy="1" r="3.8" fill="none" stroke="#f6c453" stroke-width="1.8"/>
+              <circle cx="19" cy="1" r="3.8" fill="none" stroke="#f6c453" stroke-width="1.8"/>
+            </g>
+            <g transform="translate(92,452)">
+              <rect x="0" y="8" width="48" height="42" rx="5" fill="#e5484d"/>
+              <rect x="-3" y="2" width="54" height="13" rx="4" fill="#f26166"/>
+              <rect x="19" y="2" width="10" height="48" fill="#ffd166"/>
+              <path d="M24 2C19-5 8-5 7 0c-1 5 8 4 17 2zm0 0C29-5 40-5 41 0c1 5-8 4-17 2z" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(250,458)">
+              <rect x="0" y="8" width="56" height="38" rx="5" fill="#4c8bf5"/>
+              <rect x="-3" y="2" width="62" height="12" rx="4" fill="#6ba3ff"/>
+              <rect x="23" y="2" width="10" height="44" fill="#f6c453"/>
+              <path d="M28 2C23-5 12-5 11 0c-1 5 8 4 17 2zm0 0C33-5 44-5 45 0c1 5-8 4-17 2z" fill="none" stroke="#f6c453" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(178,478)">
+              <rect x="0" y="6" width="34" height="26" rx="4" fill="#3ddc97"/>
+              <rect x="-2" y="1" width="38" height="9" rx="3" fill="#63e8ad"/>
+              <rect x="13" y="1" width="7" height="31" fill="#fff" opacity=".85"/>
+            </g>
+          </g>
+
+          <!-- string lights (JS fills) -->
+          <g id="lights"></g>
+
+          <!-- ornament slots (JS fills) -->
+          <g id="slots"></g>
+
+          <!-- golden star -->
+          <g transform="translate(200,34)">
+            <circle class="star-glow" r="54" fill="url(#starGlow)"/>
+            <g class="star-core">
+              <polygon points="0,-20 5.0,-6.88 19.02,-6.18 8.08,2.63 11.76,16.18 0,8.5 -11.76,16.18 -8.08,2.63 -19.02,-6.18 -5.0,-6.88" fill="#ffd45e" stroke="#fff3c4" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="-6" cy="-6" r="2.2" fill="#fff" opacity=".7"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="hint" id="treeHint">장식을 눌러 보세요 ✨</p>
+    </section>
+
+    <section class="overflow" id="overflowSection" hidden>
+      <h2>함께 달린 장식들</h2>
+      <div class="chips" id="overflowChips"></div>
+    </section>
+
+    <section class="actions" id="landingActions" aria-label="시작하기" hidden>
+      <button class="btn primary" id="landingCreateBtn" type="button">내 트리 만들기 🌲</button>
+      <button class="btn ghost" id="landingLoginBtn" type="button">로그인</button>
+    </section>
+
+    <section class="actions" id="treeActions" aria-label="트리 꾸미기" hidden>
+      <button class="btn primary" id="addBtn" type="button">오너먼트 달기 🎁</button>
+      <button class="btn ghost" id="shareBtn" type="button">공유하기 📸</button>
+      <button class="btn ghost" id="copyBtn" type="button">🔗 링크 복사</button>
+    </section>
+
+    <p class="footnote" id="footnote">12월 25일 0시 전에는 누가 어떤 덕담을 남겼는지 볼 수 없어요 🔒<br>트리에 달아 둔 진심은 12월 25일 0시에 주인에게 열려요.</p>
+    <div style="text-align:center"><button class="feedback-link" id="feedbackBtn" type="button">문의 / 오류 제보</button></div>
+  </main>
+</div>
+
+<!-- ornament viewer modal -->
+<div class="modal-backdrop" id="viewModal" hidden>
+  <div class="modal letter" id="viewCard" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+    <button class="modal-x" id="viewClose" type="button" aria-label="닫기">✕</button>
+    <div class="letter-orn" id="viewOrn"></div>
+    <p class="letter-kicker" id="viewKicker"></p>
+    <h2 id="viewTitle"></h2>
+    <p class="letter-msg" id="viewMsg"></p>
+    <p class="letter-from" id="viewFrom"></p>
+    <p class="letter-date" id="viewDate"></p>
+    <div class="view-actions">
+      <button class="btn primary wide" id="viewOk" type="button">확인</button>
+      <button class="btn primary wide" id="viewLoginBtn" type="button" hidden>로그인 / 내 트리 만들기</button>
+      <button class="letter-delete" id="letterDeleteBtn" type="button" hidden>이 덕담 삭제 🗑️</button>
+    </div>
+  </div>
+</div>
+
+<!-- add ornament modal -->
+<div class="modal-backdrop" id="addModal" hidden>
+  <div class="modal add" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <button class="modal-x" id="addClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="addTitle">트리에 장식 달기</h2>
+    <p class="modal-sub">마음을 담은 장식을 하나 골라 트리에 달아 주세요.</p>
+
+    <div class="preview">
+      <div class="preview-orn" id="addPreview"></div>
+      <span id="addPreviewName"></span>
+    </div>
+
+    <div class="field">
+      <span class="label">오너먼트 모양</span>
+      <div class="shape-grid" id="shapeGrid" role="group" aria-label="오너먼트 모양 선택"></div>
+    </div>
+
+    <div class="field">
+      <span class="label">색상</span>
+      <div class="color-row" id="colorRow" role="group" aria-label="색상 선택"></div>
+    </div>
+
+    <label class="field">
+      <span class="label">닉네임 <em>(비우면 익명의 친구)</em></span>
+      <input id="authorInput" type="text" maxlength="20" placeholder="익명의 친구" autocomplete="off">
+    </label>
+
+    <label class="field">
+      <span class="label">진심 쪽지 <em>12월 25일 0시에 주인에게 공개돼요 🔒</em></span>
+      <textarea id="messageInput" maxlength="500" rows="4" placeholder="따뜻한 한 마디를 남겨 주세요..."></textarea>
+      <span class="counter" id="msgCounter"><span id="msgCount">0</span> / 500</span>
+    </label>
+
+    <p class="form-error" id="addError" role="alert" hidden></p>
+    <button class="btn primary wide" id="submitBtn" type="button" disabled>트리에 달기 🎄</button>
+  </div>
+</div>
+
+<!-- auth modal -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-x" id="authClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="authTitle">시작하기</h2>
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab" id="tabRegister" role="tab" aria-selected="true" data-tab="register" type="button">내 트리 만들기</button>
+      <button class="auth-tab" id="tabLogin" role="tab" aria-selected="false" data-tab="login" type="button">로그인</button>
+    </div>
+
+    <div id="authRegisterPanel">
+      <label class="field">
+        <span class="label">아이디 <em>(영문·숫자·_ 3~16자)</em></span>
+        <input id="regUsername" type="text" maxlength="16" placeholder="예: santa_23" autocomplete="username" autocapitalize="none" spellcheck="false">
+      </label>
+      <label class="field">
+        <span class="label">비밀번호 <em>(4~64자)</em></span>
+        <input id="regPassword" type="password" maxlength="64" placeholder="비밀번호" autocomplete="new-password">
+      </label>
+      <label class="field">
+        <span class="label">트리 이름 <em>(1~20자)</em></span>
+        <input id="regTitle" type="text" maxlength="20" placeholder="예: 산타, 컴공 23">
+      </label>
+      <label class="field">
+        <span class="label">한 줄 인사 <em>(선택 · 0~60자)</em></span>
+        <input id="regGreeting" type="text" maxlength="60" placeholder="예: 덕담 한 마디 남겨 줘 🎄">
+      </label>
+      <p class="auth-note">🔒 비밀번호는 암호화(해시) 저장돼요. 이메일·전화번호 같은 개인정보는 받지 않아요.</p>
+      <p class="form-error" id="authRegError" role="alert" hidden></p>
+      <button class="btn primary wide" id="regSubmit" type="button" disabled>내 트리 만들기 🌲</button>
+    </div>
+
+    <div id="authLoginPanel" hidden>
+      <label class="field">
+        <span class="label">아이디</span>
+        <input id="logUsername" type="text" maxlength="16" placeholder="아이디" autocomplete="username" autocapitalize="none" spellcheck="false">
+      </label>
+      <label class="field">
+        <span class="label">비밀번호</span>
+        <input id="logPassword" type="password" maxlength="64" placeholder="비밀번호" autocomplete="current-password">
+      </label>
+      <p class="auth-note">🔒 내 트리는 이 아이디로 로그인하면 어느 기기에서든 그대로 열려요.</p>
+      <p class="form-error" id="authLoginError" role="alert" hidden></p>
+      <button class="btn primary wide" id="logSubmit" type="button" disabled>로그인</button>
+    </div>
+  </div>
+</div>
+
+<!-- feedback modal -->
+<div class="modal-backdrop" id="feedbackModal" hidden>
+  <div class="modal feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <button class="modal-x" id="feedbackClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="feedbackTitle">문의 / 오류 제보 📮</h2>
+    <p class="modal-sub">불편한 점이나 오류, 하고 싶은 말을 자유롭게 남겨 주세요. 운영자가 확인할게요.</p>
+
+    <label class="field">
+      <span class="label">내용 <em>(1~400자)</em></span>
+      <textarea id="feedbackMsg" maxlength="400" rows="4" placeholder="예: 장식이 달리지 않아요 / 이런 기능도 있으면 좋겠어요"></textarea>
+      <span class="counter" id="feedbackCounter"><span id="feedbackCount">0</span> / 400</span>
+    </label>
+
+    <label class="check-row" id="feedbackAttachRow">
+      <input type="checkbox" id="feedbackAttachTree" checked>
+      <span id="feedbackAttachLabel">현재 트리 ID 자동 첨부</span>
+    </label>
+
+    <label class="field">
+      <span class="label">답변받을 익명 메모 <em>(선택 · 80자 · 개인정보 금지)</em></span>
+      <input id="feedbackNote" type="text" maxlength="80" placeholder="예: 자주 쓰는 별명이나 상황 메모 (선택)">
+    </label>
+
+    <p class="form-error" id="feedbackError" role="alert" hidden></p>
+    <button class="btn primary wide" id="feedbackSubmit" type="button" disabled>제보 보내기</button>
+  </div>
+</div>
+
+<!-- share modal -->
+<div class="modal-backdrop" id="shareModal" hidden>
+  <div class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="modal-x" id="shareClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="shareTitle">트리 공유하기 📸</h2>
+    <p class="share-desc" id="shareDesc"></p>
+    <div class="share-canvas-host" id="shareCanvasHost"></div>
+    <button class="btn primary wide" id="saveShareBtn" type="button" disabled>이미지 저장 🖼️</button>
+    <div class="share-row" style="margin-top:8px">
+      <button class="btn ghost" id="shareNowBtn" type="button" disabled>공유하기 📲</button>
+      <button class="btn ghost" id="copyShareLinkBtn" type="button">🔗 링크 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // 백엔드(xmas_server.py)가 있는 곳.
+  //  - Cloudflare Pages(daejin-xmas.pages.dev)에서는 xmas 전용 터널 주소로 호출
+  //  - 터널에서 직접 /xmas/ 로 열릴 때는 같은 출처 상대 경로 사용
+  //  ※ 아래 값을 본인 백엔드가 노출된 터널 주소(예: https://YOUR-TUNNEL-URL.trycloudflare.com)로 바꿔 주세요.
+  var PAGES_API_ORIGIN = "https://YOUR-TUNNEL-URL.trycloudflare.com";
+  var API_ORIGIN = (function () {
+    var h = location.hostname || "";
+    if (/\.pages\.dev$/i.test(h)) return PAGES_API_ORIGIN;
+    return "";
+  })();
+  var API = API_ORIGIN + "/api/xmas";
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  var DEFAULT_TITLE = "대진대 크리스마스 덕담 트리 🎄";
+  var LANDING_SUB = "12월 25일 0시에 열리는 나만의 덕담 트리";
+  var LS_AUTH = "xmas_auth_v1";
+  var SS_WELCOME = "xmas_welcome";
+
+  var PALETTE = ["#ff5d5d", "#ffb84d", "#4cd6a5", "#5bc0ff", "#b48cff", "#ff8fc7"];
+  var COLOR_NAMES = {
+    "#ff5d5d": "산타 레드",
+    "#ffb84d": "골드",
+    "#4cd6a5": "민트 그린",
+    "#5bc0ff": "아이스 블루",
+    "#b48cff": "오로라 퍼플",
+    "#ff8fc7": "핑크"
+  };
+  var SHAPES = [
+    { id: "ball", name: "오너먼트" },
+    { id: "star", name: "별" },
+    { id: "bell", name: "종" },
+    { id: "gift", name: "선물" },
+    { id: "sock", name: "양말" },
+    { id: "snow", name: "눈꽃" },
+    { id: "cookie", name: "쿠키" },
+    { id: "candle", name: "양초" }
+  ];
+  var ALLOWED_SHAPES = {};
+  SHAPES.forEach(function (s) { ALLOWED_SHAPES[s.id] = s.name; });
+
+  var SLOTS = [
+    [177, 152], [223, 158], [200, 190],
+    [160, 232], [240, 236], [200, 255], [130, 289], [270, 292], [172, 300], [228, 304],
+    [128, 352], [272, 356], [200, 362], [102, 404], [298, 408],
+    [152, 412], [248, 416], [116, 436], [284, 438], [200, 434]
+  ];
+  var TREE_SLOTS = SLOTS.length;
+
+  var LIGHT_COLORS = ["#ffd166", "#ff6b6b", "#5bc0ff", "#4cd6a5", "#ffb3d9"];
+  var LIGHTS = [
+    [178.4, 100.6], [155.4, 146], [135.2, 185.8], [221.6, 100.6], [244.6, 146], [264.8, 185.8],
+    [150, 200], [250, 200],
+    [153.2, 221], [129.3, 262.4], [106.4, 302], [246.8, 221], [270.7, 262.4], [293.6, 302],
+    [179.3, 263], [155.8, 300.4], [131, 340], [108.9, 375.2], [86.8, 410.4], [68.9, 439],
+    [220.7, 263], [244.2, 300.4], [269, 340], [291.1, 375.2], [313.2, 410.4], [331.1, 439],
+    [62, 450], [90, 450], [310, 450], [338, 450]
+  ];
+
+  // 첫 화면(랜딩) 미리보기용 샘플 장식
+  var DEMO_ITEMS = [
+    { id: "demo01", ornament: "star", color: "#ffb84d" },
+    { id: "demo02", ornament: "ball", color: "#ff5d5d" },
+    { id: "demo03", ornament: "bell", color: "#4cd6a5" },
+    { id: "demo04", ornament: "snow", color: "#5bc0ff" },
+    { id: "demo05", ornament: "gift", color: "#b48cff" },
+    { id: "demo06", ornament: "cookie", color: "#ffb84d" },
+    { id: "demo07", ornament: "sock", color: "#ff8fc7" },
+    { id: "demo08", ornament: "ball", color: "#4cd6a5" },
+    { id: "demo09", ornament: "candle", color: "#ff5d5d" },
+    { id: "demo10", ornament: "star", color: "#5bc0ff" },
+    { id: "demo11", ornament: "ball", color: "#b48cff" },
+    { id: "demo12", ornament: "bell", color: "#ffb84d" },
+    { id: "demo13", ornament: "gift", color: "#ff8fc7" },
+    { id: "demo14", ornament: "snow", color: "#ff5d5d" }
+  ];
+
+  function parseTreeId() {
+    var q = "";
+    try {
+      var params = new URLSearchParams(location.search);
+      q = (params.get("t") || params.get("tree") || "").toLowerCase();
+    } catch (e) {}
+    if (!/^[a-z0-9]{2,32}$/.test(q)) q = "";
+    return q;
+  }
+
+  var state = {
+    mode: "boot",           // boot | landing | tree
+    treeId: parseTreeId(),
+    tree: null,
+    notFound: false,
+    isOwner: false,
+    ownerOnly: true,
+    unlocked: false,
+    items: [],
+    offset: 0,
+    unlockAt: Date.parse("2026-12-25T00:00:00+09:00"),
+    sig: "",
+    loaded: false,
+    failed: false,
+    submitting: false
+  };
+  var auth = { token: "", username: "", tree_id: "", title: "" };
+  var refreshTimer = null;
+  var toastTimer = null;
+  var cooldownTimer = null;
+  var cooldownLeft = 0;      // 오너먼트 달기 쿨다운 (5초)
+  var authCooldownLeft = 0;  // 가입 쿨다운 (10초)
+  var authCooldownTimer = null;
+  var authSubmitting = false;
+  var authTab = "register";
+  var feedbackCooldownLeft = 0;
+  var feedbackCooldownTimer = null;
+  var feedbackSubmitting = false;
+  var shareState = { canvas: null, blob: null };
+  var shareGenToken = 0;
+  var ornamentImgCache = {};
+  var currentLetterItem = null;
+  var deleteArmed = false;
+  var deleteArmTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------- ornament shapes ---------------- */
+
+  function starPoints(cx, cy, R, r, n) {
+    n = n || 5;
+    var pts = [];
+    for (var i = 0; i < n * 2; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / n;
+      var rad = i % 2 ? r : R;
+      pts.push((cx + rad * Math.cos(a)).toFixed(1) + "," + (cy + rad * Math.sin(a)).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+
+  function shapeInner(type, color) {
+    switch (type) {
+      case "ball":
+        return '<rect x="18" y="1" width="4" height="5" rx="2" fill="none" stroke="#f6c453" stroke-width="1.6"/>' +
+          '<rect x="15.5" y="5" width="9" height="6" rx="2" fill="#f6c453"/>' +
+          '<circle cx="20" cy="22" r="13.5" fill="' + color + '"/>' +
+          '<ellipse cx="15" cy="16.5" rx="3.2" ry="4.6" fill="#fff" opacity=".38" transform="rotate(-25 15 16.5)"/>';
+      case "star":
+        return '<polygon points="' + starPoints(20, 21, 15.5, 6.8, 5) + '" fill="' + color + '" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/>' +
+          '<circle cx="16" cy="17" r="1.8" fill="#fff" opacity=".45"/>';
+      case "bell":
+        return '<rect x="18.4" y="2" width="3.2" height="5" rx="1.6" fill="#f6c453"/>' +
+          '<path d="M20 6.5c-6.2 0-9.6 4.9-9.6 11.2v5.6l-3.2 4.2h25.6l-3.2-4.2v-5.6c0-6.3-3.4-11.2-9.6-11.2z" fill="' + color + '"/>' +
+          '<ellipse cx="16" cy="14" rx="2" ry="3.6" fill="#fff" opacity=".3"/>' +
+          '<circle cx="20" cy="30.5" r="3.4" fill="#f6c453"/>';
+      case "gift":
+        return '<rect x="9" y="15" width="22" height="19" rx="3" fill="' + color + '"/>' +
+          '<rect x="6.5" y="10" width="27" height="8" rx="3" fill="' + color + '"/>' +
+          '<rect x="6.5" y="10" width="27" height="8" rx="3" fill="#000" opacity=".12"/>' +
+          '<rect x="17.4" y="10" width="5.2" height="24" fill="#f6c453"/>' +
+          '<path d="M20 10c-2.5-4.5-8-5.5-8.4-2.4-.4 3 4.6 3 8.4 2.4zm0 0c2.5-4.5 8-5.5 8.4-2.4.4 3-4.6 3-8.4 2.4z" fill="none" stroke="#f6c453" stroke-width="1.9" stroke-linejoin="round"/>';
+      case "sock":
+        return '<path d="M14 6h12v13c0 3 2.6 4.2 5.6 5.2 3 1 4.2 3.6 2.8 6.2-1.4 2.6-4.8 3.2-7.8 2.4L15 29.5c-3-.8-4.8-3.4-4.3-6.4.4-2.2 1.9-3.6 3.3-4.8z" fill="' + color + '"/>' +
+          '<rect x="12" y="3.5" width="16" height="5.6" rx="2.2" fill="#fff" opacity=".88"/>' +
+          '<ellipse cx="31.5" cy="29.5" rx="3.4" ry="2.8" fill="#fff" opacity=".3"/>';
+      case "snow": {
+        var arms = "";
+        for (var i = 0; i < 6; i++) {
+          var a = Math.PI / 6 + i * Math.PI / 3;
+          var dx = Math.cos(a), dy = Math.sin(a);
+          var x1 = (20 + dx * 14).toFixed(1), y1 = (21 + dy * 14).toFixed(1);
+          var bx = 20 + dx * 9, by = 21 + dy * 9;
+          var lx = (bx + Math.cos(a + 0.9) * 4).toFixed(1), ly = (by + Math.sin(a + 0.9) * 4).toFixed(1);
+          var rx = (bx + Math.cos(a - 0.9) * 4).toFixed(1), ry = (by + Math.sin(a - 0.9) * 4).toFixed(1);
+          arms += '<line x1="20" y1="21" x2="' + x1 + '" y2="' + y1 + '"/>' +
+            '<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + lx + '" y2="' + ly + '"/>' +
+            '<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + rx + '" y2="' + ry + '"/>';
+        }
+        return '<g stroke="' + color + '" stroke-width="2.4" stroke-linecap="round" fill="none">' + arms + '</g>' +
+          '<circle cx="20" cy="21" r="2.6" fill="#fff" opacity=".7"/>';
+      }
+      case "cookie":
+        return '<rect x="12.5" y="14.5" width="15" height="14" rx="6.5" fill="' + color + '"/>' +
+          '<rect x="3" y="16" width="18.5" height="6.2" rx="3.1" fill="' + color + '"/>' +
+          '<rect x="18.5" y="16" width="18.5" height="6.2" rx="3.1" fill="' + color + '"/>' +
+          '<rect x="12" y="26" width="6.4" height="11.5" rx="3.2" fill="' + color + '"/>' +
+          '<rect x="21.6" y="26" width="6.4" height="11.5" rx="3.2" fill="' + color + '"/>' +
+          '<circle cx="20" cy="10" r="7" fill="' + color + '"/>' +
+          '<circle cx="17.3" cy="9.2" r="1.15" fill="#4a2c1a"/>' +
+          '<circle cx="22.7" cy="9.2" r="1.15" fill="#4a2c1a"/>' +
+          '<path d="M17.6 12.4q2.4 1.8 4.8 0" stroke="#4a2c1a" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="20" cy="19" r="1.1" fill="#fff" opacity=".75"/>' +
+          '<circle cx="20" cy="23" r="1.1" fill="#fff" opacity=".75"/>';
+      case "candle":
+        return '<path d="M20 3.2c3.2 4.4 4.5 6.6 4.5 9a4.5 4.5 0 0 1-9 0c0-2.4 1.3-4.6 4.5-9z" fill="#ffd166"/>' +
+          '<rect x="19.2" y="14" width="1.6" height="2.5" fill="#6b4226"/>' +
+          '<rect x="13.5" y="16.5" width="13" height="19" rx="3" fill="' + color + '"/>' +
+          '<ellipse cx="16.8" cy="21" rx="1.6" ry="3" fill="#fff" opacity=".32"/>' +
+          '<path d="M15 22.5h4" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>' +
+          '<rect x="11" y="34" width="18" height="4" rx="2" fill="#f6c453"/>';
+      default:
+        return '<circle cx="20" cy="20" r="13" fill="#ffb84d"/>';
+    }
+  }
+
+  function safeShape(t) { return ALLOWED_SHAPES[t] ? t : "ball"; }
+  function safeColor(c) { return COLOR_NAMES[c] ? c : "#ffb84d"; }
+
+  function svgOrnament(type, color, size) {
+    var half = size / 2;
+    return '<svg x="' + (-half) + '" y="' + (-half) + '" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true">' +
+      shapeInner(safeShape(type), safeColor(color)) + "</svg>";
+  }
+
+  function htmlOrnament(type, color, size) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true">' +
+      shapeInner(safeShape(type), safeColor(color)) + "</svg>";
+  }
+
+  function ornamentImage(type, color) {
+    var key = safeShape(type) + "|" + safeColor(color);
+    if (ornamentImgCache[key]) return Promise.resolve(ornamentImgCache[key]);
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { ornamentImgCache[key] = img; resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="160" height="160">' +
+        shapeInner(safeShape(type), safeColor(color)) + "</svg>"
+      );
+    });
+  }
+
+  /* ---------------- auth storage / urls ---------------- */
+
+  function loadAuth() {
+    try {
+      var d = JSON.parse(localStorage.getItem(LS_AUTH) || "null");
+      if (d && typeof d.token === "string" && typeof d.tree_id === "string") {
+        return {
+          token: d.token,
+          username: typeof d.username === "string" ? d.username : "",
+          tree_id: d.tree_id,
+          title: typeof d.title === "string" ? d.title : ""
+        };
+      }
+    } catch (e) {}
+    return { token: "", username: "", tree_id: "", title: "" };
+  }
+
+  function saveAuthData() {
+    if (!auth.token) { clearAuth(); return; }
+    try {
+      localStorage.setItem(LS_AUTH, JSON.stringify({
+        token: auth.token, username: auth.username, tree_id: auth.tree_id, title: auth.title
+      }));
+    } catch (e) {}
+  }
+
+  function clearAuth() {
+    auth = { token: "", username: "", tree_id: "", title: "" };
+    try { localStorage.removeItem(LS_AUTH); } catch (e) {}
+  }
+
+  function getWelcome() {
+    try { return sessionStorage.getItem(SS_WELCOME) || ""; } catch (e) { return ""; }
+  }
+
+  function setWelcome(id) {
+    try { sessionStorage.setItem(SS_WELCOME, id); } catch (e) {}
+  }
+
+  function displayTitle() {
+    if (!state.tree) return DEFAULT_TITLE;
+    return (state.tree.title || "친구") + "의 크리스마스 트리 🎄";
+  }
+
+  function baseUrl() {
+    return location.origin + location.pathname;
+  }
+
+  function treeUrl(id) {
+    id = id || state.treeId;
+    return baseUrl() + "?t=" + encodeURIComponent(id);
+  }
+
+  function authHeaders() {
+    var h = {};
+    if (auth.token) h["Authorization"] = "Bearer " + auth.token;
+    return h;
+  }
+
+  /* ---------------- tree lights & slots ---------------- */
+
+  function buildLights() {
+    var g = $("lights");
+    var ns = SVG_NS;
+    LIGHTS.forEach(function (pos, i) {
+      var c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", pos[0]);
+      c.setAttribute("cy", pos[1]);
+      c.setAttribute("r", "2.6");
+      c.setAttribute("class", "light");
+      c.style.color = LIGHT_COLORS[i % LIGHT_COLORS.length];
+      c.style.animationDelay = ((i * 0.23) % 2).toFixed(2) + "s";
+      c.style.animationDuration = (1.6 + (i % 5) * 0.25).toFixed(2) + "s";
+      g.appendChild(c);
+    });
+  }
+
+  function syncZone() {
+    var now = Date.now() + state.offset;
+    var rem = state.unlockAt - now;
+    if (state.mode === "tree" && rem <= 0 && !state.unlocked && state.loaded && !state.notFound) {
+      if (!refreshTimer) {
+        refreshTimer = setTimeout(function () {
+          refreshTimer = null;
+          loadData(true);
+        }, 1200);
+      }
+    }
+    var pill = $("countdownPill");
+    var el = $("countdown");
+    if (state.mode === "tree" && state.unlocked) {
+      el.textContent = "🎉 트리가 열렸어요!";
+      pill.classList.add("open");
+      return;
+    }
+    pill.classList.remove("open");
+    if (rem <= 0) {
+      el.textContent = "곧 열려요...";
+      return;
+    }
+    var total = Math.floor(rem / 1000);
+    var d = Math.floor(total / 86400);
+    var h = Math.floor((total % 86400) / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    function p(n) { return n < 10 ? "0" + n : "" + n; }
+    el.textContent = "D-" + d + " · " + p(h) + ":" + p(m) + ":" + p(s);
+  }
+
+  function renderSlots(newIds) {
+    var slotsG = $("slots");
+    while (slotsG.firstChild) slotsG.removeChild(slotsG.firstChild);
+    var items = state.items;
+    var preview = state.mode === "landing";
+
+    for (var i = 0; i < TREE_SLOTS; i++) {
+      var wrap = document.createElementNS(SVG_NS, "g");
+      wrap.setAttribute("transform", "translate(" + SLOTS[i][0] + "," + SLOTS[i][1] + ")");
+      var item = items[i];
+      if (!item) {
+        var ring = document.createElementNS(SVG_NS, "circle");
+        ring.setAttribute("r", "9");
+        ring.setAttribute("class", "slot-empty");
+        wrap.appendChild(ring);
+      } else {
+        var orn = document.createElementNS(SVG_NS, "g");
+        orn.setAttribute("class", "orn" + (newIds && newIds[item.id] ? " orn-new" : ""));
+        orn.setAttribute("tabindex", "0");
+        orn.setAttribute("role", "button");
+        orn.setAttribute("aria-label", preview ? "미리보기 장식" : ((item.author || "익명의 친구") + "님이 달아 둔 장식 보기"));
+        orn.innerHTML = '<circle r="20" fill="transparent"/>' + svgOrnament(item.ornament, item.color, 36);
+        (function (idx) {
+          orn.addEventListener("click", function () { onOrnamentActivate(idx, orn); });
+          orn.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              onOrnamentActivate(idx, orn);
+            }
+          });
+        })(i);
+        wrap.appendChild(orn);
+      }
+      slotsG.appendChild(wrap);
+    }
+
+    var overflowSection = $("overflowSection");
+    var chips = $("overflowChips");
+    while (chips.firstChild) chips.removeChild(chips.firstChild);
+    var extra = preview ? [] : items.slice(TREE_SLOTS);
+    if (extra.length > 0) {
+      overflowSection.hidden = false;
+      extra.forEach(function (item, j) {
+        var idx = TREE_SLOTS + j;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (newIds && newIds[item.id] ? " orn-new" : "");
+        btn.innerHTML = htmlOrnament(item.ornament, item.color, 24) + '<span class="chip-name"></span>';
+        btn.querySelector(".chip-name").textContent = item.author || "익명의 친구";
+        btn.setAttribute("aria-label", (item.author || "익명의 친구") + "님이 달아 둔 장식 보기");
+        btn.addEventListener("click", function () { onOrnamentActivate(idx, btn); });
+        chips.appendChild(btn);
+      });
+    } else {
+      overflowSection.hidden = true;
+    }
+  }
+
+  function renderTreeBar() {
+    var bar = $("treeBar");
+    while (bar.firstChild) bar.removeChild(bar.firstChild);
+
+    function chip(label, href, extraClass) {
+      var a = document.createElement("a");
+      a.href = href;
+      a.className = "tree-chip" + (extraClass ? " " + extraClass : "");
+      a.textContent = label;
+      return a;
+    }
+    function btn(label, action, extraClass) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tree-chip" + (extraClass ? " " + extraClass : "");
+      b.setAttribute("data-action", action);
+      b.textContent = label;
+      return b;
+    }
+
+    if (auth.token) {
+      var onMine = state.mode === "tree" && state.treeId === auth.tree_id;
+      bar.appendChild(chip(onMine ? "⭐ 내 트리 (지금 보는 중)" : "⭐ 내 트리로 가기", "?t=" + encodeURIComponent(auth.tree_id), onMine ? "active" : ""));
+      bar.appendChild(btn("로그아웃", "logout", ""));
+    } else {
+      bar.appendChild(btn("🔑 로그인 / 내 트리 만들기", "auth", "create"));
+    }
+  }
+
+  function renderLanding() {
+    state.mode = "landing";
+    state.items = DEMO_ITEMS.slice();
+    state.tree = null;
+    state.notFound = false;
+    state.loaded = true;
+
+    $("treeTitle").textContent = DEFAULT_TITLE;
+    document.title = DEFAULT_TITLE;
+    $("treeSub").textContent = LANDING_SUB;
+    $("badgePill").hidden = true;
+    $("welcomeCard").hidden = true;
+    $("notFoundCard").hidden = true;
+    $("stage").hidden = false;
+    $("treeActions").hidden = true;
+    $("landingActions").hidden = false;
+    $("footnote").innerHTML = "12월 25일 0시 전에는 누가 어떤 덕담을 남겼는지 볼 수 없어요 🔒<br>친구에게 내 트리 링크를 보내 덕담 장식을 받아 보세요 🎄";
+
+    $("treeHint").textContent = "내 트리를 만들면 친구들이 달아 준 덕담 장식이 여기에 차곡차곡 달려요 🎄";
+    renderTreeBar();
+    renderSlots({});
+    syncZone();
+
+    // 서버 시각으로 카운트다운 보정 (실패해도 무시)
+    fetch(API_ORIGIN + "/healthz", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      var t = d && d.time ? Date.parse(d.time) : NaN;
+      if (!isNaN(t)) { state.offset = t - Date.now(); syncZone(); }
+    }).catch(function () {});
+  }
+
+  function renderTreeMeta() {
+    var notFound = state.notFound;
+    $("notFoundCard").hidden = !notFound;
+    $("stage").hidden = notFound;
+    $("welcomeCard").hidden = true;
+
+    $("landingActions").hidden = true;
+    $("treeActions").hidden = notFound;
+    $("badgePill").hidden = notFound;
+    $("treeTitle").textContent = notFound ? DEFAULT_TITLE : displayTitle();
+    document.title = notFound ? DEFAULT_TITLE : displayTitle();
+    $("footnote").innerHTML = "12월 25일 0시 전에는 누가 어떤 덕담을 남겼는지 볼 수 없어요 🔒<br>트리에 달아 둔 진심은 12월 25일 0시에 주인에게 열려요.";
+
+    renderTreeBar();
+    if (notFound) return;
+
+    $("ornamentCount").textContent = String(state.items.length);
+
+    var sub = "따뜻한 덕담 장식을 달아 주세요. 12월 25일 0시에 주인에게 열려요!";
+    if (state.tree && state.tree.greeting) sub = state.tree.greeting;
+    $("treeSub").textContent = sub;
+
+    $("shareBtn").hidden = !state.isOwner;
+
+    var hint = $("treeHint");
+    if (state.failed && !state.loaded) {
+      hint.textContent = "서버와 연결하지 못했어요. 잠시 후 다시 불러올게요.";
+    } else if (state.items.length === 0) {
+      hint.textContent = "아직 달린 장식이 없어요. 첫 번째 장식을 달아 보세요! 🎄";
+    } else if (!state.unlocked) {
+      hint.textContent = "장식을 눌러 보세요 ✨ (덕담은 12월 25일 0시에 열려요)";
+    } else if (state.isOwner) {
+      hint.textContent = "장식을 눌러 친구의 덕담을 읽어 보세요 💌";
+    } else {
+      hint.textContent = "이 트리의 덕담은 주인만 열어 볼 수 있어요 🔒 (주인이면 로그인)";
+    }
+
+    var showWelcome = state.isOwner && getWelcome() === state.treeId && !!state.tree;
+    $("welcomeCard").hidden = !showWelcome;
+    if (showWelcome) $("welcomeUrl").textContent = treeUrl(state.treeId);
+
+    syncZone();
+  }
+
+  function onOrnamentActivate(idx, el) {
+    if (state.mode === "landing") {
+      showToast("미리보기 장식이에요! 내 트리를 만들면 친구들의 덕담이 여기에 달려요 🎄");
+      return;
+    }
+    var item = state.items[idx];
+    if (!item) return;
+    if (!state.unlocked) {
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+      setTimeout(function () { el.classList.remove("shake"); }, 620);
+      showLockedModal(item);
+    } else if (state.isOwner) {
+      showLetterModal(item);
+    } else {
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+      setTimeout(function () { el.classList.remove("shake"); }, 620);
+      showOwnerOnlyModal(item);
+    }
+  }
+
+  /* ---------------- modals: generic ---------------- */
+
+  var lastFocus = null;
+
+  function openModal(backdrop) {
+    lastFocus = document.activeElement;
+    backdrop.hidden = false;
+    void backdrop.offsetWidth;
+    backdrop.classList.add("open");
+    document.body.classList.add("modal-open");
+    var focusTarget = backdrop.querySelector(".modal-x");
+    if (focusTarget) setTimeout(function () { focusTarget.focus(); }, 60);
+  }
+
+  function closeModal(backdrop) {
+    if (backdrop.hidden) return;
+    backdrop.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    setTimeout(function () { backdrop.hidden = true; }, 190);
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      try { lastFocus.focus(); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        year: "numeric", month: "long", day: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(d);
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function resetDeleteBtn() {
+    deleteArmed = false;
+    clearTimeout(deleteArmTimer);
+    var b = $("letterDeleteBtn");
+    b.textContent = "이 덕담 삭제 🗑️";
+    b.classList.remove("armed");
+    b.disabled = false;
+  }
+
+  function prepareViewCard() {
+    var card = $("viewCard");
+    card.classList.remove("locked");
+    $("viewOk").hidden = false;
+    $("viewLoginBtn").hidden = true;
+    $("letterDeleteBtn").hidden = true;
+    resetDeleteBtn();
+  }
+
+  function showLockedModal(item) {
+    prepareViewCard();
+    var card = $("viewCard");
+    card.classList.add("locked");
+    $("viewOrn").innerHTML = htmlOrnament(item.ornament, item.color, 54);
+    $("viewKicker").textContent = "봉인된 장식";
+    $("viewTitle").textContent = (item.author || "익명의 친구") + "님이 달아 둔 장식이에요";
+    $("viewMsg").textContent = "12월 25일 0시에 열려요! 🔒";
+    $("viewFrom").textContent = "";
+    $("viewFrom").hidden = true;
+    $("viewDate").textContent = "조금만 기다려 주세요 💛";
+    openModal($("viewModal"));
+  }
+
+  function showOwnerOnlyModal(item) {
+    prepareViewCard();
+    var card = $("viewCard");
+    card.classList.add("locked");
+    $("viewOrn").innerHTML = htmlOrnament(item.ornament, item.color, 54);
+    $("viewKicker").textContent = "🔒 주인만 열람 가능";
+    $("viewTitle").textContent = "이 트리의 덕담은 주인만 열어 볼 수 있어요";
+    $("viewMsg").textContent = "주인이면 로그인해 주세요 🔒";
+    $("viewFrom").textContent = (item.author || "익명의 친구") + "님이 남긴 덕담이에요";
+    $("viewFrom").hidden = false;
+    $("viewDate").textContent = "";
+    $("viewOk").hidden = true;
+    $("viewLoginBtn").hidden = false;
+    openModal($("viewModal"));
+  }
+
+  function showLetterModal(item) {
+    prepareViewCard();
+    currentLetterItem = item;
+    $("viewOrn").innerHTML = htmlOrnament(item.ornament, item.color, 54);
+    $("viewKicker").textContent = "Merry Christmas 💌";
+    $("viewTitle").textContent = "크리스마스 덕담이 도착했어요";
+    $("viewMsg").textContent = String(item.message == null ? "" : item.message);
+    $("viewFrom").textContent = "— " + (item.author || "익명의 친구");
+    $("viewFrom").hidden = false;
+    $("viewDate").textContent = fmtDate(item.created_at);
+    $("letterDeleteBtn").hidden = false;
+    openModal($("viewModal"));
+  }
+
+  function onDeleteClick() {
+    if (!currentLetterItem || !auth.token) return;
+    var btn = $("letterDeleteBtn");
+    if (!deleteArmed) {
+      deleteArmed = true;
+      btn.classList.add("armed");
+      btn.textContent = "한 번 더 누르면 삭제돼요";
+      clearTimeout(deleteArmTimer);
+      deleteArmTimer = setTimeout(resetDeleteBtn, 3000);
+      return;
+    }
+    var itemId = currentLetterItem.id;
+    btn.disabled = true;
+    btn.textContent = "삭제하는 중...";
+    fetch(API + "/" + encodeURIComponent(itemId), {
+      method: "DELETE",
+      headers: authHeaders()
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data };
+      });
+    }).then(function (r) {
+      if (r.status === 200 && r.data && r.data.ok) {
+        resetDeleteBtn();
+        closeModal($("viewModal"));
+        currentLetterItem = null;
+        showToast("덕담을 삭제했어요.");
+        loadData(true);
+      } else if (r.status === 401 || r.status === 403) {
+        resetDeleteBtn();
+        showToast("로그인이 필요하거나 삭제 권한이 없어요.");
+      } else {
+        resetDeleteBtn();
+        showToast((r.data && r.data.message) || "삭제하지 못했어요.");
+      }
+    }).catch(function () {
+      resetDeleteBtn();
+      showToast("서버에 연결하지 못했어요. 다시 시도해 주세요.");
+    });
+  }
+
+  /* ---------------- add ornament modal ---------------- */
+
+  var selectedShape = "ball";
+  var selectedColor = "#ffb84d";
+
+  function buildPickers() {
+    var grid = $("shapeGrid");
+    SHAPES.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "shape-btn";
+      b.setAttribute("data-shape", s.id);
+      b.setAttribute("aria-pressed", s.id === selectedShape ? "true" : "false");
+      b.addEventListener("click", function () {
+        selectedShape = s.id;
+        updatePickerState();
+      });
+      grid.appendChild(b);
+    });
+
+    var row = $("colorRow");
+    PALETTE.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "color-btn";
+      b.setAttribute("data-color", c);
+      b.style.setProperty("--c", c);
+      b.setAttribute("aria-label", COLOR_NAMES[c]);
+      b.setAttribute("aria-pressed", c === selectedColor ? "true" : "false");
+      b.addEventListener("click", function () {
+        selectedColor = c;
+        updatePickerState();
+      });
+      row.appendChild(b);
+    });
+    updatePickerState();
+  }
+
+  function updatePickerState() {
+    var grid = $("shapeGrid");
+    Array.prototype.forEach.call(grid.children, function (b) {
+      var shapeId = b.getAttribute("data-shape");
+      b.setAttribute("aria-pressed", shapeId === selectedShape ? "true" : "false");
+      b.innerHTML = htmlOrnament(shapeId, selectedColor, 30) + "<span></span>";
+      b.querySelector("span").textContent = ALLOWED_SHAPES[shapeId];
+    });
+    var row = $("colorRow");
+    Array.prototype.forEach.call(row.children, function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-color") === selectedColor ? "true" : "false");
+    });
+    $("addPreview").innerHTML = htmlOrnament(selectedShape, selectedColor, 44);
+    $("addPreviewName").textContent = ALLOWED_SHAPES[selectedShape] + " · " + COLOR_NAMES[selectedColor];
+  }
+
+  function updateCounter() {
+    var ta = $("messageInput");
+    var len = ta.value.length;
+    $("msgCount").textContent = String(len);
+    $("msgCounter").classList.toggle("near", len >= 450);
+    updateSubmitState();
+  }
+
+  function updateSubmitState() {
+    var empty = $("messageInput").value.trim().length === 0;
+    $("submitBtn").disabled = state.submitting || cooldownLeft > 0 || empty;
+    if (!state.submitting) {
+      $("submitBtn").textContent = cooldownLeft > 0 ? "잠시 후 다시 시도할 수 있어요 (" + cooldownLeft + "초)" : "트리에 달기 🎄";
+    }
+  }
+
+  function showFormError(msg) {
+    var el = $("addError");
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function startCooldown(seconds) {
+    var secs = Math.max(1, Math.min(60, parseInt(seconds, 10) || 5));
+    clearInterval(cooldownTimer);
+    cooldownLeft = secs;
+    updateSubmitState();
+    showFormError("너무 빨라요! " + cooldownLeft + "초 뒤에 다시 달아 주세요.");
+    cooldownTimer = setInterval(function () {
+      cooldownLeft -= 1;
+      if (cooldownLeft <= 0) {
+        cooldownLeft = 0;
+        clearInterval(cooldownTimer);
+        showFormError("");
+      } else {
+        showFormError("너무 빨라요! " + cooldownLeft + "초 뒤에 다시 달아 주세요.");
+      }
+      updateSubmitState();
+    }, 1000);
+  }
+
+  function openAddModal() {
+    if (state.mode !== "tree" || state.notFound) return;
+    if (cooldownLeft <= 0) showFormError("");
+    updatePickerState();
+    updateCounter();
+    openModal($("addModal"));
+    setTimeout(function () { $("messageInput").focus(); }, 220);
+  }
+
+  function submitOrnament() {
+    if (state.submitting || cooldownLeft > 0) return;
+    var message = $("messageInput").value.trim();
+    if (!message) {
+      showFormError("진심 쪽지를 적어 주세요.");
+      return;
+    }
+    showFormError("");
+    state.submitting = true;
+    var btn = $("submitBtn");
+    btn.textContent = "다는 중...";
+    updateSubmitState();
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        tree_id: state.treeId,
+        author: $("authorInput").value.trim(),
+        message: message,
+        ornament: selectedShape,
+        color: selectedColor
+      })
+    }).then(function (res) {
+      var retryAfter = res.headers.get("Retry-After");
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data, retryAfter: retryAfter };
+      });
+    }).then(function (r) {
+      state.submitting = false;
+      if (r.status === 201 && r.data && r.data.ok) {
+        closeModal($("addModal"));
+        $("messageInput").value = "";
+        $("authorInput").value = "";
+        updateCounter();
+        showToast("장식을 달았어요! 🎄");
+        updateSubmitState();
+        return loadData(true);
+      }
+      if (r.status === 429) {
+        startCooldown(r.retryAfter || 5);
+        return;
+      }
+      if (r.status === 404) {
+        showFormError("트리를 찾을 수 없어요. 새로고침 후 다시 시도해 주세요.");
+      } else if (r.status === 409) {
+        showFormError((r.data && r.data.message) || "트리에 장식이 가득 찼어요.");
+      } else {
+        showFormError((r.data && r.data.message) || "장식을 달지 못했어요. 잠시 후 다시 시도해 주세요.");
+      }
+      updateSubmitState();
+    }).catch(function () {
+      state.submitting = false;
+      showFormError("서버에 연결하지 못했어요. 다시 시도해 주세요.");
+      updateSubmitState();
+    });
+  }
+
+  /* ---------------- auth modal ---------------- */
+
+  function showAuthError(panel, msg) {
+    var el = panel === "login" ? $("authLoginError") : $("authRegError");
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function updateAuthButtons() {
+    var regEmpty = $("regUsername").value.trim().length === 0 ||
+      $("regPassword").value.length === 0 || $("regTitle").value.trim().length === 0;
+    $("regSubmit").disabled = authSubmitting || authCooldownLeft > 0 || regEmpty;
+    if (!authSubmitting) {
+      $("regSubmit").textContent = authCooldownLeft > 0
+        ? "잠시 후 다시 시도할 수 있어요 (" + authCooldownLeft + "초)"
+        : "내 트리 만들기 🌲";
+    }
+    var logEmpty = $("logUsername").value.trim().length === 0 || $("logPassword").value.length === 0;
+    $("logSubmit").disabled = authSubmitting || logEmpty;
+    if (!authSubmitting) $("logSubmit").textContent = "로그인";
+  }
+
+  function startAuthCooldown(seconds) {
+    var secs = Math.max(1, Math.min(60, parseInt(seconds, 10) || 10));
+    clearInterval(authCooldownTimer);
+    authCooldownLeft = secs;
+    updateAuthButtons();
+    showAuthError("register", "너무 빨라요! " + authCooldownLeft + "초 뒤에 다시 시도해 주세요.");
+    authCooldownTimer = setInterval(function () {
+      authCooldownLeft -= 1;
+      if (authCooldownLeft <= 0) {
+        authCooldownLeft = 0;
+        clearInterval(authCooldownTimer);
+        showAuthError("register", "");
+      } else {
+        showAuthError("register", "너무 빨라요! " + authCooldownLeft + "초 뒤에 다시 시도해 주세요.");
+      }
+      updateAuthButtons();
+    }, 1000);
+  }
+
+  function setAuthTab(tab) {
+    authTab = tab;
+    $("tabRegister").setAttribute("aria-selected", tab === "register" ? "true" : "false");
+    $("tabLogin").setAttribute("aria-selected", tab === "login" ? "true" : "false");
+    $("authRegisterPanel").hidden = tab !== "register";
+    $("authLoginPanel").hidden = tab !== "login";
+    $("authTitle").textContent = tab === "register" ? "내 트리 만들기 🌲" : "로그인";
+    showAuthError("register", "");
+    showAuthError("login", "");
+    updateAuthButtons();
+  }
+
+  function openAuthModal(tab) {
+    setAuthTab(tab || "register");
+    openModal($("authModal"));
+    setTimeout(function () {
+      if (authTab === "login") $("logUsername").focus();
+      else $("regUsername").focus();
+    }, 220);
+  }
+
+  function onAuthSuccess(data, isNew) {
+    auth = {
+      token: data.token || "",
+      username: data.user && data.user.username ? data.user.username : "",
+      tree_id: data.user && data.user.tree_id ? data.user.tree_id : (data.tree ? data.tree.id : ""),
+      title: data.tree && data.tree.title ? data.tree.title : ""
+    };
+    saveAuthData();
+    closeModal($("authModal"));
+    if (isNew) {
+      setWelcome(auth.tree_id);
+      showToast("내 트리를 만들었어요! 🎄");
+    } else {
+      showToast("로그인했어요! 내 트리로 이동할게요 🎄");
+    }
+    setTimeout(function () {
+      location.href = baseUrl() + "?t=" + encodeURIComponent(auth.tree_id);
+    }, 280);
+  }
+
+  function submitRegister() {
+    if (authSubmitting || authCooldownLeft > 0) return;
+    var username = $("regUsername").value.trim();
+    var password = $("regPassword").value;
+    var title = $("regTitle").value.trim();
+    if (!username || !password || !title) {
+      showAuthError("register", "아이디·비밀번호·트리 이름을 모두 입력해 주세요.");
+      return;
+    }
+    showAuthError("register", "");
+    authSubmitting = true;
+    updateAuthButtons();
+
+    fetch(API + "/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: username, password: password, title: title, greeting: $("regGreeting").value.trim() })
+    }).then(function (res) {
+      var retryAfter = res.headers.get("Retry-After");
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data, retryAfter: retryAfter };
+      });
+    }).then(function (r) {
+      authSubmitting = false;
+      if (r.status === 201 && r.data && r.data.ok && r.data.token) {
+        onAuthSuccess(r.data, true);
+        return;
+      }
+      if (r.status === 429) {
+        startAuthCooldown(r.retryAfter || 10);
+        return;
+      }
+      showAuthError("register", (r.data && r.data.message) || "가입하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      updateAuthButtons();
+    }).catch(function () {
+      authSubmitting = false;
+      showAuthError("register", "서버에 연결하지 못했어요. 다시 시도해 주세요.");
+      updateAuthButtons();
+    });
+  }
+
+  function submitLogin() {
+    if (authSubmitting) return;
+    var username = $("logUsername").value.trim();
+    var password = $("logPassword").value;
+    if (!username || !password) {
+      showAuthError("login", "아이디와 비밀번호를 입력해 주세요.");
+      return;
+    }
+    showAuthError("login", "");
+    authSubmitting = true;
+    updateAuthButtons();
+
+    fetch(API + "/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: username, password: password })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data };
+      });
+    }).then(function (r) {
+      authSubmitting = false;
+      if (r.status === 200 && r.data && r.data.ok && r.data.token) {
+        onAuthSuccess(r.data, false);
+        return;
+      }
+      showAuthError("login", (r.data && r.data.message) || "로그인하지 못했어요.");
+      updateAuthButtons();
+    }).catch(function () {
+      authSubmitting = false;
+      showAuthError("login", "서버에 연결하지 못했어요. 다시 시도해 주세요.");
+      updateAuthButtons();
+    });
+  }
+
+  function logout() {
+    var t = auth.token;
+    clearAuth();
+    if (t) {
+      fetch(API + "/auth/logout", { method: "POST", headers: { "Authorization": "Bearer " + t } }).catch(function () {});
+    }
+    showToast("로그아웃했어요.");
+    if (state.mode === "tree") {
+      loadData(true);
+    } else {
+      renderLanding();
+    }
+  }
+
+  /* ---------------- feedback modal ---------------- */
+
+  function showFeedbackError(msg) {
+    var el = $("feedbackError");
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function updateFeedbackState() {
+    var empty = $("feedbackMsg").value.trim().length === 0;
+    $("feedbackSubmit").disabled = feedbackSubmitting || feedbackCooldownLeft > 0 || empty;
+    if (!feedbackSubmitting) {
+      $("feedbackSubmit").textContent = feedbackCooldownLeft > 0
+        ? "잠시 후 다시 보낼 수 있어요 (" + feedbackCooldownLeft + "초)"
+        : "제보 보내기";
+    }
+  }
+
+  function updateFeedbackCounter() {
+    var len = $("feedbackMsg").value.length;
+    $("feedbackCount").textContent = String(len);
+    $("feedbackCounter").classList.toggle("near", len >= 360);
+    updateFeedbackState();
+  }
+
+  function startFeedbackCooldown(seconds) {
+    var secs = Math.max(1, Math.min(60, parseInt(seconds, 10) || 15));
+    clearInterval(feedbackCooldownTimer);
+    feedbackCooldownLeft = secs;
+    updateFeedbackState();
+    showFeedbackError("너무 빨라요! " + feedbackCooldownLeft + "초 뒤에 다시 보내 주세요.");
+    feedbackCooldownTimer = setInterval(function () {
+      feedbackCooldownLeft -= 1;
+      if (feedbackCooldownLeft <= 0) {
+        feedbackCooldownLeft = 0;
+        clearInterval(feedbackCooldownTimer);
+        showFeedbackError("");
+      } else {
+        showFeedbackError("너무 빨라요! " + feedbackCooldownLeft + "초 뒤에 다시 보내 주세요.");
+      }
+      updateFeedbackState();
+    }, 1000);
+  }
+
+  function openFeedbackModal() {
+    showFeedbackError("");
+    $("feedbackMsg").value = "";
+    $("feedbackNote").value = "";
+    updateFeedbackCounter();
+    var hasTree = state.mode === "tree" && !!state.treeId && !state.notFound;
+    $("feedbackAttachRow").hidden = !hasTree;
+    $("feedbackAttachTree").checked = hasTree;
+    $("feedbackAttachLabel").textContent = "현재 트리 ID 자동 첨부 (" + state.treeId + ")";
+    openModal($("feedbackModal"));
+    setTimeout(function () { $("feedbackMsg").focus(); }, 220);
+  }
+
+  function submitFeedback() {
+    if (feedbackSubmitting || feedbackCooldownLeft > 0) return;
+    var message = $("feedbackMsg").value.trim();
+    if (!message) {
+      showFeedbackError("내용을 적어 주세요.");
+      return;
+    }
+    showFeedbackError("");
+    feedbackSubmitting = true;
+    updateFeedbackState();
+    var attach = !$("feedbackAttachRow").hidden && $("feedbackAttachTree").checked;
+    var payload = {
+      message: message,
+      tree_id: attach ? state.treeId : "",
+      reply_note: $("feedbackNote").value.trim()
+    };
+    fetch(API + "/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      var retryAfter = res.headers.get("Retry-After");
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data, retryAfter: retryAfter };
+      });
+    }).then(function (r) {
+      feedbackSubmitting = false;
+      if (r.status === 201 && r.data && r.data.ok) {
+        closeModal($("feedbackModal"));
+        $("feedbackMsg").value = "";
+        $("feedbackNote").value = "";
+        updateFeedbackCounter();
+        showToast("소중한 의견 감사해요! 확인할게요 💌");
+        updateFeedbackState();
+        return;
+      }
+      if (r.status === 429) {
+        startFeedbackCooldown(r.retryAfter || 15);
+        return;
+      }
+      showFeedbackError((r.data && r.data.message) || "보내지 못했어요. 잠시 후 다시 시도해 주세요.");
+      updateFeedbackState();
+    }).catch(function () {
+      feedbackSubmitting = false;
+      showFeedbackError("서버에 연결하지 못했어요. 다시 시도해 주세요.");
+      updateFeedbackState();
+    });
+  }
+
+  /* ---------------- share modal + canvas card ---------------- */
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function seededRnd(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    // 단어(띄어쓰기) 단위로 줄바꿈하고, 한 단어가 너무 길 때만 글자 단위로 쪼갠다.
+    var lines = [], line = "";
+    var words = String(text).replace(/\s+/g, " ").trim().split(" ");
+    for (var wi = 0; wi < words.length; wi++) {
+      var w = words[wi];
+      if (!w) continue;
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxWidth) {
+        line = test;
+        continue;
+      }
+      if (line) { lines.push(line); line = ""; }
+      if (ctx.measureText(w).width <= maxWidth) {
+        line = w;
+        continue;
+      }
+      var chunk = "";
+      for (var ci = 0; ci < w.length; ci++) {
+        var t2 = chunk + w[ci];
+        if (ctx.measureText(t2).width > maxWidth && chunk) {
+          lines.push(chunk);
+          chunk = w[ci];
+        } else {
+          chunk = t2;
+        }
+      }
+      line = chunk;
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) {
+      var kept = lines.slice(0, maxLines);
+      var last = kept[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
+      kept[maxLines - 1] = last + "…";
+      lines = kept;
+    }
+    return lines;
+  }
+
+  async function buildShareCanvas() {
+    var W = 1080, H = 1350;
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    var x = c.getContext("2d");
+    var FONT = '"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
+
+    // background
+    var bg = x.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#0b1420");
+    bg.addColorStop(0.55, "#102133");
+    bg.addColorStop(1, "#16304a");
+    x.fillStyle = bg;
+    x.fillRect(0, 0, W, H);
+
+    function glow(cx, cy, r, color) {
+      var rg = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      rg.addColorStop(0, color);
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = rg;
+      x.beginPath();
+      x.arc(cx, cy, r, 0, Math.PI * 2);
+      x.fill();
+    }
+    glow(880, 120, 430, "rgba(31,107,74,.55)");
+    glow(160, 1220, 430, "rgba(37,64,110,.6)");
+    glow(540, 640, 460, "rgba(246,196,83,.08)");
+
+    // stars
+    var rnd = seededRnd(20261225);
+    for (var i = 0; i < 120; i++) {
+      var sx = rnd() * W, sy = rnd() * H * 0.62, sr = rnd() * 1.8 + 0.6;
+      x.globalAlpha = 0.3 + rnd() * 0.65;
+      x.fillStyle = rnd() > 0.8 ? "#ffe9a0" : "#ffffff";
+      x.beginPath();
+      x.arc(sx, sy, sr, 0, Math.PI * 2);
+      x.fill();
+    }
+    x.globalAlpha = 1;
+
+    // frame
+    roundRectPath(x, 30, 30, W - 60, H - 60, 44);
+    x.strokeStyle = "rgba(246,196,83,.35)";
+    x.lineWidth = 3;
+    x.stroke();
+
+    x.textAlign = "center";
+    x.textBaseline = "alphabetic";
+
+    // eyebrow
+    x.fillStyle = "#f6c453";
+    x.font = "700 30px " + FONT;
+    try { x.letterSpacing = "10px"; } catch (e) {}
+    x.fillText("MERRY CHRISTMAS", 540, 112);
+    try { x.letterSpacing = "0px"; } catch (e) {}
+
+    // title
+    var title = displayTitle();
+    x.font = "800 72px " + FONT;
+    var titleLines = wrapCanvasText(x, title, 880, 2);
+    var ty = 200;
+    x.fillStyle = "#fff7e2";
+    titleLines.forEach(function (ln) { x.fillText(ln, 540, ty); ty += 86; });
+
+    // greeting (max 1 line)
+    if (state.tree && state.tree.greeting) {
+      x.font = "500 32px " + FONT;
+      x.fillStyle = "#b9cde0";
+      var gLines = wrapCanvasText(x, state.tree.greeting, 820, 1);
+      x.fillText(gLines[0], 540, ty + 6);
+      ty += 46;
+    }
+
+    // tree geometry (dynamic scale so it fits above the banner)
+    var oy = Math.max(ty + 14, 360);
+    var ts = Math.min(1.32, (1080 - oy) / 520);
+    var ox = 540 - 200 * ts;
+    function P(px, py) { return [ox + px * ts, oy + py * ts]; }
+    function poly(pts, fill, stroke) {
+      x.beginPath();
+      pts.forEach(function (p, idx) {
+        var q = P(p[0], p[1]);
+        if (idx === 0) x.moveTo(q[0], q[1]); else x.lineTo(q[0], q[1]);
+      });
+      x.closePath();
+      if (fill) { x.fillStyle = fill; x.fill(); }
+      if (stroke) { x.strokeStyle = stroke; x.lineWidth = 4; x.lineJoin = "round"; x.stroke(); }
+    }
+
+    // ground
+    var gp = P(200, 498);
+    x.save();
+    x.translate(gp[0], gp[1]);
+    x.scale(1, 0.12);
+    x.beginPath();
+    x.arc(0, 0, 192 * ts, 0, Math.PI * 2);
+    x.fillStyle = "rgba(191,216,242,.2)";
+    x.fill();
+    x.restore();
+
+    // trunk
+    var tr1 = P(186, 436), tr2 = P(214, 486);
+    x.fillStyle = "#5a3a24";
+    roundRectPath(x, tr1[0], tr1[1], tr2[0] - tr1[0], tr2[1] - tr1[1], 8);
+    x.fill();
+
+    // tiers
+    function tierGrad(c1, c2) {
+      var lg = x.createLinearGradient(0, P(200, 58)[1], 0, P(200, 450)[1]);
+      lg.addColorStop(0, c1);
+      lg.addColorStop(1, c2);
+      return lg;
+    }
+    poly([[200, 230], [62, 450], [338, 450]], tierGrad("#247a55", "#0d3a2a"), "#0a2e21");
+    poly([[200, 140], [96, 320], [304, 320]], tierGrad("#2e9468", "#124a35"), "#0a2e21");
+    poly([[200, 58], [128, 200], [272, 200]], tierGrad("#2e9468", "#124a35"), "#0a2e21");
+
+    // gifts
+    function gift(px, py, w, h, color, lid) {
+      var a = P(px, py);
+      var gw = w * ts, gh = h * ts;
+      x.fillStyle = color;
+      roundRectPath(x, a[0], a[1] + gh * 0.16, gw, gh * 0.84, 8);
+      x.fill();
+      x.fillStyle = lid;
+      roundRectPath(x, a[0] - 3, a[1], gw + 6, gh * 0.26, 6);
+      x.fill();
+      x.fillStyle = "#f6c453";
+      x.fillRect(a[0] + gw * 0.4, a[1], gw * 0.2, gh);
+    }
+    gift(58, 466, 30, 31, "#b48cff", "#c7a6ff");
+    gift(92, 452, 48, 50, "#e5484d", "#f26166");
+    gift(250, 458, 56, 46, "#4c8bf5", "#6ba3ff");
+    gift(178, 478, 34, 32, "#3ddc97", "#63e8ad");
+
+    // string lights
+    LIGHTS.forEach(function (pos, idx) {
+      var q = P(pos[0], pos[1]);
+      x.fillStyle = LIGHT_COLORS[idx % LIGHT_COLORS.length];
+      x.beginPath();
+      x.arc(q[0], q[1], 3.4 * ts, 0, Math.PI * 2);
+      x.fill();
+    });
+
+    // golden star
+    var sp = P(200, 34);
+    x.save();
+    x.translate(sp[0], sp[1]);
+    var sg = x.createRadialGradient(0, 0, 0, 0, 0, 58 * ts);
+    sg.addColorStop(0, "rgba(255,233,160,.85)");
+    sg.addColorStop(1, "rgba(255,209,102,0)");
+    x.fillStyle = sg;
+    x.beginPath();
+    x.arc(0, 0, 58 * ts, 0, Math.PI * 2);
+    x.fill();
+    x.beginPath();
+    for (var k = 0; k < 10; k++) {
+      var ang = -Math.PI / 2 + k * Math.PI / 5;
+      var rad = (k % 2 ? 8.5 : 20) * ts;
+      var stx = rad * Math.cos(ang), sty = rad * Math.sin(ang);
+      if (k === 0) x.moveTo(stx, sty); else x.lineTo(stx, sty);
+    }
+    x.closePath();
+    x.fillStyle = "#ffd45e";
+    x.fill();
+    x.strokeStyle = "#fff3c4";
+    x.lineWidth = 2;
+    x.stroke();
+    x.restore();
+
+    // ornaments (actual SVG icons rasterized)
+    var drawItems = state.items.slice(0, TREE_SLOTS);
+    var imgs = await Promise.all(drawItems.map(function (it) {
+      return ornamentImage(it.ornament, it.color);
+    }));
+    for (var oi = 0; oi < drawItems.length; oi++) {
+      var img = imgs[oi];
+      if (!img) continue;
+      var q = P(SLOTS[oi][0], SLOTS[oi][1]);
+      var d = 38 * ts;
+      x.save();
+      x.shadowColor = "rgba(0,0,0,.45)";
+      x.shadowBlur = 8;
+      x.shadowOffsetY = 4;
+      x.drawImage(img, q[0] - d / 2, q[1] - d / 2, d, d);
+      x.restore();
+    }
+
+    // overflow note
+    if (state.items.length > TREE_SLOTS) {
+      x.font = "600 26px " + FONT;
+      x.fillStyle = "#cfe0f2";
+      x.fillText("외 " + (state.items.length - TREE_SLOTS) + "개의 장식도 함께 달려 있어요", 540, oy + 520 * ts + 24);
+    }
+
+    // count banner
+    var by = 1122;
+    roundRectPath(x, 130, by, 820, 92, 46);
+    x.fillStyle = "rgba(255,255,255,.08)";
+    x.fill();
+    x.strokeStyle = "rgba(246,196,83,.5)";
+    x.lineWidth = 2.5;
+    x.stroke();
+    x.font = "700 38px " + FONT;
+    x.fillStyle = "#ffe08a";
+    var countText = state.unlocked
+      ? (state.items.length + "개의 진심이 도착했어요")
+      : ("달린 장식 " + state.items.length + "개 · 12월 25일 공개");
+    x.fillText(countText, 540, by + 60);
+
+    // footer
+    x.font = "500 26px " + FONT;
+    x.fillStyle = "#93a9c0";
+    x.fillText(state.unlocked ? "12월 25일, 트리가 활짝 열렸어요 🎄" : "12월 25일 0시에 트리가 활짝 열려요 🔒", 540, 1258);
+    x.font = "800 30px " + FONT;
+    x.fillStyle = "#f3f7fc";
+    x.fillText("daejin-xmas.pages.dev", 540, 1300);
+
+    return c;
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise(function (resolve) {
+      if (!canvas.toBlob) { resolve(null); return; }
+      try {
+        canvas.toBlob(function (blob) { resolve(blob); }, "image/png");
+      } catch (e) {
+        resolve(null);
+      }
+    });
+  }
+
+  function setShareButtons(on) {
+    $("saveShareBtn").disabled = !on;
+    $("shareNowBtn").disabled = !on;
+  }
+
+  async function generateShareCard() {
+    var token = ++shareGenToken;
+    shareState.canvas = null;
+    shareState.blob = null;
+    $("shareDesc").textContent = state.unlocked
+      ? "진심이 담긴 트리 카드를 이미지로 저장하거나 공유해 보세요."
+      : "12월 25일 전에는 초대 카드로 공유돼요. 덕담 내용은 카드에 담기지 않아요.";
+    var host = $("shareCanvasHost");
+    host.innerHTML = '<div class="share-loading">카드를 만드는 중...</div>';
+    setShareButtons(false);
+    try {
+      var canvas = await buildShareCanvas();
+      if (token !== shareGenToken) return;
+      var blob = await canvasToBlob(canvas);
+      if (token !== shareGenToken) return;
+      shareState.canvas = canvas;
+      shareState.blob = blob;
+      host.innerHTML = "";
+      canvas.className = "share-canvas";
+      host.appendChild(canvas);
+      setShareButtons(true);
+    } catch (e) {
+      if (token !== shareGenToken) return;
+      host.innerHTML = '<div class="share-loading">카드를 만들지 못했어요. 잠시 후 다시 시도해 주세요.</div>';
+    }
+  }
+
+  function openShareModal() {
+    if (state.mode !== "tree" || state.notFound || !state.tree) return;
+    openModal($("shareModal"));
+    generateShareCard();
+  }
+
+  function saveShareImage() {
+    if (!shareState.blob) return;
+    var url = URL.createObjectURL(shareState.blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "xmas-tree-" + state.treeId + ".png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    showToast("이미지를 저장했어요! 🖼️");
+  }
+
+  function shareNow() {
+    var url = treeUrl(state.treeId);
+    var title = displayTitle();
+    var count = state.items.length;
+    var text = state.unlocked
+      ? (title + " — " + count + "개의 진심이 도착했어요 🎄")
+      : ("🎄 " + title + " — 달린 장식 " + count + "개 · 12월 25일 공개! 함께 덕담 장식을 달아 주세요");
+    var blob = shareState.blob;
+
+    function tryShare(payload, fallbackMsg) {
+      if (!navigator.share) {
+        copyText(url, fallbackMsg || "공유 기능이 없는 환경이라 링크를 복사했어요! 💌");
+        return;
+      }
+      navigator.share(payload).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(url, "공유창을 열지 못해 링크를 복사했어요! 💌");
+      });
+    }
+
+    if (blob && navigator.canShare && navigator.share) {
+      try {
+        var file = new File([blob], "xmas-tree-" + state.treeId + ".png", { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          tryShare({ files: [file], title: title, text: text + "\n" + url });
+          return;
+        }
+      } catch (e) {}
+    }
+    tryShare({ title: title, text: text, url: url });
+  }
+
+  /* ---------------- toast / copy ---------------- */
+
+  function showToast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(ok ? okMsg : "링크 복사에 실패했어요. 주소창의 주소를 복사해 주세요.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(okMsg);
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function copyLink() {
+    copyText(treeUrl(state.treeId), "링크를 복사했어요! 친구에게 붙여넣어 보내 보세요 💌");
+  }
+
+  /* ---------------- data ---------------- */
+
+  function loadData(silent) {
+    if (state.mode !== "tree") return Promise.resolve();
+    return fetch(API + "?tree=" + encodeURIComponent(state.treeId), {
+      cache: "no-store",
+      headers: authHeaders()
+    }).then(function (res) {
+      if (res.status === 404) {
+        state.loaded = true;
+        state.failed = false;
+        state.notFound = true;
+        state.tree = null;
+        state.items = [];
+        state.isOwner = false;
+        state.ownerOnly = true;
+        state.sig = "";
+        renderSlots({});
+        renderTreeMeta();
+        return null;
+      }
+      if (!res.ok) throw new Error("status " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (data == null) return;
+      if (!data || data.ok !== true || !data.tree) throw new Error("bad payload");
+      var prevIds = {};
+      state.items.forEach(function (it) { prevIds[it.id] = true; });
+      state.failed = false;
+      state.loaded = true;
+      state.notFound = false;
+      state.unlocked = !!data.unlocked;
+      state.tree = data.tree;
+      state.isOwner = !!data.is_owner;
+      state.ownerOnly = !!data.owner_only;
+
+      var serverNow = Date.parse(data.server_now);
+      if (!isNaN(serverNow)) state.offset = serverNow - Date.now();
+      var unlockAt = Date.parse(data.unlock_at);
+      if (!isNaN(unlockAt)) state.unlockAt = unlockAt;
+
+      var items = Array.isArray(data.items) ? data.items : [];
+      state.items = items;
+
+      // 로그인 정보 최신화(내 트리 이름 등)
+      if (auth.token && state.isOwner && auth.tree_id === state.treeId) {
+        auth.username = auth.username || (data.tree && data.tree.owner) || "";
+        auth.title = data.tree.title || auth.title;
+        saveAuthData();
+      }
+
+      var sig = (state.unlocked ? "1" : "0") + "|" + (state.isOwner ? "1" : "0") + "|" +
+        JSON.stringify(state.tree || {}) + "|" + items.map(function (it) {
+          return [it.id, it.ornament, it.color, it.author, it.created_at, it.message == null ? "" : it.message].join("~");
+        }).join("|");
+
+      if (sig !== state.sig) {
+        var hasPrev = state.sig !== "";
+        var newIds = {};
+        if (hasPrev) {
+          items.forEach(function (it) { if (!prevIds[it.id]) newIds[it.id] = true; });
+        }
+        state.sig = sig;
+        renderSlots(newIds);
+      }
+      renderTreeMeta();
+    }).catch(function () {
+      state.failed = true;
+      if (!silent && state.loaded) showToast("서버와 연결하지 못했어요. 잠시 후 다시 불러올게요.");
+      renderTreeMeta();
+    });
+  }
+
+  /* ---------------- snow ---------------- */
+
+  function startSnow() {
+    var canvas = $("snow");
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var w = 0, h = 0, flakes = [], raf = 0, running = false;
+
+    function spawn(initial) {
+      var r = Math.random() * 2.1 + 0.8;
+      return {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : -10,
+        r: r,
+        v: (0.25 + Math.random() * 0.7) * (r / 1.8),
+        drift: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.3 + Math.random() * 0.55
+      };
+    }
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = w < 560 ? Math.min(34, Math.max(18, Math.floor(w / 12))) : Math.min(70, Math.floor(w / 16));
+      flakes = [];
+      for (var i = 0; i < count; i++) flakes.push(spawn(true));
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.v;
+        f.x += f.drift + Math.sin((t || 0) / 1900 + f.phase) * 0.22;
+        if (f.y > h + 10 || f.x < -12 || f.x > w + 12) {
+          var nf = spawn(false);
+          f.x = Math.random() * w;
+          f.y = -10;
+          f.r = nf.r;
+          f.v = nf.v;
+          f.drift = nf.drift;
+          f.phase = nf.phase;
+          f.alpha = nf.alpha;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255,255,255," + f.alpha.toFixed(2) + ")";
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function frame(t) {
+      if (!running) return;
+      draw(t);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (reduce || running) return;
+      running = true;
+      raf = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+
+    resize();
+    if (reduce) {
+      draw(0);
+    } else {
+      start();
+    }
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resize();
+        if (reduce) draw(0);
+      }, 160);
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+  }
+
+  /* ---------------- boot / init ---------------- */
+
+  function enterLanding() {
+    renderLanding();
+  }
+
+  function enterTree() {
+    state.mode = "tree";
+    loadData(true);
+  }
+
+  function boot() {
+    auth = loadAuth();
+    if (!state.treeId) {
+      if (auth.token) {
+        // 로그인 상태면 자동으로 자기 트리로 이동
+        fetch(API + "/auth/me", { headers: { "Authorization": "Bearer " + auth.token }, cache: "no-store" })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (r) {
+            if (r.ok && r.data && r.data.ok && r.data.user && r.data.user.tree_id) {
+              auth.username = r.data.user.username || auth.username;
+              auth.tree_id = r.data.user.tree_id;
+              auth.title = (r.data.tree && r.data.tree.title) || auth.title;
+              saveAuthData();
+              location.replace(baseUrl() + "?t=" + encodeURIComponent(auth.tree_id));
+            } else if (r.ok) {
+              clearAuth();
+              enterLanding();
+            } else if (r.data && r.data.error === "unauthorized") {
+              clearAuth();
+              enterLanding();
+            } else {
+              enterLanding();
+            }
+          })
+          .catch(function () { enterLanding(); });
+      } else {
+        enterLanding();
+      }
+    } else {
+      enterTree();
+    }
+  }
+
+  function init() {
+    buildLights();
+    buildPickers();
+    startSnow();
+
+    // landing actions
+    $("landingCreateBtn").addEventListener("click", function () { openAuthModal("register"); });
+    $("landingLoginBtn").addEventListener("click", function () { openAuthModal("login"); });
+
+    // tree actions
+    $("addBtn").addEventListener("click", openAddModal);
+    $("shareBtn").addEventListener("click", openShareModal);
+    $("copyBtn").addEventListener("click", copyLink);
+    $("copyShareLinkBtn").addEventListener("click", copyLink);
+    $("saveShareBtn").addEventListener("click", saveShareImage);
+    $("shareNowBtn").addEventListener("click", shareNow);
+    $("shareClose").addEventListener("click", function () { closeModal($("shareModal")); });
+
+    $("addClose").addEventListener("click", function () { closeModal($("addModal")); });
+    $("viewClose").addEventListener("click", function () { closeModal($("viewModal")); });
+    $("viewOk").addEventListener("click", function () { closeModal($("viewModal")); });
+    $("viewLoginBtn").addEventListener("click", function () {
+      closeModal($("viewModal"));
+      openAuthModal("login");
+    });
+    $("letterDeleteBtn").addEventListener("click", onDeleteClick);
+    $("submitBtn").addEventListener("click", submitOrnament);
+
+    // welcome card
+    $("copyWelcomeBtn").addEventListener("click", function () {
+      copyText(treeUrl(state.treeId), "내 트리 링크를 복사했어요! 친구에게 보내 보세요 💌");
+    });
+    $("shareWelcomeBtn").addEventListener("click", openShareModal);
+
+    // auth modal
+    $("authClose").addEventListener("click", function () { closeModal($("authModal")); });
+    $("tabRegister").addEventListener("click", function () { setAuthTab("register"); });
+    $("tabLogin").addEventListener("click", function () { setAuthTab("login"); });
+    $("regSubmit").addEventListener("click", submitRegister);
+    $("logSubmit").addEventListener("click", submitLogin);
+    ["regUsername", "regPassword", "regTitle", "regGreeting"].forEach(function (id) {
+      $(id).addEventListener("input", function () {
+        updateAuthButtons();
+        if (!$("authRegError").hidden && authCooldownLeft <= 0) showAuthError("register", "");
+      });
+    });
+    ["logUsername", "logPassword"].forEach(function (id) {
+      $(id).addEventListener("input", function () {
+        updateAuthButtons();
+        if (!$("authLoginError").hidden) showAuthError("login", "");
+      });
+    });
+    [["logUsername", "logPassword"], ["logPassword", null]].forEach(function (pair) {
+      $(pair[0]).addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          if (pair[1]) $(pair[1]).focus(); else submitLogin();
+        }
+      });
+    });
+    $("regTitle").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); $("regGreeting").focus(); }
+    });
+    $("regGreeting").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); submitRegister(); }
+    });
+
+    // feedback modal
+    $("feedbackBtn").addEventListener("click", openFeedbackModal);
+    $("feedbackClose").addEventListener("click", function () { closeModal($("feedbackModal")); });
+    $("feedbackSubmit").addEventListener("click", submitFeedback);
+    $("feedbackMsg").addEventListener("input", function () {
+      updateFeedbackCounter();
+      if (!$("feedbackError").hidden && feedbackCooldownLeft <= 0) showFeedbackError("");
+    });
+
+    // tree bar (delegated)
+    $("treeBar").addEventListener("click", function (ev) {
+      var target = ev.target;
+      var el = target && target.closest ? target.closest("[data-action]") : null;
+      if (!el) return;
+      ev.preventDefault();
+      var action = el.getAttribute("data-action");
+      if (action === "create" || action === "auth") openAuthModal("register");
+      else if (action === "logout") logout();
+    });
+
+    ["viewModal", "addModal", "authModal", "feedbackModal", "shareModal"].forEach(function (id) {
+      var backdrop = $(id);
+      backdrop.addEventListener("click", function (ev) {
+        if (ev.target === backdrop) closeModal(backdrop);
+      });
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        closeModal($("viewModal"));
+        closeModal($("addModal"));
+        closeModal($("authModal"));
+        closeModal($("feedbackModal"));
+        closeModal($("shareModal"));
+      }
+    });
+
+    $("messageInput").addEventListener("input", function () {
+      updateCounter();
+      if (!$("addError").hidden && cooldownLeft <= 0) showFormError("");
+    });
+    $("authorInput").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        $("messageInput").focus();
+      }
+    });
+
+    updateAuthButtons();
+    updateFeedbackState();
+    syncZone();
+    setInterval(syncZone, 1000);
+
+    setInterval(function () {
+      if (document.visibilityState === "visible" && state.mode === "tree") loadData(true);
+    }, 20000);
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && state.mode === "tree") loadData(true);
+    });
+
+    boot();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

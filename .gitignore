@@ -1,0 +1,16 @@
+# 런타임 데이터 (가입 계정·덕담·세션·제보)
+data/
+
+# 비밀값 / 설정
+*.env
+config.json
+
+# 로그
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store

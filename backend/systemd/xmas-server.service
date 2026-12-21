@@ -1,0 +1,21 @@
+[Unit]
+Description=Xmas Tree lightweight server (127.0.0.1:8788, /xmas + /api/xmas only)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/pickle-home-server
+Environment=PYTHONUNBUFFERED=1
+Environment=XMAS_PORT=8788
+ExecStart=/usr/bin/python3 -u /home/pi/pickle-home-server/xmas_server.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+StandardOutput=append:/home/pi/pickle-home-server/xmas-server.log
+StandardError=append:/home/pi/pickle-home-server/xmas-server.log
+
+[Install]
+WantedBy=multi-user.target
