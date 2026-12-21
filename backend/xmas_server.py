@@ -59,10 +59,10 @@ KST = timezone(timedelta(hours=9))
 UNLOCK_AT = datetime(2027, 1, 1, 0, 0, 0, tzinfo=KST)
 UNLOCK_AT_ISO = "2027-01-01T00:00:00+09:00"
 
-# Web Push (VAPID) — 공개 주소/제목은 모두 새 Pages 주소(daejin-2027) 기준
-VAPID_SUBJECT = "mailto:noreply@daejin-2027.pages.dev"
-PUSH_CLICK_BASE = "https://daejin-2027.pages.dev/?t="
-PUSH_ICON_URL = "https://daejin-2027.pages.dev/icon-192.png"
+# Web Push (VAPID) — 공개 주소/제목은 모두 새 Pages 주소(goodbye2026-2027) 기준
+VAPID_SUBJECT = "mailto:noreply@goodbye2026-2027.pages.dev"
+PUSH_CLICK_BASE = "https://goodbye2026-2027.pages.dev/?t="
+PUSH_ICON_URL = "https://goodbye2026-2027.pages.dev/icon-192.png"
 PUSH_TITLE = "🎆 새 메시지가 도착했어요!"
 PUSH_BODY_FMT = "누군가 내 2026·2027 타임캡슐에 한마디를 남겼어요 (현재 {count}개) · 1월 1일 0시에 열려요!"
 PUSH_TTL = 24 * 3600
@@ -96,9 +96,9 @@ DEFAULT_AUTHOR = "익명의 친구"
 ORNAMENTS = ("star", "firework", "lantern", "moon", "comet", "spark", "gift", "capsule")
 COLORS = ("#f6c453", "#ffe08a", "#ffb84d", "#ff7a6b", "#ff9fc7", "#b9a7ff", "#7fb8ff", "#7fe0c3")
 
-# CORS 허용 오리진: 새 Cloudflare Pages 프로젝트(daejin-2027)만 허용 (이전 daejin-xmas 제거)
+# CORS 허용 오리진: Cloudflare Pages 프로젝트(goodbye2026-2027)만 허용
 ALLOWED_ORIGINS = (
-    "https://daejin-2027.pages.dev",
+    "https://goodbye2026-2027.pages.dev",
 )
 
 ID_RE = re.compile(r"^[a-f0-9]{6,32}$")
