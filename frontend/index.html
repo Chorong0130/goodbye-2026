@@ -3,21 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1420">
-<meta name="description" content="대진대 크리스마스 덕담 트리 — 12월 25일 0시에 열리는 나만의 덕담 트리. 친구들이 무가입으로 덕담 장식을 달아 줄 수 있어요!">
-<title>대진대 크리스마스 덕담 트리 🎄</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#070d1f">
+<meta name="description" content="굿바이 2026 · 웰컴 2027 — 2027년 1월 1일 0시에 열리는 우리들의 연말 타임캡슐. 친구들이 무가입으로 한마디를 담아 줄 수 있어요!">
+<title>굿바이 2026 · 웰컴 2027 🎆</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="굿바이 2026">
 <style>
   :root{
-    --bg-0:#0b1420;
-    --bg-1:#132638;
-    --ink:#f3f7fc;
-    --muted:#9fb4cc;
+    --bg-0:#060b1c;
+    --bg-1:#0c1834;
+    --bg-2:#162a54;
+    --ink:#f4f7fd;
+    --muted:#9db0cd;
     --gold:#f6c453;
-    --gold-soft:#ffe08a;
-    --green:#3ddc97;
+    --gold-soft:#ffe9a8;
+    --champagne:#f0dcae;
+    --coral:#ff7a6b;
+    --sky:#7fb8ff;
     --line:rgba(255,255,255,.12);
-    --card:rgba(17,32,50,.86);
+    --card:rgba(12,24,52,.86);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -27,7 +36,7 @@
     color:var(--ink);
     min-height:100vh;
     min-height:100dvh;
-    background:linear-gradient(180deg,#0b1420 0%,#0f1e30 45%,#132638 100%) fixed;
+    background:linear-gradient(180deg,#060b1c 0%,#0a1530 48%,#12224a 100%) fixed;
     overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
   }
@@ -39,8 +48,8 @@
     pointer-events:none;
     background-image:
       radial-gradient(1.5px 1.5px at 7% 11%, rgba(255,255,255,.9), transparent 60%),
-      radial-gradient(1.2px 1.2px at 19% 24%, rgba(255,255,255,.75), transparent 60%),
-      radial-gradient(1.6px 1.6px at 31% 8%, rgba(255,246,214,.9), transparent 60%),
+      radial-gradient(1.2px 1.2px at 19% 24%, rgba(255,246,214,.8), transparent 60%),
+      radial-gradient(1.6px 1.6px at 31% 8%, rgba(255,233,160,.9), transparent 60%),
       radial-gradient(1.1px 1.1px at 44% 17%, rgba(255,255,255,.7), transparent 60%),
       radial-gradient(1.4px 1.4px at 58% 6%, rgba(255,255,255,.85), transparent 60%),
       radial-gradient(1.2px 1.2px at 69% 20%, rgba(255,246,214,.8), transparent 60%),
@@ -57,10 +66,10 @@
   @keyframes starTwinkle{from{opacity:.5}to{opacity:1}}
 
   .glow{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;opacity:.35}
-  .glow-a{width:340px;height:340px;background:#1f6b4a;top:-130px;right:-110px}
-  .glow-b{width:300px;height:300px;background:#27406e;bottom:-150px;left:-110px}
+  .glow-a{width:360px;height:360px;background:#27489c;top:-130px;right:-110px}
+  .glow-b{width:320px;height:320px;background:#8a6320;bottom:-150px;left:-110px}
 
-  #snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+  #sky{position:fixed;inset:0;z-index:1;pointer-events:none}
 
   .app{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:0 20px 46px}
 
@@ -68,13 +77,13 @@
   .hero{text-align:center;padding-top:34px}
   .eyebrow{margin:0 0 8px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);opacity:.92;font-weight:700}
   h1{margin:0;font-size:clamp(23px,5.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.28;text-shadow:0 0 26px rgba(246,196,83,.25);word-break:keep-all}
-  .sub{margin:10px auto 0;max-width:440px;color:var(--muted);font-size:14px;line-height:1.65;word-break:keep-all}
+  .sub{margin:10px auto 0;max-width:460px;color:var(--muted);font-size:14px;line-height:1.65;word-break:keep-all}
   .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
   .pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;color:#dbe8f6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .pill .pill-label{color:var(--muted);font-size:12px}
   .countdown strong{color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:.02em;font-weight:700}
-  .countdown.open strong{color:var(--green)}
-  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(61,220,151,.9)}
+  .countdown.open strong{color:var(--gold)}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(246,196,83,.9)}
   .badge strong{color:#fff}
 
   /* ---------- tree bar ---------- */
@@ -82,11 +91,11 @@
   .tree-chip{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#dbe8f6;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer;font-family:inherit;line-height:1.2;transition:background .15s,border-color .15s}
   .tree-chip:hover{background:rgba(255,255,255,.13)}
   .tree-chip.active{border-color:var(--gold);color:#ffe9a8}
-  .tree-chip.create{background:rgba(61,220,151,.14);border-color:rgba(61,220,151,.5);color:#d9fff0}
-  .tree-chip.create:hover{background:rgba(61,220,151,.24)}
+  .tree-chip.create{background:rgba(246,196,83,.14);border-color:rgba(246,196,83,.5);color:#ffefc4}
+  .tree-chip.create:hover{background:rgba(246,196,83,.24)}
 
   /* ---------- welcome card / not found ---------- */
-  .mine-card{margin:18px auto 0;max-width:520px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(246,196,83,.16),rgba(61,220,151,.12));border:1px solid rgba(246,196,83,.45);text-align:center}
+  .mine-card{margin:18px auto 0;max-width:520px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(246,196,83,.16),rgba(127,184,255,.12));border:1px solid rgba(246,196,83,.45);text-align:center}
   .mine-card h2{margin:0 0 6px;font-size:16px;font-weight:800;color:#fff3d6}
   .mine-card p{margin:0 0 12px;font-size:12.5px;color:#c2d5e8;line-height:1.55;word-break:break-all}
   .mine-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -94,25 +103,21 @@
   .notfound p{margin:0 0 16px;color:#dbe8f6;font-size:15px;line-height:1.6}
   .notfound a{text-decoration:none;display:inline-block}
 
-  /* ---------- tree ---------- */
+  /* ---------- scene ---------- */
   .stage{display:flex;flex-direction:column;align-items:center;margin-top:4px}
-  .tree-wrap{width:min(92vw,400px);filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
-  #tree{width:100%;height:auto;display:block;overflow:visible}
+  .scene-wrap{width:min(92vw,400px);filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+  #scene{width:100%;height:auto;display:block;overflow:visible}
+  .scene-kicker{font-size:10.5px;font-weight:700;letter-spacing:2.6px;fill:#ffe9a8;opacity:.9}
+  .scene-year{font-size:108px;font-weight:800;letter-spacing:2px;fill:url(#goldTextGrad);filter:drop-shadow(0 4px 18px rgba(246,196,83,.35))}
+  .lantern-float{animation:lanternFloat 6s ease-in-out infinite alternate}
+  @keyframes lanternFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 
-  .light{fill:currentColor;filter:drop-shadow(0 0 2.5px currentColor);animation:twinkle 2s ease-in-out infinite alternate}
-  @keyframes twinkle{from{opacity:.3}to{opacity:1}}
-
-  .star-glow{fill:url(#starGlow);transform-origin:center;transform-box:fill-box;animation:glowPulse 3s ease-in-out infinite alternate}
-  @keyframes glowPulse{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
-  .star-core{transform-origin:center;transform-box:fill-box;animation:starSway 4s ease-in-out infinite alternate}
-  @keyframes starSway{from{transform:rotate(-4deg) scale(.98)}to{transform:rotate(4deg) scale(1.04)}}
-
-  .slot-empty{fill:none;stroke:rgba(255,224,138,.26);stroke-width:1.4;stroke-dasharray:2.5 3.5}
+  .slot-empty{fill:none;stroke:rgba(255,233,168,.28);stroke-width:1.4;stroke-dasharray:2.5 3.5}
 
   .orn{cursor:pointer;outline:none;transform-origin:center;transform-box:fill-box;transition:transform .18s ease}
   .orn:hover,.orn:focus-visible{transform:scale(1.14)}
-  .orn:focus-visible svg{filter:drop-shadow(0 0 6px rgba(255,224,138,.95))}
-  .orn svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+  .orn:focus-visible svg{filter:drop-shadow(0 0 6px rgba(255,233,168,.95))}
+  .orn svg{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
   .orn.orn-new{animation:ornDrop .55s cubic-bezier(.2,1.4,.4,1) both}
   @keyframes ornDrop{0%{transform:translateY(-16px) scale(.4);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
   .orn.shake{animation:ornShake .55s ease}
@@ -133,25 +138,27 @@
 
   /* ---------- actions ---------- */
   .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-  .btn{appearance:none;border:0;border-radius:16px;padding:14px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .15s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;color:#0b1a14;line-height:1.2;text-decoration:none;text-align:center}
+  .btn{appearance:none;border:0;border-radius:16px;padding:14px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .15s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;color:#241a05;line-height:1.2;text-decoration:none;text-align:center}
   .btn:active{transform:scale(.97)}
-  .btn.primary{background:linear-gradient(135deg,#ffd76a 0%,#f6c453 35%,#3ddc97 100%);color:#10241a;box-shadow:0 10px 24px rgba(61,220,151,.28), inset 0 0 0 1px rgba(255,255,255,.2)}
-  .btn.primary:hover{box-shadow:0 12px 30px rgba(246,196,83,.4), inset 0 0 0 1px rgba(255,255,255,.2)}
+  .btn.primary{background:linear-gradient(135deg,#fff1c4 0%,#f6c453 42%,#e0a83a 100%);color:#241a05;box-shadow:0 10px 24px rgba(246,196,83,.28), inset 0 0 0 1px rgba(255,255,255,.25)}
+  .btn.primary:hover{box-shadow:0 12px 30px rgba(246,196,83,.42), inset 0 0 0 1px rgba(255,255,255,.25)}
   .btn.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
   .btn.ghost{background:rgba(255,255,255,.07);color:#e9f2fc;border:1px solid var(--line)}
   .btn.ghost:hover{background:rgba(255,255,255,.13)}
   .btn.ghost:disabled{opacity:.4;cursor:not-allowed}
+  .btn.ghost.on{border-color:var(--gold);color:#ffe9a8;background:rgba(246,196,83,.16)}
   .btn.wide{width:100%;padding:15px 20px;margin-top:6px}
   .btn.small{padding:10px 16px;font-size:13.5px;border-radius:13px}
-  .footnote{text-align:center;color:#7e95ad;font-size:12px;margin:18px 0 0;line-height:1.6;padding:0 8px}
-  .feedback-link{display:inline-block;margin-top:8px;background:transparent;border:0;color:#8ea5bd;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;padding:4px 8px}
+  .push-hint{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0;line-height:1.5;padding:0 8px}
+  .footnote{text-align:center;color:#7f93b3;font-size:12px;margin:18px 0 0;line-height:1.6;padding:0 8px}
+  .feedback-link{display:inline-block;margin-top:8px;background:transparent;border:0;color:#8fa4c4;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;padding:4px 8px}
   .feedback-link:hover{color:#cfe0f2}
 
   /* ---------- modals ---------- */
   body.modal-open{overflow:hidden}
-  .modal-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,10,18,.64);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .18s ease}
+  .modal-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,7,18,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .18s ease}
   .modal-backdrop.open{opacity:1}
-  .modal{position:relative;width:100%;max-width:440px;max-height:min(88vh,820px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:26px;padding:26px 22px 22px;background:linear-gradient(165deg,#16293f 0%,#0f1d2f 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(246,196,83,.07);transform:translateY(14px) scale(.97);transition:transform .22s cubic-bezier(.2,1.1,.3,1)}
+  .modal{position:relative;width:100%;max-width:440px;max-height:min(88vh,820px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:26px;padding:26px 22px 22px;background:linear-gradient(165deg,#152a52 0%,#0c1a37 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(246,196,83,.08);transform:translateY(14px) scale(.97);transition:transform .22s cubic-bezier(.2,1.1,.3,1)}
   .modal-backdrop.open .modal{transform:translateY(0) scale(1)}
   .modal-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#cfdcea;font-size:14px;cursor:pointer;display:grid;place-items:center;font-family:inherit;line-height:1}
   .modal-x:hover{background:rgba(255,255,255,.14)}
@@ -159,7 +166,7 @@
   /* letter card */
   .modal.letter{background:linear-gradient(170deg,#fffaf0 0%,#ffedcd 100%);color:#33291a;border:1px solid rgba(246,196,83,.65);text-align:center}
   .letter-kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a8761c;font-weight:800;margin:2px 0 8px}
-  .letter-orn{width:78px;height:78px;margin:2px auto 10px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#237a56,#0f3b2b);box-shadow:0 8px 18px rgba(18,59,43,.35)}
+  .letter-orn{width:78px;height:78px;margin:2px auto 10px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b4f8c,#111c3b);box-shadow:0 8px 18px rgba(17,28,59,.4)}
   .letter-orn svg{width:54px;height:54px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
   .letter h2{margin:0 0 12px;font-size:19px;line-height:1.45;color:#3a2c12;font-weight:800;padding:0 4px;word-break:keep-all}
   .letter-msg{margin:0 0 16px;font-size:16.5px;line-height:1.78;white-space:pre-wrap;word-break:break-word;color:#33281a;text-align:left;background:rgba(255,255,255,.6);border:1px solid rgba(168,118,28,.25);border-radius:16px;padding:16px}
@@ -167,7 +174,7 @@
   .letter-from{margin:0 0 4px;font-weight:800;color:#5a4217;font-size:14.5px}
   .letter-date{margin:0 0 16px;font-size:12.5px;color:#8b7448}
   .letter .modal-x{color:#6b552a;border-color:rgba(120,90,30,.3);background:rgba(255,255,255,.55)}
-  .letter .btn.primary{color:#10241a}
+  .letter .btn.primary{color:#241a05}
   .view-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
   .view-actions .btn.wide{margin-top:0}
   .letter-delete{margin-top:2px;background:transparent;border:1px solid rgba(176,69,58,.4);color:#b0453a;border-radius:13px;padding:10px 14px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .15s}
@@ -177,8 +184,8 @@
   /* forms */
   .add h2,.share-modal h2,.auth-modal h2,.feedback-modal h2{margin:0 0 6px;font-size:20px;font-weight:800}
   .modal-sub{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
-  .preview{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:radial-gradient(circle at 20% 20%,rgba(61,220,151,.16),rgba(255,255,255,.03));border:1px solid var(--line);margin-bottom:14px}
-  .preview-orn{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#237a56,#0f3b2b);flex:none}
+  .preview{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:radial-gradient(circle at 20% 20%,rgba(246,196,83,.16),rgba(255,255,255,.03));border:1px solid var(--line);margin-bottom:14px}
+  .preview-orn{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b4f8c,#111c3b);flex:none}
   .preview-orn svg{width:44px;height:44px;display:block}
   #addPreviewName{font-size:13px;color:#d7e6f5;font-weight:600}
   .field{display:block;margin-bottom:14px}
@@ -192,7 +199,7 @@
   .color-btn{width:36px;height:36px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;padding:0;transition:transform .15s;box-shadow:0 3px 8px rgba(0,0,0,.35)}
   .color-btn:hover{transform:scale(1.08)}
   .color-btn[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--c),0 0 12px var(--c)}
-  input[type=text],input[type=password],textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(4,12,22,.55);color:#f0f6fc;padding:12px 14px;font-size:15px;font-family:inherit;outline:none;transition:border-color .15s, box-shadow .15s}
+  input[type=text],input[type=password],textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(4,10,24,.55);color:#f0f6fc;padding:12px 14px;font-size:15px;font-family:inherit;outline:none;transition:border-color .15s, box-shadow .15s}
   input::placeholder,textarea::placeholder{color:#6f849b}
   input:focus,textarea:focus{border-color:rgba(246,196,83,.75);box-shadow:0 0 0 3px rgba(246,196,83,.18)}
   textarea{resize:vertical;min-height:108px;line-height:1.6}
@@ -203,12 +210,12 @@
   /* auth modal */
   .auth-tabs{display:flex;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:4px;margin:12px 0 14px}
   .auth-tab{flex:1;padding:10px 8px;border-radius:11px;border:0;background:transparent;color:#9fb4cc;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .15s}
-  .auth-tab[aria-selected="true"]{background:linear-gradient(135deg,rgba(246,196,83,.3),rgba(61,220,151,.25));color:#fff}
-  .auth-note{margin:2px 0 12px;font-size:11.5px;color:#8ea5bd;line-height:1.5;background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.25);border-radius:12px;padding:9px 11px}
+  .auth-tab[aria-selected="true"]{background:linear-gradient(135deg,rgba(246,196,83,.32),rgba(127,184,255,.22));color:#fff}
+  .auth-note{margin:2px 0 12px;font-size:11.5px;color:#a3b5cd;line-height:1.5;background:rgba(246,196,83,.08);border:1px solid rgba(246,196,83,.25);border-radius:12px;padding:9px 11px}
 
   /* feedback modal */
   .check-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#c9dbee;margin-bottom:14px;cursor:pointer;line-height:1.4}
-  .check-row input[type=checkbox]{width:18px;height:18px;accent-color:#3ddc97;flex:none;margin:0}
+  .check-row input[type=checkbox]{width:18px;height:18px;accent-color:#f6c453;flex:none;margin:0}
 
   /* share modal */
   .share-desc{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
@@ -218,7 +225,7 @@
   .share-row{display:flex;gap:8px}
   .share-row .btn{flex:1;padding:13px 10px;font-size:13.5px}
 
-  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);z-index:80;max-width:calc(100vw - 36px);width:max-content;background:rgba(12,24,38,.95);border:1px solid rgba(246,196,83,.4);color:#fff;padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;text-align:center;line-height:1.4}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);z-index:80;max-width:calc(100vw - 36px);width:max-content;background:rgba(8,18,40,.95);border:1px solid rgba(246,196,83,.4);color:#fff;padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;text-align:center;line-height:1.4}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   [hidden]{display:none !important}
@@ -232,7 +239,7 @@
     .shape-btn{font-size:10.5px}
   }
   @media (min-width:720px){
-    .tree-wrap{width:400px}
+    .scene-wrap{width:400px}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -240,148 +247,103 @@
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="glow glow-a" aria-hidden="true"></div>
 <div class="glow glow-b" aria-hidden="true"></div>
 
 <div class="app">
   <header class="hero">
-    <p class="eyebrow">Merry Christmas</p>
-    <h1 id="treeTitle">대진대 크리스마스 덕담 트리 🎄</h1>
-    <p class="sub" id="treeSub">12월 25일 0시에 열리는 나만의 덕담 트리</p>
+    <p class="eyebrow">GOODBYE 2026 · WELCOME 2027</p>
+    <h1 id="treeTitle">굿바이 2026 · 웰컴 2027 🎆</h1>
+    <p class="sub" id="treeSub">2027년 1월 1일 0시에 열리는 우리들의 연말 타임캡슐</p>
     <div class="meta">
       <div class="pill countdown" id="countdownPill">
-        <span class="pill-label">트리 열림까지</span>
-        <strong id="countdown">D-2 · 00:00:00</strong>
+        <span class="pill-label">타임캡슐 열림까지</span>
+        <strong id="countdown">D-9 · 00:00:00</strong>
       </div>
-      <div class="pill badge" id="badgePill" hidden><span class="dot" aria-hidden="true"></span>달린 장식 <strong id="ornamentCount">0</strong>개</div>
+      <div class="pill badge" id="badgePill" hidden><span class="dot" aria-hidden="true"></span>모인 한마디 <strong id="ornamentCount">0</strong>개</div>
     </div>
-    <nav class="treebar" id="treeBar" aria-label="계정 · 트리 이동"></nav>
+    <nav class="treebar" id="treeBar" aria-label="계정 · 타임캡슐 이동"></nav>
   </header>
 
   <main>
     <section class="mine-card" id="welcomeCard" hidden>
-      <h2>🎉 내 트리가 만들어졌어요!</h2>
+      <h2>🎉 내 타임캡슐이 만들어졌어요!</h2>
       <p id="welcomeUrl"></p>
       <div class="mine-actions">
-        <button class="btn primary small" id="copyWelcomeBtn" type="button">내 트리 링크 복사</button>
+        <button class="btn primary small" id="copyWelcomeBtn" type="button">내 타임캡슐 링크 복사</button>
         <button class="btn ghost small" id="shareWelcomeBtn" type="button">공유 카드 만들기 📸</button>
       </div>
     </section>
 
     <section class="notfound" id="notFoundCard" hidden>
-      <p>앗, 이 트리를 찾을 수 없어요.<br>주소가 바뀌었거나 삭제된 트리예요.</p>
-      <a class="btn primary" href="./">홈으로 가기 🎄</a>
+      <p>앗, 이 타임캡슐을 찾을 수 없어요.<br>주소가 바뀌었거나 삭제된 타임캡슐이에요.</p>
+      <a class="btn primary" href="./">홈으로 가기 🎆</a>
     </section>
 
-    <section class="stage" id="stage" aria-label="크리스마스 트리">
-      <div class="tree-wrap">
-        <svg id="tree" viewBox="0 0 400 520" role="img" aria-label="장식이 달린 크리스마스 트리">
+    <section class="stage" id="stage" aria-label="2026-2027 타임캡슐">
+      <div class="scene-wrap">
+        <svg id="scene" viewBox="0 0 400 520" role="img" aria-label="별과 불꽃이 빛나는 2027 타임캡슐">
           <defs>
-            <linearGradient id="tierGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2e9468"/>
-              <stop offset="1" stop-color="#124a35"/>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#070d20"/>
+              <stop offset=".55" stop-color="#0e1e43"/>
+              <stop offset="1" stop-color="#1b3468"/>
             </linearGradient>
-            <linearGradient id="tierGradDeep" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#247a55"/>
-              <stop offset="1" stop-color="#0d3a2a"/>
+            <linearGradient id="goldTextGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff3c8"/>
+              <stop offset=".5" stop-color="#ffd76a"/>
+              <stop offset="1" stop-color="#c9962f"/>
             </linearGradient>
-            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/>
-              <stop offset=".45" stop-color="#ffd166" stop-opacity=".32"/>
+            <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe9a0" stop-opacity=".85"/>
               <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#bfd8f2" stop-opacity=".26"/>
-              <stop offset="1" stop-color="#bfd8f2" stop-opacity="0"/>
-            </linearGradient>
+            <radialGradient id="glowWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffb84d" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+            </radialGradient>
           </defs>
-
-          <!-- snow ground -->
-          <ellipse cx="200" cy="498" rx="192" ry="24" fill="url(#groundGrad)"/>
-          <ellipse cx="200" cy="492" rx="150" ry="13" fill="#081320" opacity=".4"/>
-
-          <!-- trunk -->
-          <rect x="186" y="436" width="28" height="50" rx="5" fill="#5a3a24"/>
-          <rect x="186" y="436" width="9" height="50" rx="3" fill="#7a5235" opacity=".7"/>
-
-          <!-- tiers (bottom to top) -->
-          <polygon points="200,230 62,450 338,450" fill="url(#tierGradDeep)" stroke="#0a2e21" stroke-width="3" stroke-linejoin="round"/>
-          <polygon points="200,230 62,450 122,450 200,292" fill="#fff" opacity=".045"/>
-          <polygon points="200,140 96,320 304,320" fill="url(#tierGrad)" stroke="#0a2e21" stroke-width="3" stroke-linejoin="round"/>
-          <polygon points="200,140 96,320 136,320 200,182" fill="#fff" opacity=".06"/>
-          <polygon points="200,58 128,200 272,200" fill="url(#tierGrad)" stroke="#0a2e21" stroke-width="3" stroke-linejoin="round"/>
-          <polygon points="200,58 128,200 152,200 200,84" fill="#fff" opacity=".07"/>
-
-          <!-- gifts -->
-          <g>
-            <g transform="translate(58,466)">
-              <rect x="0" y="6" width="30" height="25" rx="4" fill="#b48cff"/>
-              <rect x="-2" y="2" width="34" height="9" rx="3" fill="#c7a6ff"/>
-              <rect x="12" y="2" width="6" height="29" fill="#f6c453"/>
-              <circle cx="11" cy="1" r="3.8" fill="none" stroke="#f6c453" stroke-width="1.8"/>
-              <circle cx="19" cy="1" r="3.8" fill="none" stroke="#f6c453" stroke-width="1.8"/>
-            </g>
-            <g transform="translate(92,452)">
-              <rect x="0" y="8" width="48" height="42" rx="5" fill="#e5484d"/>
-              <rect x="-3" y="2" width="54" height="13" rx="4" fill="#f26166"/>
-              <rect x="19" y="2" width="10" height="48" fill="#ffd166"/>
-              <path d="M24 2C19-5 8-5 7 0c-1 5 8 4 17 2zm0 0C29-5 40-5 41 0c1 5-8 4-17 2z" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round"/>
-            </g>
-            <g transform="translate(250,458)">
-              <rect x="0" y="8" width="56" height="38" rx="5" fill="#4c8bf5"/>
-              <rect x="-3" y="2" width="62" height="12" rx="4" fill="#6ba3ff"/>
-              <rect x="23" y="2" width="10" height="44" fill="#f6c453"/>
-              <path d="M28 2C23-5 12-5 11 0c-1 5 8 4 17 2zm0 0C33-5 44-5 45 0c1 5-8 4-17 2z" fill="none" stroke="#f6c453" stroke-width="2.4" stroke-linejoin="round"/>
-            </g>
-            <g transform="translate(178,478)">
-              <rect x="0" y="6" width="34" height="26" rx="4" fill="#3ddc97"/>
-              <rect x="-2" y="1" width="38" height="9" rx="3" fill="#63e8ad"/>
-              <rect x="13" y="1" width="7" height="31" fill="#fff" opacity=".85"/>
-            </g>
+          <rect x="8" y="8" width="384" height="504" rx="36" fill="url(#skyGrad)" stroke="rgba(246,196,83,.3)" stroke-width="1.4"/>
+          <g id="bgStars"></g>
+          <g transform="translate(46,58)">
+            <circle r="30" fill="url(#glowGold)" opacity=".4"/>
+            <path d="M6 -17 A19 19 0 1 0 17 12 A13.5 13.5 0 0 1 6 -17 Z" fill="#ffe9a8"/>
           </g>
-
-          <!-- string lights (JS fills) -->
-          <g id="lights"></g>
-
-          <!-- ornament slots (JS fills) -->
+          <g id="fireworks"></g>
+          <g id="lanterns"></g>
+          <text x="200" y="230" text-anchor="middle" class="scene-kicker">GOODBYE 2026 → WELCOME</text>
+          <text x="200" y="338" text-anchor="middle" class="scene-year">2027</text>
           <g id="slots"></g>
-
-          <!-- golden star -->
-          <g transform="translate(200,34)">
-            <circle class="star-glow" r="54" fill="url(#starGlow)"/>
-            <g class="star-core">
-              <polygon points="0,-20 5.0,-6.88 19.02,-6.18 8.08,2.63 11.76,16.18 0,8.5 -11.76,16.18 -8.08,2.63 -19.02,-6.18 -5.0,-6.88" fill="#ffd45e" stroke="#fff3c4" stroke-width="1.2" stroke-linejoin="round"/>
-              <circle cx="-6" cy="-6" r="2.2" fill="#fff" opacity=".7"/>
-            </g>
-          </g>
         </svg>
       </div>
-      <p class="hint" id="treeHint">장식을 눌러 보세요 ✨</p>
+      <p class="hint" id="treeHint">별빛을 눌러 보세요 ✨</p>
     </section>
 
     <section class="overflow" id="overflowSection" hidden>
-      <h2>함께 달린 장식들</h2>
+      <h2>함께 모인 한마디들</h2>
       <div class="chips" id="overflowChips"></div>
     </section>
 
     <section class="actions" id="landingActions" aria-label="시작하기" hidden>
-      <button class="btn primary" id="landingCreateBtn" type="button">내 트리 만들기 🌲</button>
+      <button class="btn primary" id="landingCreateBtn" type="button">내 타임캡슐 만들기 🌌</button>
       <button class="btn ghost" id="landingLoginBtn" type="button">로그인</button>
     </section>
 
-    <section class="actions" id="treeActions" aria-label="트리 꾸미기" hidden>
-      <button class="btn primary" id="addBtn" type="button">오너먼트 달기 🎁</button>
+    <section class="actions" id="treeActions" aria-label="타임캡슐 꾸미기" hidden>
+      <button class="btn primary" id="addBtn" type="button">한마디 남기기 ✨</button>
       <button class="btn ghost" id="shareBtn" type="button">공유하기 📸</button>
       <button class="btn ghost" id="copyBtn" type="button">🔗 링크 복사</button>
+      <button class="btn ghost" id="pushBtn" type="button" hidden>🔔 알림 켜기</button>
     </section>
+    <p class="push-hint" id="pushHint" hidden></p>
 
-    <p class="footnote" id="footnote">12월 25일 0시 전에는 누가 어떤 덕담을 남겼는지 볼 수 없어요 🔒<br>트리에 달아 둔 진심은 12월 25일 0시에 주인에게 열려요.</p>
+    <p class="footnote" id="footnote">1월 1일 0시 전에는 누가 어떤 한마디를 남겼는지 볼 수 없어요 🔒<br>타임캡슐에 담아 둔 한마디는 2027년 1월 1일 0시에 주인에게 열려요.</p>
     <div style="text-align:center"><button class="feedback-link" id="feedbackBtn" type="button">문의 / 오류 제보</button></div>
   </main>
 </div>
 
-<!-- ornament viewer modal -->
+<!-- message viewer modal -->
 <div class="modal-backdrop" id="viewModal" hidden>
   <div class="modal letter" id="viewCard" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
     <button class="modal-x" id="viewClose" type="button" aria-label="닫기">✕</button>
@@ -393,18 +355,18 @@
     <p class="letter-date" id="viewDate"></p>
     <div class="view-actions">
       <button class="btn primary wide" id="viewOk" type="button">확인</button>
-      <button class="btn primary wide" id="viewLoginBtn" type="button" hidden>로그인 / 내 트리 만들기</button>
-      <button class="letter-delete" id="letterDeleteBtn" type="button" hidden>이 덕담 삭제 🗑️</button>
+      <button class="btn primary wide" id="viewLoginBtn" type="button" hidden>로그인 / 내 타임캡슐 만들기</button>
+      <button class="letter-delete" id="letterDeleteBtn" type="button" hidden>이 한마디 삭제 🗑️</button>
     </div>
   </div>
 </div>
 
-<!-- add ornament modal -->
+<!-- add message modal -->
 <div class="modal-backdrop" id="addModal" hidden>
   <div class="modal add" role="dialog" aria-modal="true" aria-labelledby="addTitle">
     <button class="modal-x" id="addClose" type="button" aria-label="닫기">✕</button>
-    <h2 id="addTitle">트리에 장식 달기</h2>
-    <p class="modal-sub">마음을 담은 장식을 하나 골라 트리에 달아 주세요.</p>
+    <h2 id="addTitle">타임캡슐에 한마디 남기기</h2>
+    <p class="modal-sub">2026년을 닫고 2027년을 여는 한마디를 담아 주세요. 1월 1일 0시에 주인에게 열려요.</p>
 
     <div class="preview">
       <div class="preview-orn" id="addPreview"></div>
@@ -412,8 +374,8 @@
     </div>
 
     <div class="field">
-      <span class="label">오너먼트 모양</span>
-      <div class="shape-grid" id="shapeGrid" role="group" aria-label="오너먼트 모양 선택"></div>
+      <span class="label">별빛 모양</span>
+      <div class="shape-grid" id="shapeGrid" role="group" aria-label="별빛 모양 선택"></div>
     </div>
 
     <div class="field">
@@ -427,13 +389,13 @@
     </label>
 
     <label class="field">
-      <span class="label">진심 쪽지 <em>12월 25일 0시에 주인에게 공개돼요 🔒</em></span>
-      <textarea id="messageInput" maxlength="500" rows="4" placeholder="따뜻한 한 마디를 남겨 주세요..."></textarea>
+      <span class="label">한마디 <em>1월 1일 0시에 주인에게 공개돼요 🔒</em></span>
+      <textarea id="messageInput" maxlength="500" rows="4" placeholder="올 한 해 고마웠던 말 한마디 남겨줘 ✨"></textarea>
       <span class="counter" id="msgCounter"><span id="msgCount">0</span> / 500</span>
     </label>
 
     <p class="form-error" id="addError" role="alert" hidden></p>
-    <button class="btn primary wide" id="submitBtn" type="button" disabled>트리에 달기 🎄</button>
+    <button class="btn primary wide" id="submitBtn" type="button" disabled>타임캡슐에 담기 🎆</button>
   </div>
 </div>
 
@@ -443,30 +405,30 @@
     <button class="modal-x" id="authClose" type="button" aria-label="닫기">✕</button>
     <h2 id="authTitle">시작하기</h2>
     <div class="auth-tabs" role="tablist">
-      <button class="auth-tab" id="tabRegister" role="tab" aria-selected="true" data-tab="register" type="button">내 트리 만들기</button>
+      <button class="auth-tab" id="tabRegister" role="tab" aria-selected="true" data-tab="register" type="button">내 타임캡슐 만들기</button>
       <button class="auth-tab" id="tabLogin" role="tab" aria-selected="false" data-tab="login" type="button">로그인</button>
     </div>
 
     <div id="authRegisterPanel">
       <label class="field">
         <span class="label">아이디 <em>(영문·숫자·_ 3~16자)</em></span>
-        <input id="regUsername" type="text" maxlength="16" placeholder="예: rudolph_1225" autocomplete="username" autocapitalize="none" spellcheck="false">
+        <input id="regUsername" type="text" maxlength="16" placeholder="예: star_2027" autocomplete="username" autocapitalize="none" spellcheck="false">
       </label>
       <label class="field">
         <span class="label">비밀번호 <em>(4~64자)</em></span>
         <input id="regPassword" type="password" maxlength="64" placeholder="비밀번호" autocomplete="new-password">
       </label>
       <label class="field">
-        <span class="label">트리 이름 <em>(1~20자)</em></span>
-        <input id="regTitle" type="text" maxlength="20" placeholder="예: 산타의 트리">
+        <span class="label">타임캡슐 이름 <em>(1~20자)</em></span>
+        <input id="regTitle" type="text" maxlength="20" placeholder="예: 나의 2026·2027">
       </label>
       <label class="field">
         <span class="label">한 줄 인사 <em>(선택 · 0~60자)</em></span>
-        <input id="regGreeting" type="text" maxlength="60" placeholder="예: 덕담 한 마디 남겨 줘 🎄">
+        <input id="regGreeting" type="text" maxlength="60" placeholder="예: 올 한 해 고마웠던 말 한마디 남겨줘 ✨">
       </label>
       <p class="auth-note">🔒 비밀번호는 암호화(해시) 저장돼요. 이메일·전화번호 같은 개인정보는 받지 않아요.</p>
       <p class="form-error" id="authRegError" role="alert" hidden></p>
-      <button class="btn primary wide" id="regSubmit" type="button" disabled>내 트리 만들기 🌲</button>
+      <button class="btn primary wide" id="regSubmit" type="button" disabled>내 타임캡슐 만들기 🌌</button>
     </div>
 
     <div id="authLoginPanel" hidden>
@@ -478,7 +440,7 @@
         <span class="label">비밀번호</span>
         <input id="logPassword" type="password" maxlength="64" placeholder="비밀번호" autocomplete="current-password">
       </label>
-      <p class="auth-note">🔒 내 트리는 이 아이디로 로그인하면 어느 기기에서든 그대로 열려요.</p>
+      <p class="auth-note">🔒 내 타임캡슐은 이 아이디로 로그인하면 어느 기기에서든 그대로 열려요.</p>
       <p class="form-error" id="authLoginError" role="alert" hidden></p>
       <button class="btn primary wide" id="logSubmit" type="button" disabled>로그인</button>
     </div>
@@ -494,13 +456,13 @@
 
     <label class="field">
       <span class="label">내용 <em>(1~400자)</em></span>
-      <textarea id="feedbackMsg" maxlength="400" rows="4" placeholder="예: 장식이 달리지 않아요 / 이런 기능도 있으면 좋겠어요"></textarea>
+      <textarea id="feedbackMsg" maxlength="400" rows="4" placeholder="예: 한마디가 담기지 않아요 / 이런 기능도 있으면 좋겠어요"></textarea>
       <span class="counter" id="feedbackCounter"><span id="feedbackCount">0</span> / 400</span>
     </label>
 
     <label class="check-row" id="feedbackAttachRow">
       <input type="checkbox" id="feedbackAttachTree" checked>
-      <span id="feedbackAttachLabel">현재 트리 ID 자동 첨부</span>
+      <span id="feedbackAttachLabel">현재 타임캡슐 ID 자동 첨부</span>
     </label>
 
     <label class="field">
@@ -517,7 +479,7 @@
 <div class="modal-backdrop" id="shareModal" hidden>
   <div class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
     <button class="modal-x" id="shareClose" type="button" aria-label="닫기">✕</button>
-    <h2 id="shareTitle">트리 공유하기 📸</h2>
+    <h2 id="shareTitle">타임캡슐 공유하기 📸</h2>
     <p class="share-desc" id="shareDesc"></p>
     <div class="share-canvas-host" id="shareCanvasHost"></div>
     <button class="btn primary wide" id="saveShareBtn" type="button" disabled>이미지 저장 🖼️</button>
@@ -535,9 +497,9 @@
   "use strict";
 
   // 백엔드(xmas_server.py)가 있는 곳.
-  //  - Cloudflare Pages(daejin-xmas.pages.dev)에서는 xmas 전용 터널 주소로 호출
+  //  - Cloudflare Pages(daejin-2027.pages.dev)에서는 타임캡슐 전용 터널 주소로 호출
   //  - 터널에서 직접 /xmas/ 로 열릴 때는 같은 출처 상대 경로 사용
-  //  ※ 아래 값을 본인 백엔드가 노출된 터널 주소(예: https://YOUR-TUNNEL-URL.trycloudflare.com)로 바꿔 주세요.
+  // 실제 배포 시에는 아래 값을 본인 백엔드가 노출된 터널 주소로 교체하세요. (예시 placeholder)
   var PAGES_API_ORIGIN = "https://YOUR-TUNNEL-URL.trycloudflare.com";
   var API_ORIGIN = (function () {
     var h = location.hostname || "";
@@ -545,69 +507,62 @@
     return "";
   })();
   var API = API_ORIGIN + "/api/xmas";
+  var PAGES_HOST = "daejin-2027.pages.dev";
   var SVG_NS = "http://www.w3.org/2000/svg";
 
-  var DEFAULT_TITLE = "대진대 크리스마스 덕담 트리 🎄";
-  var LANDING_SUB = "12월 25일 0시에 열리는 나만의 덕담 트리";
+  var DEFAULT_TITLE = "굿바이 2026 · 웰컴 2027 🎆";
+  var LANDING_SUB = "2027년 1월 1일 0시에 열리는 우리들의 연말 타임캡슐";
+  var UNLOCK_AT_DEFAULT = Date.parse("2027-01-01T00:00:00+09:00");
   var LS_AUTH = "xmas_auth_v1";
   var SS_WELCOME = "xmas_welcome";
 
-  var PALETTE = ["#ff5d5d", "#ffb84d", "#4cd6a5", "#5bc0ff", "#b48cff", "#ff8fc7"];
+  var PALETTE = ["#f6c453", "#ffe08a", "#ffb84d", "#ff7a6b", "#ff9fc7", "#b9a7ff", "#7fb8ff", "#7fe0c3"];
   var COLOR_NAMES = {
-    "#ff5d5d": "산타 레드",
-    "#ffb84d": "골드",
-    "#4cd6a5": "민트 그린",
-    "#5bc0ff": "아이스 블루",
-    "#b48cff": "오로라 퍼플",
-    "#ff8fc7": "핑크"
+    "#f6c453": "골드",
+    "#ffe08a": "샴페인",
+    "#ffb84d": "앰버",
+    "#ff7a6b": "코랄",
+    "#ff9fc7": "로즈",
+    "#b9a7ff": "라벤더",
+    "#7fb8ff": "스카이",
+    "#7fe0c3": "민트"
   };
   var SHAPES = [
-    { id: "ball", name: "오너먼트" },
     { id: "star", name: "별" },
-    { id: "bell", name: "종" },
+    { id: "firework", name: "불꽃" },
+    { id: "lantern", name: "소원등" },
+    { id: "moon", name: "달" },
+    { id: "comet", name: "별똥별" },
+    { id: "spark", name: "반짝임" },
     { id: "gift", name: "선물" },
-    { id: "sock", name: "양말" },
-    { id: "snow", name: "눈꽃" },
-    { id: "cookie", name: "쿠키" },
-    { id: "candle", name: "양초" }
+    { id: "capsule", name: "캡슐" }
   ];
   var ALLOWED_SHAPES = {};
   SHAPES.forEach(function (s) { ALLOWED_SHAPES[s.id] = s.name; });
 
   var SLOTS = [
-    [177, 152], [223, 158], [200, 190],
-    [160, 232], [240, 236], [200, 255], [130, 289], [270, 292], [172, 300], [228, 304],
-    [128, 352], [272, 356], [200, 362], [102, 404], [298, 408],
-    [152, 412], [248, 416], [116, 436], [284, 438], [200, 434]
+    [104, 92], [200, 68], [298, 94],
+    [58, 200], [342, 190],
+    [56, 302], [344, 296],
+    [106, 404], [294, 398],
+    [152, 462], [248, 462], [200, 430]
   ];
   var TREE_SLOTS = SLOTS.length;
 
-  var LIGHT_COLORS = ["#ffd166", "#ff6b6b", "#5bc0ff", "#4cd6a5", "#ffb3d9"];
-  var LIGHTS = [
-    [178.4, 100.6], [155.4, 146], [135.2, 185.8], [221.6, 100.6], [244.6, 146], [264.8, 185.8],
-    [150, 200], [250, 200],
-    [153.2, 221], [129.3, 262.4], [106.4, 302], [246.8, 221], [270.7, 262.4], [293.6, 302],
-    [179.3, 263], [155.8, 300.4], [131, 340], [108.9, 375.2], [86.8, 410.4], [68.9, 439],
-    [220.7, 263], [244.2, 300.4], [269, 340], [291.1, 375.2], [313.2, 410.4], [331.1, 439],
-    [62, 450], [90, 450], [310, 450], [338, 450]
-  ];
-
-  // 첫 화면(랜딩) 미리보기용 샘플 장식
+  // 첫 화면(랜딩) 미리보기용 샘플 별빛
   var DEMO_ITEMS = [
-    { id: "demo01", ornament: "star", color: "#ffb84d" },
-    { id: "demo02", ornament: "ball", color: "#ff5d5d" },
-    { id: "demo03", ornament: "bell", color: "#4cd6a5" },
-    { id: "demo04", ornament: "snow", color: "#5bc0ff" },
-    { id: "demo05", ornament: "gift", color: "#b48cff" },
-    { id: "demo06", ornament: "cookie", color: "#ffb84d" },
-    { id: "demo07", ornament: "sock", color: "#ff8fc7" },
-    { id: "demo08", ornament: "ball", color: "#4cd6a5" },
-    { id: "demo09", ornament: "candle", color: "#ff5d5d" },
-    { id: "demo10", ornament: "star", color: "#5bc0ff" },
-    { id: "demo11", ornament: "ball", color: "#b48cff" },
-    { id: "demo12", ornament: "bell", color: "#ffb84d" },
-    { id: "demo13", ornament: "gift", color: "#ff8fc7" },
-    { id: "demo14", ornament: "snow", color: "#ff5d5d" }
+    { id: "demo01", ornament: "star", color: "#f6c453" },
+    { id: "demo02", ornament: "firework", color: "#ff7a6b" },
+    { id: "demo03", ornament: "lantern", color: "#ffb84d" },
+    { id: "demo04", ornament: "moon", color: "#ffe08a" },
+    { id: "demo05", ornament: "spark", color: "#7fb8ff" },
+    { id: "demo06", ornament: "comet", color: "#b9a7ff" },
+    { id: "demo07", ornament: "gift", color: "#ff9fc7" },
+    { id: "demo08", ornament: "capsule", color: "#7fe0c3" },
+    { id: "demo09", ornament: "star", color: "#ffe08a" },
+    { id: "demo10", ornament: "spark", color: "#7fe0c3" },
+    { id: "demo11", ornament: "firework", color: "#f6c453" },
+    { id: "demo12", ornament: "lantern", color: "#ff9fc7" }
   ];
 
   function parseTreeId() {
@@ -630,7 +585,7 @@
     unlocked: false,
     items: [],
     offset: 0,
-    unlockAt: Date.parse("2026-12-25T00:00:00+09:00"),
+    unlockAt: UNLOCK_AT_DEFAULT,
     sig: "",
     loaded: false,
     failed: false,
@@ -640,7 +595,7 @@
   var refreshTimer = null;
   var toastTimer = null;
   var cooldownTimer = null;
-  var cooldownLeft = 0;      // 오너먼트 달기 쿨다운 (5초)
+  var cooldownLeft = 0;      // 한마디 담기 쿨다운 (5초)
   var authCooldownLeft = 0;  // 가입 쿨다운 (10초)
   var authCooldownTimer = null;
   var authSubmitting = false;
@@ -654,6 +609,8 @@
   var currentLetterItem = null;
   var deleteArmed = false;
   var deleteArmTimer = null;
+  var pushState = { busy: false, subscribed: false, checking: false };
+  var lastFocus = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -672,71 +629,58 @@
 
   function shapeInner(type, color) {
     switch (type) {
-      case "ball":
-        return '<rect x="18" y="1" width="4" height="5" rx="2" fill="none" stroke="#f6c453" stroke-width="1.6"/>' +
-          '<rect x="15.5" y="5" width="9" height="6" rx="2" fill="#f6c453"/>' +
-          '<circle cx="20" cy="22" r="13.5" fill="' + color + '"/>' +
-          '<ellipse cx="15" cy="16.5" rx="3.2" ry="4.6" fill="#fff" opacity=".38" transform="rotate(-25 15 16.5)"/>';
       case "star":
-        return '<polygon points="' + starPoints(20, 21, 15.5, 6.8, 5) + '" fill="' + color + '" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/>' +
-          '<circle cx="16" cy="17" r="1.8" fill="#fff" opacity=".45"/>';
-      case "bell":
-        return '<rect x="18.4" y="2" width="3.2" height="5" rx="1.6" fill="#f6c453"/>' +
-          '<path d="M20 6.5c-6.2 0-9.6 4.9-9.6 11.2v5.6l-3.2 4.2h25.6l-3.2-4.2v-5.6c0-6.3-3.4-11.2-9.6-11.2z" fill="' + color + '"/>' +
-          '<ellipse cx="16" cy="14" rx="2" ry="3.6" fill="#fff" opacity=".3"/>' +
-          '<circle cx="20" cy="30.5" r="3.4" fill="#f6c453"/>';
+        return '<polygon points="' + starPoints(20, 21, 15, 6.6, 5) + '" fill="' + color + '" stroke="#fff" stroke-opacity=".4" stroke-width="1" stroke-linejoin="round"/>' +
+          '<circle cx="16" cy="17" r="1.8" fill="#fff" opacity=".5"/>';
+      case "firework": {
+        var out = "";
+        for (var i = 0; i < 10; i++) {
+          var a = Math.PI * 2 * i / 10;
+          var rr = i % 2 ? 11 : 14;
+          var x1 = (20 + Math.cos(a) * 4).toFixed(1), y1 = (20 + Math.sin(a) * 4).toFixed(1);
+          var x2 = (20 + Math.cos(a) * rr).toFixed(1), y2 = (20 + Math.sin(a) * rr).toFixed(1);
+          out += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<circle cx="' + x2 + '" cy="' + y2 + '" r="1.9" fill="' + color + '"/>';
+        }
+        return out + '<circle cx="20" cy="20" r="2.6" fill="#fff" opacity=".85"/>';
+      }
+      case "lantern":
+        return '<ellipse cx="20" cy="20" rx="12.5" ry="13.5" fill="' + color + '" opacity=".18"/>' +
+          '<path d="M12.5 20c0-5 3.2-8.5 7.5-8.5s7.5 3.5 7.5 8.5c0 4.2-1.6 7.6-3.2 10.2h-8.6C14.1 27.6 12.5 24.2 12.5 20z" fill="' + color + '"/>' +
+          '<rect x="13.4" y="10.2" width="13.2" height="2.6" rx="1.3" fill="#f6c453"/>' +
+          '<rect x="15" y="30" width="10" height="2.4" rx="1.2" fill="#f6c453"/>' +
+          '<ellipse cx="20" cy="21.5" rx="2.6" ry="4" fill="#fff3c4" opacity=".85"/>' +
+          '<path d="M20 32.4v3.4" stroke="#f6c453" stroke-width="1.2" stroke-linecap="round"/>';
+      case "moon":
+        return '<path d="M24.5 5.8a14.2 14.2 0 1 0 10.4 22.6 11.6 11.6 0 0 1-10.4-22.6z" fill="' + color + '" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/>' +
+          '<circle cx="15" cy="14" r="1.4" fill="#fff" opacity=".5"/>';
+      case "comet":
+        return '<path d="M29.5 10.5 L8 32 M26 16 L12 30 M19 8 L5 22" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" opacity=".72" fill="none"/>' +
+          '<polygon points="' + starPoints(27, 13, 8.2, 3.6, 5) + '" fill="' + color + '" stroke="#fff" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/>' +
+          '<circle cx="27" cy="13" r="1.5" fill="#fff" opacity=".75"/>';
+      case "spark":
+        return '<path d="M20 3.5c1.3 10.2 6.3 15.2 16.5 16.5C26.3 21.3 21.3 26.3 20 36.5 18.7 26.3 13.7 21.3 3.5 20 13.7 18.7 18.7 13.7 20 3.5z" fill="' + color + '"/>' +
+          '<circle cx="20" cy="20" r="2.4" fill="#fff" opacity=".78"/>';
       case "gift":
         return '<rect x="9" y="15" width="22" height="19" rx="3" fill="' + color + '"/>' +
           '<rect x="6.5" y="10" width="27" height="8" rx="3" fill="' + color + '"/>' +
           '<rect x="6.5" y="10" width="27" height="8" rx="3" fill="#000" opacity=".12"/>' +
           '<rect x="17.4" y="10" width="5.2" height="24" fill="#f6c453"/>' +
           '<path d="M20 10c-2.5-4.5-8-5.5-8.4-2.4-.4 3 4.6 3 8.4 2.4zm0 0c2.5-4.5 8-5.5 8.4-2.4.4 3-4.6 3-8.4 2.4z" fill="none" stroke="#f6c453" stroke-width="1.9" stroke-linejoin="round"/>';
-      case "sock":
-        return '<path d="M14 6h12v13c0 3 2.6 4.2 5.6 5.2 3 1 4.2 3.6 2.8 6.2-1.4 2.6-4.8 3.2-7.8 2.4L15 29.5c-3-.8-4.8-3.4-4.3-6.4.4-2.2 1.9-3.6 3.3-4.8z" fill="' + color + '"/>' +
-          '<rect x="12" y="3.5" width="16" height="5.6" rx="2.2" fill="#fff" opacity=".88"/>' +
-          '<ellipse cx="31.5" cy="29.5" rx="3.4" ry="2.8" fill="#fff" opacity=".3"/>';
-      case "snow": {
-        var arms = "";
-        for (var i = 0; i < 6; i++) {
-          var a = Math.PI / 6 + i * Math.PI / 3;
-          var dx = Math.cos(a), dy = Math.sin(a);
-          var x1 = (20 + dx * 14).toFixed(1), y1 = (21 + dy * 14).toFixed(1);
-          var bx = 20 + dx * 9, by = 21 + dy * 9;
-          var lx = (bx + Math.cos(a + 0.9) * 4).toFixed(1), ly = (by + Math.sin(a + 0.9) * 4).toFixed(1);
-          var rx = (bx + Math.cos(a - 0.9) * 4).toFixed(1), ry = (by + Math.sin(a - 0.9) * 4).toFixed(1);
-          arms += '<line x1="20" y1="21" x2="' + x1 + '" y2="' + y1 + '"/>' +
-            '<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + lx + '" y2="' + ly + '"/>' +
-            '<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + rx + '" y2="' + ry + '"/>';
-        }
-        return '<g stroke="' + color + '" stroke-width="2.4" stroke-linecap="round" fill="none">' + arms + '</g>' +
-          '<circle cx="20" cy="21" r="2.6" fill="#fff" opacity=".7"/>';
-      }
-      case "cookie":
-        return '<rect x="12.5" y="14.5" width="15" height="14" rx="6.5" fill="' + color + '"/>' +
-          '<rect x="3" y="16" width="18.5" height="6.2" rx="3.1" fill="' + color + '"/>' +
-          '<rect x="18.5" y="16" width="18.5" height="6.2" rx="3.1" fill="' + color + '"/>' +
-          '<rect x="12" y="26" width="6.4" height="11.5" rx="3.2" fill="' + color + '"/>' +
-          '<rect x="21.6" y="26" width="6.4" height="11.5" rx="3.2" fill="' + color + '"/>' +
-          '<circle cx="20" cy="10" r="7" fill="' + color + '"/>' +
-          '<circle cx="17.3" cy="9.2" r="1.15" fill="#4a2c1a"/>' +
-          '<circle cx="22.7" cy="9.2" r="1.15" fill="#4a2c1a"/>' +
-          '<path d="M17.6 12.4q2.4 1.8 4.8 0" stroke="#4a2c1a" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="20" cy="19" r="1.1" fill="#fff" opacity=".75"/>' +
-          '<circle cx="20" cy="23" r="1.1" fill="#fff" opacity=".75"/>';
-      case "candle":
-        return '<path d="M20 3.2c3.2 4.4 4.5 6.6 4.5 9a4.5 4.5 0 0 1-9 0c0-2.4 1.3-4.6 4.5-9z" fill="#ffd166"/>' +
-          '<rect x="19.2" y="14" width="1.6" height="2.5" fill="#6b4226"/>' +
-          '<rect x="13.5" y="16.5" width="13" height="19" rx="3" fill="' + color + '"/>' +
-          '<ellipse cx="16.8" cy="21" rx="1.6" ry="3" fill="#fff" opacity=".32"/>' +
-          '<path d="M15 22.5h4" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>' +
-          '<rect x="11" y="34" width="18" height="4" rx="2" fill="#f6c453"/>';
+      case "capsule":
+        return '<ellipse cx="20" cy="20" rx="11" ry="15" fill="' + color + '" opacity=".16"/>' +
+          '<rect x="13.5" y="8.5" width="13" height="23" rx="6.5" fill="' + color + '"/>' +
+          '<rect x="12" y="6" width="16" height="5" rx="2.5" fill="#f6c453"/>' +
+          '<rect x="12" y="29" width="16" height="5" rx="2.5" fill="#f6c453"/>' +
+          '<circle cx="20" cy="20" r="4.2" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>' +
+          '<circle cx="20" cy="20" r="1.5" fill="#fff" opacity=".85"/>';
       default:
-        return '<circle cx="20" cy="20" r="13" fill="#ffb84d"/>';
+        return '<polygon points="' + starPoints(20, 21, 15, 6.6, 5) + '" fill="#f6c453"/>';
     }
   }
 
-  function safeShape(t) { return ALLOWED_SHAPES[t] ? t : "ball"; }
-  function safeColor(c) { return COLOR_NAMES[c] ? c : "#ffb84d"; }
+  function safeShape(t) { return ALLOWED_SHAPES[t] ? t : "star"; }
+  function safeColor(c) { return COLOR_NAMES[String(c || "").toLowerCase()] ? String(c).toLowerCase() : "#f6c453"; }
 
   function svgOrnament(type, color, size) {
     var half = size / 2;
@@ -804,7 +748,7 @@
 
   function displayTitle() {
     if (!state.tree) return DEFAULT_TITLE;
-    return (state.tree.title || "친구") + "의 크리스마스 트리 🎄";
+    return (state.tree.title || "친구") + "의 타임캡슐 🎆";
   }
 
   function baseUrl() {
@@ -822,22 +766,59 @@
     return h;
   }
 
-  /* ---------------- tree lights & slots ---------------- */
+  /* ---------------- night sky scene ---------------- */
 
-  function buildLights() {
-    var g = $("lights");
-    var ns = SVG_NS;
-    LIGHTS.forEach(function (pos, i) {
-      var c = document.createElementNS(ns, "circle");
-      c.setAttribute("cx", pos[0]);
-      c.setAttribute("cy", pos[1]);
-      c.setAttribute("r", "2.6");
-      c.setAttribute("class", "light");
-      c.style.color = LIGHT_COLORS[i % LIGHT_COLORS.length];
-      c.style.animationDelay = ((i * 0.23) % 2).toFixed(2) + "s";
-      c.style.animationDuration = (1.6 + (i % 5) * 0.25).toFixed(2) + "s";
-      g.appendChild(c);
-    });
+  function burstSVG(cx, cy, R, color, rays, phase) {
+    var out = "";
+    for (var i = 0; i < rays; i++) {
+      var a = (Math.PI * 2 * i) / rays + (phase || 0);
+      var r1 = R * 0.2;
+      var r2 = R * (0.8 + 0.2 * ((i % 3) / 2));
+      var x1 = (cx + Math.cos(a) * r1).toFixed(1), y1 = (cy + Math.sin(a) * r1).toFixed(1);
+      var x2 = (cx + Math.cos(a) * r2).toFixed(1), y2 = (cy + Math.sin(a) * r2).toFixed(1);
+      out += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="1.9" stroke-linecap="round" opacity="' + (0.55 + (i % 2) * 0.35) + '"/>';
+      out += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + (2.1 + (i % 3) * 0.5) + '" fill="' + color + '"/>';
+    }
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * 0.1).toFixed(1) + '" fill="#fff" opacity=".85"/>';
+    return out;
+  }
+
+  function lanternSVG(cx, cy, s, color, delay) {
+    return '<g transform="translate(' + cx + ',' + cy + ')">' +
+      '<g class="lantern-float" style="animation-delay:' + (delay || 0) + 's">' +
+      '<g transform="scale(' + s + ')">' +
+      '<circle r="30" fill="url(#glowWarm)" opacity=".6"/>' +
+      '<path d="M-15 0c0-12 6.5-17 15-17s15 5 15 17c0 8.5-3.5 15-7.5 19.5h-15C-11.5 15-15 8.5-15 0z" fill="' + color + '"/>' +
+      '<rect x="-13" y="-21" width="26" height="5" rx="2.5" fill="#f6c453"/>' +
+      '<rect x="-9" y="17" width="18" height="4.5" rx="2.2" fill="#f6c453"/>' +
+      '<ellipse cx="0" cy="1" rx="4.6" ry="7" fill="#fff3c4" opacity=".9"/>' +
+      '<path d="M0 21.5v5" stroke="#f6c453" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</g></g></g>';
+  }
+
+  function buildScene() {
+    var stars = $("bgStars");
+    var rnd = seededRnd(20270101);
+    for (var i = 0; i < 44; i++) {
+      var c = document.createElementNS(SVG_NS, "circle");
+      c.setAttribute("cx", (14 + rnd() * 372).toFixed(1));
+      c.setAttribute("cy", (14 + rnd() * 492).toFixed(1));
+      c.setAttribute("r", (0.6 + rnd() * 1.2).toFixed(2));
+      c.setAttribute("opacity", (0.25 + rnd() * 0.6).toFixed(2));
+      c.setAttribute("fill", rnd() > 0.72 ? "#ffe9a8" : "#ffffff");
+      stars.appendChild(c);
+    }
+    $("fireworks").innerHTML =
+      burstSVG(116, 138, 46, "#f6c453", 13, 0.2) +
+      burstSVG(290, 146, 40, "#ff7a6b", 11, 0.5) +
+      burstSVG(330, 70, 26, "#7fb8ff", 9, 0.1) +
+      burstSVG(62, 420, 30, "#b9a7ff", 9, 0.3) +
+      burstSVG(338, 428, 28, "#ff9fc7", 9, 0.6) +
+      burstSVG(200, 118, 22, "#ffe08a", 8, 0.25);
+    $("lanterns").innerHTML =
+      lanternSVG(200, 150, 0.86, "#ffb84d", 0) +
+      lanternSVG(72, 462, 0.72, "#ff9fc7", 1.2) +
+      lanternSVG(328, 462, 0.72, "#7fb8ff", 2.1);
   }
 
   function syncZone() {
@@ -854,7 +835,7 @@
     var pill = $("countdownPill");
     var el = $("countdown");
     if (state.mode === "tree" && state.unlocked) {
-      el.textContent = "🎉 트리가 열렸어요!";
+      el.textContent = "🎆 타임캡슐이 열렸어요!";
       pill.classList.add("open");
       return;
     }
@@ -892,7 +873,7 @@
         orn.setAttribute("class", "orn" + (newIds && newIds[item.id] ? " orn-new" : ""));
         orn.setAttribute("tabindex", "0");
         orn.setAttribute("role", "button");
-        orn.setAttribute("aria-label", preview ? "미리보기 장식" : ((item.author || "익명의 친구") + "님이 달아 둔 장식 보기"));
+        orn.setAttribute("aria-label", preview ? "미리보기 별빛" : ((item.author || "익명의 친구") + "님이 담아 둔 한마디 보기"));
         orn.innerHTML = '<circle r="20" fill="transparent"/>' + svgOrnament(item.ornament, item.color, 36);
         (function (idx) {
           orn.addEventListener("click", function () { onOrnamentActivate(idx, orn); });
@@ -921,7 +902,7 @@
         btn.className = "chip" + (newIds && newIds[item.id] ? " orn-new" : "");
         btn.innerHTML = htmlOrnament(item.ornament, item.color, 24) + '<span class="chip-name"></span>';
         btn.querySelector(".chip-name").textContent = item.author || "익명의 친구";
-        btn.setAttribute("aria-label", (item.author || "익명의 친구") + "님이 달아 둔 장식 보기");
+        btn.setAttribute("aria-label", (item.author || "익명의 친구") + "님이 담아 둔 한마디 보기");
         btn.addEventListener("click", function () { onOrnamentActivate(idx, btn); });
         chips.appendChild(btn);
       });
@@ -952,10 +933,10 @@
 
     if (auth.token) {
       var onMine = state.mode === "tree" && state.treeId === auth.tree_id;
-      bar.appendChild(chip(onMine ? "⭐ 내 트리 (지금 보는 중)" : "⭐ 내 트리로 가기", "?t=" + encodeURIComponent(auth.tree_id), onMine ? "active" : ""));
+      bar.appendChild(chip(onMine ? "⭐ 내 타임캡슐 (지금 보는 중)" : "⭐ 내 타임캡슐로 가기", "?t=" + encodeURIComponent(auth.tree_id), onMine ? "active" : ""));
       bar.appendChild(btn("로그아웃", "logout", ""));
     } else {
-      bar.appendChild(btn("🔑 로그인 / 내 트리 만들기", "auth", "create"));
+      bar.appendChild(btn("🔑 로그인 / 내 타임캡슐 만들기", "auth", "create"));
     }
   }
 
@@ -975,11 +956,12 @@
     $("stage").hidden = false;
     $("treeActions").hidden = true;
     $("landingActions").hidden = false;
-    $("footnote").innerHTML = "12월 25일 0시 전에는 누가 어떤 덕담을 남겼는지 볼 수 없어요 🔒<br>친구에게 내 트리 링크를 보내 덕담 장식을 받아 보세요 🎄";
+    $("footnote").innerHTML = "1월 1일 0시 전에는 누가 어떤 한마디를 남겼는지 볼 수 없어요 🔒<br>친구에게 내 타임캡슐 링크를 보내 한마디를 받아 보세요 🎆";
 
-    $("treeHint").textContent = "내 트리를 만들면 친구들이 달아 준 덕담 장식이 여기에 차곡차곡 달려요 🎄";
+    $("treeHint").textContent = "내 타임캡슐을 만들면 친구들이 담아 준 한마디가 여기에 하나씩 모여요 🎆";
     renderTreeBar();
     renderSlots({});
+    updatePushUI();
     syncZone();
 
     // 서버 시각으로 카운트다운 보정 (실패해도 무시)
@@ -1000,14 +982,14 @@
     $("badgePill").hidden = notFound;
     $("treeTitle").textContent = notFound ? DEFAULT_TITLE : displayTitle();
     document.title = notFound ? DEFAULT_TITLE : displayTitle();
-    $("footnote").innerHTML = "12월 25일 0시 전에는 누가 어떤 덕담을 남겼는지 볼 수 없어요 🔒<br>트리에 달아 둔 진심은 12월 25일 0시에 주인에게 열려요.";
+    $("footnote").innerHTML = "1월 1일 0시 전에는 누가 어떤 한마디를 남겼는지 볼 수 없어요 🔒<br>타임캡슐에 담아 둔 한마디는 2027년 1월 1일 0시에 주인에게 열려요.";
 
     renderTreeBar();
-    if (notFound) return;
+    if (notFound) { updatePushUI(); return; }
 
     $("ornamentCount").textContent = String(state.items.length);
 
-    var sub = "따뜻한 덕담 장식을 달아 주세요. 12월 25일 0시에 주인에게 열려요!";
+    var sub = "올 한 해 고마웠던 말 한마디를 남겨 주세요. 1월 1일 0시에 주인에게 열려요!";
     if (state.tree && state.tree.greeting) sub = state.tree.greeting;
     $("treeSub").textContent = sub;
 
@@ -1017,25 +999,27 @@
     if (state.failed && !state.loaded) {
       hint.textContent = "서버와 연결하지 못했어요. 잠시 후 다시 불러올게요.";
     } else if (state.items.length === 0) {
-      hint.textContent = "아직 달린 장식이 없어요. 첫 번째 장식을 달아 보세요! 🎄";
+      hint.textContent = "아직 담긴 한마디가 없어요. 첫 번째 한마디를 남겨 보세요! 🎆";
     } else if (!state.unlocked) {
-      hint.textContent = "장식을 눌러 보세요 ✨ (덕담은 12월 25일 0시에 열려요)";
+      hint.textContent = "별빛을 눌러 보세요 ✨ (한마디는 1월 1일 0시에 열려요)";
     } else if (state.isOwner) {
-      hint.textContent = "장식을 눌러 친구의 덕담을 읽어 보세요 💌";
+      hint.textContent = "별빛을 눌러 친구의 한마디를 읽어 보세요 💌";
     } else {
-      hint.textContent = "이 트리의 덕담은 주인만 열어 볼 수 있어요 🔒 (주인이면 로그인)";
+      hint.textContent = "이 타임캡슐의 한마디는 주인만 열어 볼 수 있어요 🔒 (주인이면 로그인)";
     }
 
     var showWelcome = state.isOwner && getWelcome() === state.treeId && !!state.tree;
     $("welcomeCard").hidden = !showWelcome;
     if (showWelcome) $("welcomeUrl").textContent = treeUrl(state.treeId);
 
+    updatePushUI();
+    refreshPushState();
     syncZone();
   }
 
   function onOrnamentActivate(idx, el) {
     if (state.mode === "landing") {
-      showToast("미리보기 장식이에요! 내 트리를 만들면 친구들의 덕담이 여기에 달려요 🎄");
+      showToast("미리보기 별빛이에요! 내 타임캡슐을 만들면 친구들의 한마디가 여기에 모여요 🎆");
       return;
     }
     var item = state.items[idx];
@@ -1058,8 +1042,6 @@
   }
 
   /* ---------------- modals: generic ---------------- */
-
-  var lastFocus = null;
 
   function openModal(backdrop) {
     lastFocus = document.activeElement;
@@ -1100,7 +1082,7 @@
     deleteArmed = false;
     clearTimeout(deleteArmTimer);
     var b = $("letterDeleteBtn");
-    b.textContent = "이 덕담 삭제 🗑️";
+    b.textContent = "이 한마디 삭제 🗑️";
     b.classList.remove("armed");
     b.disabled = false;
   }
@@ -1119,9 +1101,9 @@
     var card = $("viewCard");
     card.classList.add("locked");
     $("viewOrn").innerHTML = htmlOrnament(item.ornament, item.color, 54);
-    $("viewKicker").textContent = "봉인된 장식";
-    $("viewTitle").textContent = (item.author || "익명의 친구") + "님이 달아 둔 장식이에요";
-    $("viewMsg").textContent = "12월 25일 0시에 열려요! 🔒";
+    $("viewKicker").textContent = "봉인된 한마디";
+    $("viewTitle").textContent = (item.author || "익명의 친구") + "님이 담아 둔 한마디예요";
+    $("viewMsg").textContent = "2027년 1월 1일 0시에 열려요! 🔒";
     $("viewFrom").textContent = "";
     $("viewFrom").hidden = true;
     $("viewDate").textContent = "조금만 기다려 주세요 💛";
@@ -1134,9 +1116,9 @@
     card.classList.add("locked");
     $("viewOrn").innerHTML = htmlOrnament(item.ornament, item.color, 54);
     $("viewKicker").textContent = "🔒 주인만 열람 가능";
-    $("viewTitle").textContent = "이 트리의 덕담은 주인만 열어 볼 수 있어요";
+    $("viewTitle").textContent = "이 타임캡슐의 한마디는 주인만 열어 볼 수 있어요";
     $("viewMsg").textContent = "주인이면 로그인해 주세요 🔒";
-    $("viewFrom").textContent = (item.author || "익명의 친구") + "님이 남긴 덕담이에요";
+    $("viewFrom").textContent = (item.author || "익명의 친구") + "님이 남긴 한마디예요";
     $("viewFrom").hidden = false;
     $("viewDate").textContent = "";
     $("viewOk").hidden = true;
@@ -1148,8 +1130,8 @@
     prepareViewCard();
     currentLetterItem = item;
     $("viewOrn").innerHTML = htmlOrnament(item.ornament, item.color, 54);
-    $("viewKicker").textContent = "Merry Christmas 💌";
-    $("viewTitle").textContent = "크리스마스 덕담이 도착했어요";
+    $("viewKicker").textContent = "Goodbye 2026 💌";
+    $("viewTitle").textContent = "타임캡슐의 한마디가 도착했어요";
     $("viewMsg").textContent = String(item.message == null ? "" : item.message);
     $("viewFrom").textContent = "— " + (item.author || "익명의 친구");
     $("viewFrom").hidden = false;
@@ -1184,7 +1166,7 @@
         resetDeleteBtn();
         closeModal($("viewModal"));
         currentLetterItem = null;
-        showToast("덕담을 삭제했어요.");
+        showToast("한마디를 삭제했어요.");
         loadData(true);
       } else if (r.status === 401 || r.status === 403) {
         resetDeleteBtn();
@@ -1199,10 +1181,10 @@
     });
   }
 
-  /* ---------------- add ornament modal ---------------- */
+  /* ---------------- add message modal ---------------- */
 
-  var selectedShape = "ball";
-  var selectedColor = "#ffb84d";
+  var selectedShape = "star";
+  var selectedColor = "#f6c453";
 
   function buildPickers() {
     var grid = $("shapeGrid");
@@ -1265,7 +1247,7 @@
     var empty = $("messageInput").value.trim().length === 0;
     $("submitBtn").disabled = state.submitting || cooldownLeft > 0 || empty;
     if (!state.submitting) {
-      $("submitBtn").textContent = cooldownLeft > 0 ? "잠시 후 다시 시도할 수 있어요 (" + cooldownLeft + "초)" : "트리에 달기 🎄";
+      $("submitBtn").textContent = cooldownLeft > 0 ? "잠시 후 다시 시도할 수 있어요 (" + cooldownLeft + "초)" : "타임캡슐에 담기 🎆";
     }
   }
 
@@ -1281,7 +1263,7 @@
     clearInterval(cooldownTimer);
     cooldownLeft = secs;
     updateSubmitState();
-    showFormError("너무 빨라요! " + cooldownLeft + "초 뒤에 다시 달아 주세요.");
+    showFormError("너무 빨라요! " + cooldownLeft + "초 뒤에 다시 담아 주세요.");
     cooldownTimer = setInterval(function () {
       cooldownLeft -= 1;
       if (cooldownLeft <= 0) {
@@ -1289,7 +1271,7 @@
         clearInterval(cooldownTimer);
         showFormError("");
       } else {
-        showFormError("너무 빨라요! " + cooldownLeft + "초 뒤에 다시 달아 주세요.");
+        showFormError("너무 빨라요! " + cooldownLeft + "초 뒤에 다시 담아 주세요.");
       }
       updateSubmitState();
     }, 1000);
@@ -1308,13 +1290,13 @@
     if (state.submitting || cooldownLeft > 0) return;
     var message = $("messageInput").value.trim();
     if (!message) {
-      showFormError("진심 쪽지를 적어 주세요.");
+      showFormError("한마디를 적어 주세요.");
       return;
     }
     showFormError("");
     state.submitting = true;
     var btn = $("submitBtn");
-    btn.textContent = "다는 중...";
+    btn.textContent = "담는 중...";
     updateSubmitState();
 
     fetch(API, {
@@ -1339,7 +1321,7 @@
         $("messageInput").value = "";
         $("authorInput").value = "";
         updateCounter();
-        showToast("장식을 달았어요! 🎄");
+        showToast("한마디를 담았어요! 🎆");
         updateSubmitState();
         return loadData(true);
       }
@@ -1348,11 +1330,11 @@
         return;
       }
       if (r.status === 404) {
-        showFormError("트리를 찾을 수 없어요. 새로고침 후 다시 시도해 주세요.");
+        showFormError("타임캡슐을 찾을 수 없어요. 새로고침 후 다시 시도해 주세요.");
       } else if (r.status === 409) {
-        showFormError((r.data && r.data.message) || "트리에 장식이 가득 찼어요.");
+        showFormError((r.data && r.data.message) || "타임캡슐에 한마디가 가득 찼어요.");
       } else {
-        showFormError((r.data && r.data.message) || "장식을 달지 못했어요. 잠시 후 다시 시도해 주세요.");
+        showFormError((r.data && r.data.message) || "한마디를 담지 못했어요. 잠시 후 다시 시도해 주세요.");
       }
       updateSubmitState();
     }).catch(function () {
@@ -1378,7 +1360,7 @@
     if (!authSubmitting) {
       $("regSubmit").textContent = authCooldownLeft > 0
         ? "잠시 후 다시 시도할 수 있어요 (" + authCooldownLeft + "초)"
-        : "내 트리 만들기 🌲";
+        : "내 타임캡슐 만들기 🌌";
     }
     var logEmpty = $("logUsername").value.trim().length === 0 || $("logPassword").value.length === 0;
     $("logSubmit").disabled = authSubmitting || logEmpty;
@@ -1410,7 +1392,7 @@
     $("tabLogin").setAttribute("aria-selected", tab === "login" ? "true" : "false");
     $("authRegisterPanel").hidden = tab !== "register";
     $("authLoginPanel").hidden = tab !== "login";
-    $("authTitle").textContent = tab === "register" ? "내 트리 만들기 🌲" : "로그인";
+    $("authTitle").textContent = tab === "register" ? "내 타임캡슐 만들기 🌌" : "로그인";
     showAuthError("register", "");
     showAuthError("login", "");
     updateAuthButtons();
@@ -1436,9 +1418,9 @@
     closeModal($("authModal"));
     if (isNew) {
       setWelcome(auth.tree_id);
-      showToast("내 트리를 만들었어요! 🎄");
+      showToast("내 타임캡슐을 만들었어요! 🎆");
     } else {
-      showToast("로그인했어요! 내 트리로 이동할게요 🎄");
+      showToast("로그인했어요! 내 타임캡슐로 이동할게요 🎆");
     }
     setTimeout(function () {
       location.href = baseUrl() + "?t=" + encodeURIComponent(auth.tree_id);
@@ -1451,7 +1433,7 @@
     var password = $("regPassword").value;
     var title = $("regTitle").value.trim();
     if (!username || !password || !title) {
-      showAuthError("register", "아이디·비밀번호·트리 이름을 모두 입력해 주세요.");
+      showAuthError("register", "아이디·비밀번호·타임캡슐 이름을 모두 입력해 주세요.");
       return;
     }
     showAuthError("register", "");
@@ -1523,6 +1505,8 @@
 
   function logout() {
     var t = auth.token;
+    var tid = auth.tree_id;
+    if (t && tid) disablePush(true, t, tid);
     clearAuth();
     if (t) {
       fetch(API + "/auth/logout", { method: "POST", headers: { "Authorization": "Bearer " + t } }).catch(function () {});
@@ -1588,7 +1572,7 @@
     var hasTree = state.mode === "tree" && !!state.treeId && !state.notFound;
     $("feedbackAttachRow").hidden = !hasTree;
     $("feedbackAttachTree").checked = hasTree;
-    $("feedbackAttachLabel").textContent = "현재 트리 ID 자동 첨부 (" + state.treeId + ")";
+    $("feedbackAttachLabel").textContent = "현재 타임캡슐 ID 자동 첨부 (" + state.treeId + ")";
     openModal($("feedbackModal"));
     setTimeout(function () { $("feedbackMsg").focus(); }, 220);
   }
@@ -1663,6 +1647,11 @@
     };
   }
 
+  function hexToRgba(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+
   function wrapCanvasText(ctx, text, maxWidth, maxLines) {
     // 단어(띄어쓰기) 단위로 줄바꿈하고, 한 단어가 너무 길 때만 글자 단위로 쪼갠다.
     var lines = [], line = "";
@@ -1711,11 +1700,11 @@
     var x = c.getContext("2d");
     var FONT = '"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
 
-    // background
+    // background — deep navy night sky
     var bg = x.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0b1420");
-    bg.addColorStop(0.55, "#102133");
-    bg.addColorStop(1, "#16304a");
+    bg.addColorStop(0, "#060b1c");
+    bg.addColorStop(0.55, "#0b1733");
+    bg.addColorStop(1, "#182f5e");
     x.fillStyle = bg;
     x.fillRect(0, 0, W, H);
 
@@ -1728,16 +1717,16 @@
       x.arc(cx, cy, r, 0, Math.PI * 2);
       x.fill();
     }
-    glow(880, 120, 430, "rgba(31,107,74,.55)");
-    glow(160, 1220, 430, "rgba(37,64,110,.6)");
-    glow(540, 640, 460, "rgba(246,196,83,.08)");
+    glow(880, 140, 460, "rgba(38,74,150,.55)");
+    glow(160, 1220, 440, "rgba(246,196,83,.16)");
+    glow(540, 640, 460, "rgba(246,196,83,.07)");
 
     // stars
-    var rnd = seededRnd(20261225);
-    for (var i = 0; i < 120; i++) {
-      var sx = rnd() * W, sy = rnd() * H * 0.62, sr = rnd() * 1.8 + 0.6;
+    var rnd = seededRnd(20270101);
+    for (var i = 0; i < 150; i++) {
+      var sx = rnd() * W, sy = rnd() * H * 0.86, sr = rnd() * 1.9 + 0.6;
       x.globalAlpha = 0.3 + rnd() * 0.65;
-      x.fillStyle = rnd() > 0.8 ? "#ffe9a0" : "#ffffff";
+      x.fillStyle = rnd() > 0.75 ? "#ffe9a8" : "#ffffff";
       x.beginPath();
       x.arc(sx, sy, sr, 0, Math.PI * 2);
       x.fill();
@@ -1746,7 +1735,7 @@
 
     // frame
     roundRectPath(x, 30, 30, W - 60, H - 60, 44);
-    x.strokeStyle = "rgba(246,196,83,.35)";
+    x.strokeStyle = "rgba(246,196,83,.4)";
     x.lineWidth = 3;
     x.stroke();
 
@@ -1756,125 +1745,162 @@
     // eyebrow
     x.fillStyle = "#f6c453";
     x.font = "700 30px " + FONT;
-    try { x.letterSpacing = "10px"; } catch (e) {}
-    x.fillText("MERRY CHRISTMAS", 540, 112);
+    try { x.letterSpacing = "8px"; } catch (e) {}
+    x.fillText("GOODBYE 2026 · WELCOME 2027", 540, 108);
     try { x.letterSpacing = "0px"; } catch (e) {}
 
     // title
     var title = displayTitle();
-    x.font = "800 72px " + FONT;
+    x.font = "800 68px " + FONT;
     var titleLines = wrapCanvasText(x, title, 880, 2);
-    var ty = 200;
+    var ty = 196;
     x.fillStyle = "#fff7e2";
-    titleLines.forEach(function (ln) { x.fillText(ln, 540, ty); ty += 86; });
+    titleLines.forEach(function (ln) { x.fillText(ln, 540, ty); ty += 82; });
 
     // greeting (max 1 line)
     if (state.tree && state.tree.greeting) {
-      x.font = "500 32px " + FONT;
+      x.font = "500 31px " + FONT;
       x.fillStyle = "#b9cde0";
       var gLines = wrapCanvasText(x, state.tree.greeting, 820, 1);
-      x.fillText(gLines[0], 540, ty + 6);
-      ty += 46;
+      x.fillText(gLines[0], 540, ty + 2);
+      ty += 44;
     }
 
-    // tree geometry (dynamic scale so it fits above the banner)
-    var oy = Math.max(ty + 14, 360);
-    var ts = Math.min(1.32, (1080 - oy) / 520);
+    // scene geometry (400x520 mapped into the middle band)
+    var oy = Math.max(ty + 18, 360);
+    var ts = Math.min(1.28, (1100 - oy) / 520);
     var ox = 540 - 200 * ts;
     function P(px, py) { return [ox + px * ts, oy + py * ts]; }
-    function poly(pts, fill, stroke) {
+
+    function firework(cx, cy, R, color, rays, phase) {
+      x.save();
+      var gg = x.createRadialGradient(cx, cy, 0, cx, cy, R);
+      gg.addColorStop(0, hexToRgba(color, 0.32));
+      gg.addColorStop(1, hexToRgba(color, 0));
+      x.fillStyle = gg;
       x.beginPath();
-      pts.forEach(function (p, idx) {
-        var q = P(p[0], p[1]);
-        if (idx === 0) x.moveTo(q[0], q[1]); else x.lineTo(q[0], q[1]);
-      });
-      x.closePath();
-      if (fill) { x.fillStyle = fill; x.fill(); }
-      if (stroke) { x.strokeStyle = stroke; x.lineWidth = 4; x.lineJoin = "round"; x.stroke(); }
-    }
-
-    // ground
-    var gp = P(200, 498);
-    x.save();
-    x.translate(gp[0], gp[1]);
-    x.scale(1, 0.12);
-    x.beginPath();
-    x.arc(0, 0, 192 * ts, 0, Math.PI * 2);
-    x.fillStyle = "rgba(191,216,242,.2)";
-    x.fill();
-    x.restore();
-
-    // trunk
-    var tr1 = P(186, 436), tr2 = P(214, 486);
-    x.fillStyle = "#5a3a24";
-    roundRectPath(x, tr1[0], tr1[1], tr2[0] - tr1[0], tr2[1] - tr1[1], 8);
-    x.fill();
-
-    // tiers
-    function tierGrad(c1, c2) {
-      var lg = x.createLinearGradient(0, P(200, 58)[1], 0, P(200, 450)[1]);
-      lg.addColorStop(0, c1);
-      lg.addColorStop(1, c2);
-      return lg;
-    }
-    poly([[200, 230], [62, 450], [338, 450]], tierGrad("#247a55", "#0d3a2a"), "#0a2e21");
-    poly([[200, 140], [96, 320], [304, 320]], tierGrad("#2e9468", "#124a35"), "#0a2e21");
-    poly([[200, 58], [128, 200], [272, 200]], tierGrad("#2e9468", "#124a35"), "#0a2e21");
-
-    // gifts
-    function gift(px, py, w, h, color, lid) {
-      var a = P(px, py);
-      var gw = w * ts, gh = h * ts;
-      x.fillStyle = color;
-      roundRectPath(x, a[0], a[1] + gh * 0.16, gw, gh * 0.84, 8);
+      x.arc(cx, cy, R, 0, Math.PI * 2);
       x.fill();
-      x.fillStyle = lid;
-      roundRectPath(x, a[0] - 3, a[1], gw + 6, gh * 0.26, 6);
+      x.strokeStyle = color;
+      x.lineCap = "round";
+      for (var k = 0; k < rays; k++) {
+        var a = (Math.PI * 2 * k) / rays + phase;
+        var r1 = R * 0.2, r2 = R * (0.8 + 0.2 * ((k % 3) / 2));
+        x.globalAlpha = 0.6 + (k % 2) * 0.35;
+        x.lineWidth = 4;
+        x.beginPath();
+        x.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        x.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+        x.stroke();
+        x.fillStyle = color;
+        x.beginPath();
+        x.arc(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2, 6.5, 0, Math.PI * 2);
+        x.fill();
+      }
+      x.globalAlpha = 1;
+      x.fillStyle = "#ffffff";
+      x.beginPath();
+      x.arc(cx, cy, R * 0.09, 0, Math.PI * 2);
+      x.fill();
+      x.restore();
+    }
+
+    function lantern(cx, cy, s, color) {
+      x.save();
+      x.translate(cx, cy);
+      x.scale(s, s);
+      var lg = x.createRadialGradient(0, 0, 0, 0, 0, 120);
+      lg.addColorStop(0, "rgba(255,214,130,.5)");
+      lg.addColorStop(1, "rgba(255,214,130,0)");
+      x.fillStyle = lg;
+      x.beginPath();
+      x.arc(0, 0, 120, 0, Math.PI * 2);
+      x.fill();
+      x.fillStyle = color;
+      x.beginPath();
+      x.moveTo(-38, 0);
+      x.bezierCurveTo(-38, -34, -19, -46, 0, -46);
+      x.bezierCurveTo(19, -46, 38, -34, 38, 0);
+      x.bezierCurveTo(38, 23, 27, 44, 19, 58);
+      x.lineTo(-19, 58);
+      x.bezierCurveTo(-27, 44, -38, 23, -38, 0);
+      x.closePath();
       x.fill();
       x.fillStyle = "#f6c453";
-      x.fillRect(a[0] + gw * 0.4, a[1], gw * 0.2, gh);
-    }
-    gift(58, 466, 30, 31, "#b48cff", "#c7a6ff");
-    gift(92, 452, 48, 50, "#e5484d", "#f26166");
-    gift(250, 458, 56, 46, "#4c8bf5", "#6ba3ff");
-    gift(178, 478, 34, 32, "#3ddc97", "#63e8ad");
-
-    // string lights
-    LIGHTS.forEach(function (pos, idx) {
-      var q = P(pos[0], pos[1]);
-      x.fillStyle = LIGHT_COLORS[idx % LIGHT_COLORS.length];
-      x.beginPath();
-      x.arc(q[0], q[1], 3.4 * ts, 0, Math.PI * 2);
+      roundRectPath(x, -32, -53, 64, 11, 5.5);
       x.fill();
+      roundRectPath(x, -23, 58, 46, 10, 4.5);
+      x.fill();
+      x.fillStyle = "rgba(255,243,196,.9)";
+      x.beginPath();
+      x.ellipse(0, 7, 12, 18, 0, 0, Math.PI * 2);
+      x.fill();
+      x.restore();
+    }
+
+    // fireworks in scene coordinates
+    var burstDefs = [
+      [116, 138, 46, "#f6c453", 13, 0.2],
+      [290, 146, 40, "#ff7a6b", 11, 0.5],
+      [330, 70, 26, "#7fb8ff", 9, 0.1],
+      [62, 420, 30, "#b9a7ff", 9, 0.3],
+      [338, 428, 28, "#ff9fc7", 9, 0.6],
+      [200, 118, 22, "#ffe08a", 8, 0.25]
+    ];
+    burstDefs.forEach(function (b) {
+      var q = P(b[0], b[1]);
+      firework(q[0], q[1], b[2] * ts, b[3], b[4], b[5]);
     });
 
-    // golden star
-    var sp = P(200, 34);
+    // lanterns in scene coordinates
+    var lanternDefs = [[200, 150, 0.86, "#ffb84d"], [72, 462, 0.72, "#ff9fc7"], [328, 462, 0.72, "#7fb8ff"]];
+    lanternDefs.forEach(function (l) {
+      var q = P(l[0], l[1]);
+      lantern(q[0], q[1], l[2] * ts, l[3]);
+    });
+
+    // crescent moon in scene coordinates
+    var mq = P(46, 58);
     x.save();
-    x.translate(sp[0], sp[1]);
-    var sg = x.createRadialGradient(0, 0, 0, 0, 0, 58 * ts);
-    sg.addColorStop(0, "rgba(255,233,160,.85)");
-    sg.addColorStop(1, "rgba(255,209,102,0)");
-    x.fillStyle = sg;
+    x.translate(mq[0], mq[1]);
+    x.scale(ts, ts);
+    var mg = x.createRadialGradient(0, 0, 0, 0, 0, 34);
+    mg.addColorStop(0, "rgba(255,233,160,.5)");
+    mg.addColorStop(1, "rgba(255,209,102,0)");
+    x.fillStyle = mg;
     x.beginPath();
-    x.arc(0, 0, 58 * ts, 0, Math.PI * 2);
+    x.arc(0, 0, 34, 0, Math.PI * 2);
     x.fill();
     x.beginPath();
-    for (var k = 0; k < 10; k++) {
-      var ang = -Math.PI / 2 + k * Math.PI / 5;
-      var rad = (k % 2 ? 8.5 : 20) * ts;
-      var stx = rad * Math.cos(ang), sty = rad * Math.sin(ang);
-      if (k === 0) x.moveTo(stx, sty); else x.lineTo(stx, sty);
-    }
-    x.closePath();
-    x.fillStyle = "#ffd45e";
+    x.arc(0, 0, 19, 0, Math.PI * 2);
+    x.arc(9, -7, 16, 0, Math.PI * 2, true);
+    x.fillStyle = "#ffe9a8";
     x.fill();
-    x.strokeStyle = "#fff3c4";
-    x.lineWidth = 2;
-    x.stroke();
     x.restore();
 
-    // ornaments (actual SVG icons rasterized)
+    // big "2027" (scene text)
+    var yq = P(200, 338);
+    var yr = P(200, 230);
+    x.save();
+    x.fillStyle = "#ffe9a8";
+    x.font = "700 " + (11 * ts) + "px " + FONT;
+    try { x.letterSpacing = (2.6 * ts) + "px"; } catch (e) {}
+    x.fillText("GOODBYE 2026 → WELCOME", 540, yr[1]);
+    try { x.letterSpacing = "0px"; } catch (e) {}
+    var yearFont = 108 * ts;
+    x.font = "800 " + yearFont + "px " + FONT;
+    var yg = x.createLinearGradient(0, yq[1] - yearFont * 0.8, 0, yq[1] + yearFont * 0.12);
+    yg.addColorStop(0, "#fff3c8");
+    yg.addColorStop(0.55, "#ffd76a");
+    yg.addColorStop(1, "#c9962f");
+    x.shadowColor = "rgba(0,0,0,.5)";
+    x.shadowBlur = 16;
+    x.shadowOffsetY = 6;
+    x.fillStyle = yg;
+    x.fillText("2027", 540, yq[1]);
+    x.restore();
+
+    // message icons (actual SVG icons rasterized)
     var drawItems = state.items.slice(0, TREE_SLOTS);
     var imgs = await Promise.all(drawItems.map(function (it) {
       return ornamentImage(it.ornament, it.color);
@@ -1883,7 +1909,7 @@
       var img = imgs[oi];
       if (!img) continue;
       var q = P(SLOTS[oi][0], SLOTS[oi][1]);
-      var d = 38 * ts;
+      var d = 40 * ts;
       x.save();
       x.shadowColor = "rgba(0,0,0,.45)";
       x.shadowBlur = 8;
@@ -1896,7 +1922,7 @@
     if (state.items.length > TREE_SLOTS) {
       x.font = "600 26px " + FONT;
       x.fillStyle = "#cfe0f2";
-      x.fillText("외 " + (state.items.length - TREE_SLOTS) + "개의 장식도 함께 달려 있어요", 540, oy + 520 * ts + 24);
+      x.fillText("외 " + (state.items.length - TREE_SLOTS) + "개의 한마디도 함께 담겨 있어요", 540, oy + 520 * ts + 24);
     }
 
     // count banner
@@ -1910,17 +1936,17 @@
     x.font = "700 38px " + FONT;
     x.fillStyle = "#ffe08a";
     var countText = state.unlocked
-      ? (state.items.length + "개의 진심이 도착했어요")
-      : ("달린 장식 " + state.items.length + "개 · 12월 25일 공개");
+      ? (state.items.length + "개의 한마디가 도착했어요")
+      : ("모인 한마디 " + state.items.length + "개 · 1월 1일 공개");
     x.fillText(countText, 540, by + 60);
 
     // footer
     x.font = "500 26px " + FONT;
     x.fillStyle = "#93a9c0";
-    x.fillText(state.unlocked ? "12월 25일, 트리가 활짝 열렸어요 🎄" : "12월 25일 0시에 트리가 활짝 열려요 🔒", 540, 1258);
+    x.fillText(state.unlocked ? "1월 1일, 타임캡슐이 활짝 열렸어요 🎆" : "2027년 1월 1일 0시, 타임캡슐이 열려요 🔒", 540, 1258);
     x.font = "800 30px " + FONT;
     x.fillStyle = "#f3f7fc";
-    x.fillText("daejin-xmas.pages.dev", 540, 1300);
+    x.fillText(PAGES_HOST, 540, 1300);
 
     return c;
   }
@@ -1946,8 +1972,8 @@
     shareState.canvas = null;
     shareState.blob = null;
     $("shareDesc").textContent = state.unlocked
-      ? "진심이 담긴 트리 카드를 이미지로 저장하거나 공유해 보세요."
-      : "12월 25일 전에는 초대 카드로 공유돼요. 덕담 내용은 카드에 담기지 않아요.";
+      ? "한마디가 담긴 타임캡슐 카드를 이미지로 저장하거나 공유해 보세요."
+      : "1월 1일 전에는 초대 카드로 공유돼요. 한마디 내용은 카드에 담기지 않아요.";
     var host = $("shareCanvasHost");
     host.innerHTML = '<div class="share-loading">카드를 만드는 중...</div>';
     setShareButtons(false);
@@ -1979,7 +2005,7 @@
     var url = URL.createObjectURL(shareState.blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "xmas-tree-" + state.treeId + ".png";
+    a.download = "welcome-2027-" + state.treeId + ".png";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1992,8 +2018,8 @@
     var title = displayTitle();
     var count = state.items.length;
     var text = state.unlocked
-      ? (title + " — " + count + "개의 진심이 도착했어요 🎄")
-      : ("🎄 " + title + " — 달린 장식 " + count + "개 · 12월 25일 공개! 함께 덕담 장식을 달아 주세요");
+      ? (title + " — " + count + "개의 한마디가 도착했어요 🎆")
+      : ("🎆 " + title + " — 모인 한마디 " + count + "개 · 1월 1일 공개! 함께 한마디 담아 주세요");
     var blob = shareState.blob;
 
     function tryShare(payload, fallbackMsg) {
@@ -2009,7 +2035,7 @@
 
     if (blob && navigator.canShare && navigator.share) {
       try {
-        var file = new File([blob], "xmas-tree-" + state.treeId + ".png", { type: "image/png" });
+        var file = new File([blob], "welcome-2027-" + state.treeId + ".png", { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
           tryShare({ files: [file], title: title, text: text + "\n" + url });
           return;
@@ -2101,7 +2127,7 @@
       var items = Array.isArray(data.items) ? data.items : [];
       state.items = items;
 
-      // 로그인 정보 최신화(내 트리 이름 등)
+      // 로그인 정보 최신화(내 타임캡슐 이름 등)
       if (auth.token && state.isOwner && auth.tree_id === state.treeId) {
         auth.username = auth.username || (data.tree && data.tree.owner) || "";
         auth.title = data.tree.title || auth.title;
@@ -2130,101 +2156,282 @@
     });
   }
 
-  /* ---------------- snow ---------------- */
+  /* ---------------- sky: drifting stars + shooting stars ---------------- */
 
-  function startSnow() {
-    var canvas = $("snow");
+  function startSky() {
+    var canvas = $("sky");
     var ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, stars = [], shoots = [];
     var reduce = false;
-    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-    var w = 0, h = 0, flakes = [], raf = 0, running = false;
-
-    function spawn(initial) {
-      var r = Math.random() * 2.1 + 0.8;
-      return {
-        x: Math.random() * w,
-        y: initial ? Math.random() * h : -10,
-        r: r,
-        v: (0.25 + Math.random() * 0.7) * (r / 1.8),
-        drift: (Math.random() - 0.5) * 0.45,
-        phase: Math.random() * Math.PI * 2,
-        alpha: 0.3 + Math.random() * 0.55
-      };
-    }
+    try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var rnd = seededRnd(20261231);
 
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth;
       h = window.innerHeight;
-      canvas.width = Math.max(1, Math.floor(w * dpr));
-      canvas.height = Math.max(1, Math.floor(h * dpr));
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = w < 560 ? Math.min(34, Math.max(18, Math.floor(w / 12))) : Math.min(70, Math.floor(w / 16));
-      flakes = [];
-      for (var i = 0; i < count; i++) flakes.push(spawn(true));
     }
 
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.v;
-        f.x += f.drift + Math.sin((t || 0) / 1900 + f.phase) * 0.22;
-        if (f.y > h + 10 || f.x < -12 || f.x > w + 12) {
-          var nf = spawn(false);
-          f.x = Math.random() * w;
-          f.y = -10;
-          f.r = nf.r;
-          f.v = nf.v;
-          f.drift = nf.drift;
-          f.phase = nf.phase;
-          f.alpha = nf.alpha;
-        }
-        ctx.beginPath();
-        ctx.fillStyle = "rgba(255,255,255," + f.alpha.toFixed(2) + ")";
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function frame(t) {
-      if (!running) return;
-      draw(t);
-      raf = requestAnimationFrame(frame);
-    }
-
-    function start() {
-      if (reduce || running) return;
-      running = true;
-      raf = requestAnimationFrame(frame);
-    }
-
-    function stop() {
-      running = false;
-      cancelAnimationFrame(raf);
+    function spawn(initial) {
+      stars.push({
+        x: rnd() * w,
+        y: initial ? rnd() * h : -6,
+        r: rnd() * 1.4 + 0.5,
+        vy: rnd() * 0.12 + 0.03,
+        vx: (rnd() - 0.5) * 0.06,
+        phase: rnd() * Math.PI * 2,
+        speed: rnd() * 0.0016 + 0.0006,
+        gold: rnd() > 0.7
+      });
     }
 
     resize();
-    if (reduce) {
-      draw(0);
-    } else {
-      start();
+    var count = Math.min(90, Math.max(36, Math.round((w * h) / 14000)));
+    for (var i = 0; i < count; i++) spawn(true);
+    window.addEventListener("resize", function () { resize(); });
+
+    var lastShoot = 0;
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        if (!reduce) {
+          s.y += s.vy;
+          s.x += s.vx;
+          if (s.y > h + 4) { s.y = -4; s.x = rnd() * w; }
+          if (s.x < -4) s.x = w + 4;
+          if (s.x > w + 4) s.x = -4;
+        }
+        var a = 0.32 + 0.5 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        ctx.globalAlpha = reduce ? 0.5 : a;
+        ctx.fillStyle = s.gold ? "#ffe9a8" : "#ffffff";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (!reduce) {
+        if (t - lastShoot > 5200 + rnd() * 4000) {
+          lastShoot = t;
+          shoots.push({ x: rnd() * w * 0.8 + w * 0.1, y: rnd() * h * 0.25, vx: 291, vy: 243, life: 0, max: 46, len: 70 });
+        }
+        for (var j = shoots.length - 1; j >= 0; j--) {
+          var sh = shoots[j];
+          sh.life++;
+          sh.x += sh.vx;
+          sh.y += sh.vy;
+          var k = 1 - sh.life / sh.max;
+          if (k <= 0) { shoots.splice(j, 1); continue; }
+          var dx = sh.vx / 291 * sh.len, dy = sh.vy / 243 * sh.len;
+          var grad = ctx.createLinearGradient(sh.x - dx, sh.y - dy, sh.x, sh.y);
+          grad.addColorStop(0, "rgba(255,233,168,0)");
+          grad.addColorStop(1, "rgba(255,236,180," + (0.85 * k) + ")");
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(sh.x - dx, sh.y - dy);
+          ctx.lineTo(sh.x, sh.y);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (!reduce) requestAnimationFrame(draw);
     }
+    if (reduce) draw(0); else requestAnimationFrame(draw);
+  }
 
-    var resizeTimer = null;
-    window.addEventListener("resize", function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        resize();
-        if (reduce) draw(0);
-      }, 160);
+  /* ---------------- PWA + Web Push 알림 ---------------- */
+
+  function isIOSDevice() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+    return false;
+  }
+
+  function isStandaloneMode() {
+    if (window.navigator.standalone === true) return true;
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function pushSupported() {
+    return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    try {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(base64);
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; ++i) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function ownerViewingOwnCapsule() {
+    return state.mode === "tree" && state.isOwner && !!auth.token && state.treeId === auth.tree_id && !state.notFound;
+  }
+
+  function updatePushUI() {
+    var btn = $("pushBtn"), hint = $("pushHint");
+    if (!btn || !hint) return;
+    if (!ownerViewingOwnCapsule()) { btn.hidden = true; hint.hidden = true; return; }
+    if (isIOSDevice() && !isStandaloneMode()) {
+      btn.hidden = true;
+      hint.textContent = "공유 → 홈 화면에 추가 후 켜면 알림이 와요";
+      hint.hidden = false;
+      return;
+    }
+    if (!pushSupported()) { btn.hidden = true; hint.hidden = true; return; }
+    btn.hidden = false;
+    btn.disabled = pushState.busy;
+    if (Notification.permission === "denied") {
+      btn.textContent = "🔕 알림 차단됨";
+      btn.classList.remove("on");
+      hint.textContent = "브라우저 설정에서 이 사이트의 알림을 허용해 주세요.";
+      hint.hidden = false;
+    } else if (pushState.subscribed) {
+      btn.textContent = "🔔 알림 켜짐";
+      btn.classList.add("on");
+      hint.textContent = "새 한마디가 도착하면 알림으로 알려 드려요. 다시 누르면 꺼져요.";
+      hint.hidden = false;
+    } else {
+      btn.textContent = "🔔 알림 켜기";
+      btn.classList.remove("on");
+      hint.hidden = true;
+    }
+  }
+
+  function refreshPushState() {
+    if (!ownerViewingOwnCapsule() || !pushSupported() || pushState.checking) { updatePushUI(); return; }
+    pushState.checking = true;
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) return null;
+      return reg.pushManager.getSubscription();
+    }).then(function (sub) {
+      pushState.subscribed = !!sub;
+    }).catch(function () {}).then(function () {
+      pushState.checking = false;
+      updatePushUI();
     });
+  }
 
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop(); else start();
+  function enablePush() {
+    if (pushState.busy) return;
+    if (!auth.token || state.mode !== "tree" || !state.treeId) return;
+    pushState.busy = true;
+    updatePushUI();
+    var reg = null;
+    var timeout = new Promise(function (_, reject) { setTimeout(function () { reject(new Error("timeout")); }, 10000); });
+    Promise.race([navigator.serviceWorker.ready, timeout]).then(function (r) {
+      reg = r;
+      if (Notification.permission === "granted") return "granted";
+      if (Notification.permission === "denied") return "denied";
+      return new Promise(function (resolve) {
+        var result;
+        try { result = Notification.requestPermission(function (res) { resolve(res); }); } catch (e) { resolve("denied"); return; }
+        if (result && typeof result.then === "function") result.then(resolve).catch(function () { resolve("denied"); });
+      });
+    }).then(function (perm) {
+      if (perm !== "granted") throw new Error(perm === "denied" ? "denied" : "dismissed");
+      return fetch(API + "/push/key", { cache: "no-store" });
+    }).then(function (res) {
+      return res.json().then(function (d) { return { ok: res.ok, data: d }; });
+    }).then(function (r) {
+      if (!r.ok || !r.data || !r.data.ok || !r.data.publicKey) throw new Error("key");
+      var appKey = urlBase64ToUint8Array(r.data.publicKey);
+      return reg.pushManager.getSubscription().then(function (existing) {
+        if (!existing) return null;
+        var oldKey = existing.options && existing.options.applicationServerKey ? new Uint8Array(existing.options.applicationServerKey) : null;
+        var same = oldKey && oldKey.length === appKey.length && oldKey.every(function (b, i) { return b === appKey[i]; });
+        if (same) return existing;
+        return existing.unsubscribe().then(function () { return null; });
+      }).then(function (sub) {
+        if (sub) return sub;
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
+      });
+    }).then(function (sub) {
+      var json = sub.toJSON ? sub.toJSON() : {};
+      if (!json.endpoint) json.endpoint = sub.endpoint;
+      if (!json.keys || !json.keys.p256dh || !json.keys.auth) {
+        var p256 = sub.getKey ? sub.getKey("p256dh") : null;
+        var authk = sub.getKey ? sub.getKey("auth") : null;
+        function b64(buf) {
+          var bytes = new Uint8Array(buf), bin = "";
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+        json.keys = { p256dh: p256 ? b64(p256) : "", auth: authk ? b64(authk) : "" };
+      }
+      return fetch(API + "/push/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + auth.token },
+        body: JSON.stringify({ tree_id: auth.tree_id, subscription: json })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, status: res.status, data: d }; });
+      });
+    }).then(function (r) {
+      if (!r.ok || !r.data || !r.data.ok) throw new Error((r.data && r.data.message) || "subscribe");
+      pushState.subscribed = true;
+      pushState.busy = false;
+      updatePushUI();
+      showToast("알림을 켰어요! 새 한마디가 도착하면 알려 드릴게요 🔔");
+    }).catch(function (err) {
+      pushState.busy = false;
+      updatePushUI();
+      var code = err && err.message ? err.message : "";
+      if (code === "denied") showToast("알림이 차단되어 있어요. 브라우저 설정에서 허용해 주세요.");
+      else if (code === "dismissed") showToast("알림 권한을 허용해야 켤 수 있어요.");
+      else showToast("알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요.");
+    });
+  }
+
+  function disablePush(silent, tokenOverride, treeOverride) {
+    var token = tokenOverride || auth.token || "";
+    var tid = treeOverride || state.treeId || (auth && auth.tree_id) || "";
+    if (!token || !tid) return Promise.resolve();
+    if (!silent && !pushSupported()) return Promise.resolve();
+    if (!silent) { pushState.busy = true; updatePushUI(); }
+    return Promise.resolve().then(function () {
+      if (!("serviceWorker" in navigator)) return null;
+      return navigator.serviceWorker.getRegistration();
+    }).then(function (reg) {
+      if (!reg) return null;
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (!sub) return null;
+        var ep = sub.endpoint;
+        return sub.unsubscribe().catch(function () {}).then(function () { return ep; });
+      });
+    }).then(function (endpoint) {
+      if (!endpoint) return null;
+      return fetch(API + "/push/subscribe", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+        body: JSON.stringify({ tree_id: tid, endpoint: endpoint })
+      }).catch(function () {});
+    }).then(function () {
+      pushState.subscribed = false;
+      pushState.busy = false;
+      updatePushUI();
+      if (!silent) showToast("알림을 껐어요.");
+    }).catch(function () {
+      pushState.busy = false;
+      updatePushUI();
     });
   }
 
@@ -2243,7 +2450,7 @@
     auth = loadAuth();
     if (!state.treeId) {
       if (auth.token) {
-        // 로그인 상태면 자동으로 자기 트리로 이동
+        // 로그인 상태면 자동으로 자기 타임캡슐로 이동
         fetch(API + "/auth/me", { headers: { "Authorization": "Bearer " + auth.token }, cache: "no-store" })
           .then(function (res) {
             return res.json().catch(function () { return {}; }).then(function (data) {
@@ -2277,9 +2484,10 @@
   }
 
   function init() {
-    buildLights();
+    buildScene();
     buildPickers();
-    startSnow();
+    startSky();
+    registerServiceWorker();
 
     // landing actions
     $("landingCreateBtn").addEventListener("click", function () { openAuthModal("register"); });
@@ -2289,6 +2497,11 @@
     $("addBtn").addEventListener("click", openAddModal);
     $("shareBtn").addEventListener("click", openShareModal);
     $("copyBtn").addEventListener("click", copyLink);
+    $("pushBtn").addEventListener("click", function () {
+      if (pushState.busy) return;
+      if (pushState.subscribed) disablePush(false);
+      else enablePush();
+    });
     $("copyShareLinkBtn").addEventListener("click", copyLink);
     $("saveShareBtn").addEventListener("click", saveShareImage);
     $("shareNowBtn").addEventListener("click", shareNow);
@@ -2306,7 +2519,7 @@
 
     // welcome card
     $("copyWelcomeBtn").addEventListener("click", function () {
-      copyText(treeUrl(state.treeId), "내 트리 링크를 복사했어요! 친구에게 보내 보세요 💌");
+      copyText(treeUrl(state.treeId), "내 타임캡슐 링크를 복사했어요! 친구에게 보내 보세요 💌");
     });
     $("shareWelcomeBtn").addEventListener("click", openShareModal);
 

@@ -1,36 +1,43 @@
 #!/usr/bin/env python3
 """
-대진대 크리스마스 덕담 트리 — 전용 경량 서버 (127.0.0.1:8788)
+굿바이 2026 · 웰컴 2027 — 연말 타임캡슐 전용 경량 서버 (127.0.0.1:8788)
 
-개인 트리(멀티 트리) 플랫폼 · 계정은 초간단 아이디+비밀번호만(이메일·전화번호 수집 없음)
+개인 타임캡슐(멀티 캡슐) 플랫폼 · 계정은 초간단 아이디+비밀번호만(이메일·전화번호 수집 없음)
 
   - GET  /, /xmas, /xmas/              → xmas/index.html (정적 페이지)
-  - POST /api/xmas/auth/register       → 가입 + 개인 트리 자동 생성 + 세션 토큰(30일)
+  - POST /api/xmas/auth/register       → 가입 + 개인 타임캡슐 자동 생성 + 세션 토큰(30일)
   - POST /api/xmas/auth/login          → 로그인 (새 세션 토큰)
   - POST /api/xmas/auth/logout         → 로그아웃(세션 폐기)
   - GET  /api/xmas/auth/me             → 내 정보(username, tree_id, tree)
-  - GET  /api/xmas?tree=<id>           → 트리 정보 + 오너먼트 목록
-                                          * 12/25 00:00 KST 이전: 주인 포함 아무에게도 message 미노출
-                                          * 12/25 00:00 KST 이후: 해당 트리 주인 세션에만 message 반환
-  - POST /api/xmas                     → 오너먼트(덕담) 달기 — 무가입 공개(IP당 5초 쿨다운,
-                                          트리당 200개·전체 2,000개 상한)
-  - DELETE /api/xmas/<id>              → 해당 트리 주인 세션 또는 관리자(Bearer)만 가능
-  - DELETE /api/xmas/trees/<tree_id>   → 관리자(Bearer) 전용 트리(+소유 계정) 삭제
+  - GET  /api/xmas?tree=<id>           → 타임캡슐 정보 + 한마디 목록
+                                          * 2027-01-01 00:00 KST 이전: 주인 포함 아무에게도 message 미노출
+                                          * 2027-01-01 00:00 KST 이후: 해당 캡슐 주인 세션에만 message 반환
+  - POST /api/xmas                     → 한마디 담기 — 무가입 공개(IP당 5초 쿨다운,
+                                          캡슐당 200개·전체 2,000개 상한) → 주인 구독 기기로 Web Push
+  - DELETE /api/xmas/<id>              → 해당 캡슐 주인 세션 또는 관리자(Bearer)만 가능
+  - DELETE /api/xmas/trees/<tree_id>   → 관리자(Bearer) 전용 캡슐(+소유 계정) 삭제
+  - GET  /api/xmas/push/key            → Web Push VAPID 공개키
+  - POST /api/xmas/push/subscribe      → 알림 구독 저장 (캡슐 id + 주인 세션 토큰, data/xmas_push.json 0600)
+  - DELETE /api/xmas/push/subscribe    → 알림 구독 해제
   - POST /api/xmas/feedback            → 문의/오류 제보 (IP당 15초 쿨다운, 총 200건)
   - GET  /api/xmas/feedback            → 제보 목록 (관리자 Bearer 전용)
   - OPTIONS                            → CORS 사전 요청 204
 그 밖의 모든 경로(/api/status, /api/dash, /api/shell 등)는 존재하지 않으며 404를 돌려준다.
-다른 서버(8787)와는 완전히 분리된 포트에서 돈다.
+다른 서버(server.py, 8787)와는 완전히 분리된 포트에서 돈다.
 """
 
+import base64
 import hashlib
 import hmac
 import json
 import os
 import re
 import secrets
+import struct
 import threading
 import time
+import urllib.error
+import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -43,12 +50,23 @@ PORT = int(os.environ.get("XMAS_PORT", "8788"))
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "xmas_data.json"
 FEEDBACK_FILE = ROOT / "data" / "xmas_feedback.json"
+PUSH_FILE = ROOT / "data" / "xmas_push.json"
+VAPID_FILE = ROOT / "data" / "vapid_keys.json"
 INDEX_FILE = ROOT / "xmas" / "index.html"
 CONFIG_FILE = ROOT / "config.json"
 
 KST = timezone(timedelta(hours=9))
-UNLOCK_AT = datetime(2026, 12, 25, 0, 0, 0, tzinfo=KST)
-UNLOCK_AT_ISO = "2026-12-25T00:00:00+09:00"
+UNLOCK_AT = datetime(2027, 1, 1, 0, 0, 0, tzinfo=KST)
+UNLOCK_AT_ISO = "2027-01-01T00:00:00+09:00"
+
+# Web Push (VAPID) — 공개 주소/제목은 모두 새 Pages 주소(daejin-2027) 기준
+VAPID_SUBJECT = "mailto:noreply@daejin-2027.pages.dev"
+PUSH_CLICK_BASE = "https://daejin-2027.pages.dev/?t="
+PUSH_ICON_URL = "https://daejin-2027.pages.dev/icon-192.png"
+PUSH_TITLE = "🎆 새 메시지가 도착했어요!"
+PUSH_BODY_FMT = "누군가 내 2026·2027 타임캡슐에 한마디를 남겼어요 (현재 {count}개) · 1월 1일 0시에 열려요!"
+PUSH_TTL = 24 * 3600
+MAX_PUSH_SUBS_PER_TREE = 10
 
 MAX_USERS = 300
 MAX_TREES = 300
@@ -75,14 +93,12 @@ FEEDBACK_MAX = 400
 FEEDBACK_NOTE_MAX = 80
 DEFAULT_AUTHOR = "익명의 친구"
 
-ORNAMENTS = ("ball", "star", "bell", "gift", "sock", "snow", "cookie", "candle")
-COLORS = ("#ff5d5d", "#ffb84d", "#4cd6a5", "#5bc0ff", "#b48cff", "#ff8fc7")
+ORNAMENTS = ("star", "firework", "lantern", "moon", "comet", "spark", "gift", "capsule")
+COLORS = ("#f6c453", "#ffe08a", "#ffb84d", "#ff7a6b", "#ff9fc7", "#b9a7ff", "#7fb8ff", "#7fe0c3")
 
-# CORS 허용 오리진: Cloudflare Pages(*.pages.dev) 및 기존 GitHub Pages 주소
-ORIGIN_PAGES_RE = re.compile(r"^https://([a-z0-9-]+\.)*pages\.dev$")
-EXTRA_ALLOWED_ORIGINS = (
-    "https://daejin-xmas.pages.dev",
-    "https://chorong0130.github.io",
+# CORS 허용 오리진: 새 Cloudflare Pages 프로젝트(daejin-2027)만 허용 (이전 daejin-xmas 제거)
+ALLOWED_ORIGINS = (
+    "https://daejin-2027.pages.dev",
 )
 
 ID_RE = re.compile(r"^[a-f0-9]{6,32}$")
@@ -90,6 +106,9 @@ TREE_ID_RE = re.compile(r"^[a-z0-9]{2,32}$")
 
 LOCK = threading.Lock()
 RATE_LOCK = threading.Lock()
+PUSH_LOCK = threading.Lock()
+_vapid_cache = {"mtime_ns": None, "keys": None}
+_vapid_lock = threading.Lock()
 LAST_POST = {}       # ip -> monotonic (ornament)
 LAST_REGISTER = {}   # ip -> monotonic (register)
 LAST_FEEDBACK = {}   # ip -> monotonic (feedback)
@@ -132,10 +151,7 @@ def api_token():
 def origin_allowed(origin):
     if not origin:
         return False
-    origin = origin.strip()
-    if origin in EXTRA_ALLOWED_ORIGINS:
-        return True
-    return bool(ORIGIN_PAGES_RE.match(origin))
+    return origin.strip() in ALLOWED_ORIGINS
 
 
 # ---------------------------------------------------------------- storage
@@ -232,6 +248,306 @@ def load_feedback():
 
 def save_feedback(items):
     _atomic_write_json(FEEDBACK_FILE, items)
+
+
+# ---------------------------------------------------------------- web push
+
+def _atomic_write_text_private(path, text):
+    """0600 권한으로 원자적 쓰기 (VAPID 키·푸시 구독 파일 전용)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.tmp-{os.getpid()}-{threading.get_ident()}")
+    fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, path)
+        os.chmod(path, 0o600)
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def load_push():
+    try:
+        data = json.loads(PUSH_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"trees": {}}
+    trees = data.get("trees") if isinstance(data, dict) else None
+    clean = {}
+    if isinstance(trees, dict):
+        for tid, arr in trees.items():
+            if not isinstance(tid, str) or not isinstance(arr, list):
+                continue
+            subs = [
+                s for s in arr
+                if isinstance(s, dict)
+                and isinstance(s.get("endpoint"), str)
+                and isinstance(s.get("keys"), dict)
+            ]
+            if subs:
+                clean[tid] = subs
+    return {"trees": clean}
+
+
+def save_push(push):
+    _atomic_write_text_private(PUSH_FILE, json.dumps(push, ensure_ascii=False, indent=2))
+
+
+def remove_push_for_tree(tree_id):
+    with PUSH_LOCK:
+        push = load_push()
+        if tree_id in push["trees"]:
+            push["trees"].pop(tree_id, None)
+            try:
+                save_push(push)
+            except OSError:
+                pass
+
+
+def _b64url_encode(data):
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def _b64url_decode(text):
+    if not isinstance(text, str):
+        raise ValueError("not str")
+    s = text.strip()
+    if not s or len(s) > 1024 or not re.fullmatch(r"[A-Za-z0-9_-]+={0,2}", s):
+        raise ValueError("bad base64url")
+    s += "=" * ((4 - len(s) % 4) % 4)
+    return base64.urlsafe_b64decode(s.encode("ascii"))
+
+
+def _load_or_create_vapid():
+    """data/vapid_keys.json(0600)에서 VAPID P-256 키쌍을 읽거나 없으면 1회 생성한다."""
+    try:
+        from cryptography.hazmat.primitives import serialization  # noqa: F401
+        from cryptography.hazmat.primitives.asymmetric import ec
+    except Exception:  # noqa: BLE001
+        return None
+
+    try:
+        data = json.loads(VAPID_FILE.read_text(encoding="utf-8"))
+        priv_bytes = _b64url_decode(data["private_key"])
+        pub_bytes = _b64url_decode(data["public_key"])
+        if len(priv_bytes) != 32 or len(pub_bytes) != 65 or pub_bytes[0] != 4:
+            raise ValueError("bad key shape")
+        priv = ec.derive_private_key(int.from_bytes(priv_bytes, "big"), ec.SECP256R1())
+        nums = priv.public_key().public_numbers()
+        expect = b"\x04" + nums.x.to_bytes(32, "big") + nums.y.to_bytes(32, "big")
+        if expect != pub_bytes:
+            raise ValueError("key mismatch")
+        return {"private_key": priv, "public_bytes": pub_bytes, "public_b64": _b64url_encode(pub_bytes)}
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+
+    priv = ec.generate_private_key(ec.SECP256R1())
+    priv_bytes = priv.private_numbers().private_value.to_bytes(32, "big")
+    nums = priv.public_key().public_numbers()
+    pub_bytes = b"\x04" + nums.x.to_bytes(32, "big") + nums.y.to_bytes(32, "big")
+    payload = {
+        "kty": "EC",
+        "crv": "P-256",
+        "public_key": _b64url_encode(pub_bytes),
+        "private_key": _b64url_encode(priv_bytes),
+        "created_at": now_iso(),
+    }
+    try:
+        _atomic_write_text_private(VAPID_FILE, json.dumps(payload, ensure_ascii=False, indent=2))
+    except OSError as exc:
+        print(f"  [warn] VAPID 키 저장 실패: {exc}", flush=True)
+    return {"private_key": priv, "public_bytes": pub_bytes, "public_b64": _b64url_encode(pub_bytes)}
+
+
+def get_vapid_keys():
+    with _vapid_lock:
+        try:
+            st = VAPID_FILE.stat()
+        except OSError:
+            st = None
+        if st is not None and _vapid_cache["keys"] is not None and _vapid_cache["mtime_ns"] == st.st_mtime_ns:
+            return _vapid_cache["keys"]
+        keys = _load_or_create_vapid()
+        if keys is not None:
+            try:
+                _vapid_cache["mtime_ns"] = VAPID_FILE.stat().st_mtime_ns
+            except OSError:
+                _vapid_cache["mtime_ns"] = None
+            _vapid_cache["keys"] = keys
+        return keys
+
+
+def _vapid_auth_header(endpoint):
+    """RFC 8292 VAPID JWT (ES256) — Authorization: vapid t=<jwt>, k=<pub>"""
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+
+    keys = get_vapid_keys()
+    if keys is None:
+        raise RuntimeError("vapid unavailable")
+    parsed = urlsplit(endpoint)
+    aud = f"{parsed.scheme}://{parsed.netloc}"
+    claims = {"aud": aud, "exp": int(time.time()) + 12 * 3600, "sub": VAPID_SUBJECT}
+    header = {"typ": "JWT", "alg": "ES256"}
+    signing_input = ".".join((
+        _b64url_encode(json.dumps(header, separators=(",", ":")).encode("utf-8")),
+        _b64url_encode(json.dumps(claims, separators=(",", ":")).encode("utf-8")),
+    ))
+    der_sig = keys["private_key"].sign(signing_input.encode("ascii"), ec.ECDSA(hashes.SHA256()))
+    r, s = decode_dss_signature(der_sig)
+    sig = r.to_bytes(32, "big") + s.to_bytes(32, "big")
+    jwt = signing_input + "." + _b64url_encode(sig)
+    return f"vapid t={jwt}, k={keys['public_b64']}"
+
+
+def encrypt_push_payload(payload, p256dh_b64, auth_b64):
+    """RFC 8291 aes128gcm 단일 레코드 암호화 → HTTP 본문 바이트."""
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF, HKDFExpand
+
+    ua_pub = _b64url_decode(p256dh_b64)
+    auth_secret = _b64url_decode(auth_b64)
+    if len(ua_pub) != 65 or ua_pub[0] != 4:
+        raise ValueError("bad p256dh")
+    if len(auth_secret) != 16:
+        raise ValueError("bad auth")
+    ua_key = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), ua_pub)
+    as_priv = ec.generate_private_key(ec.SECP256R1())
+    nums = as_priv.public_key().public_numbers()
+    as_pub = b"\x04" + nums.x.to_bytes(32, "big") + nums.y.to_bytes(32, "big")
+    ecdh_secret = as_priv.exchange(ec.ECDH(), ua_key)
+
+    # RFC 8291 §3.3 — IKM = HKDF(salt=auth_secret, ikm=ecdh_secret, info="WebPush: info\0" || ua_pub || as_pub)
+    ikm = HKDF(
+        algorithm=hashes.SHA256(), length=32, salt=auth_secret,
+        info=b"WebPush: info\x00" + ua_pub + as_pub,
+    ).derive(ecdh_secret)
+    salt = os.urandom(16)
+    prk = hmac.new(salt, ikm, hashlib.sha256).digest()
+    cek = HKDFExpand(algorithm=hashes.SHA256(), length=16, info=b"Content-Encoding: aes128gcm\x00").derive(prk)
+    nonce = HKDFExpand(algorithm=hashes.SHA256(), length=12, info=b"Content-Encoding: nonce\x00").derive(prk)
+
+    records = payload + b"\x02"
+    ciphertext = AESGCM(cek).encrypt(nonce, records, None)
+    rs = 4096
+    return salt + struct.pack(">I", rs) + bytes([len(as_pub)]) + as_pub + ciphertext
+
+
+def _web_push_send(subscription, payload_obj):
+    """구독 1개로 푸시 발송. HTTP 상태코드 반환(네트워크 오류는 0)."""
+    endpoint = subscription.get("endpoint", "")
+    keys = subscription.get("keys") or {}
+    parsed = urlsplit(endpoint)
+    if parsed.scheme != "https" or not parsed.netloc:
+        return 400
+    body = encrypt_push_payload(
+        json.dumps(payload_obj, ensure_ascii=False).encode("utf-8"),
+        keys.get("p256dh", ""),
+        keys.get("auth", ""),
+    )
+    req = urllib.request.Request(
+        endpoint, data=body, method="POST",
+        headers={
+            "Authorization": _vapid_auth_header(endpoint),
+            "Content-Encoding": "aes128gcm",
+            "Content-Type": "application/octet-stream",
+            "TTL": str(PUSH_TTL),
+            "Urgency": "normal",
+            "Content-Length": str(len(body)),
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status
+    except urllib.error.HTTPError as exc:
+        return exc.code
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def notify_tree_owner(tree_id, count):
+    """새 한마디 저장 직후 백그라운드 스레드에서 호출 — 404/410 만료 구독 자동 삭제."""
+    try:
+        with PUSH_LOCK:
+            push = load_push()
+            subs = list(push["trees"].get(tree_id, []))
+        if not subs:
+            return
+        payload = {
+            "title": PUSH_TITLE,
+            "body": PUSH_BODY_FMT.format(count=count),
+            "url": PUSH_CLICK_BASE + tree_id,
+            "icon": PUSH_ICON_URL,
+            "tag": "welcome-2027-" + tree_id,
+        }
+        sent = 0
+        failed = 0
+        dead = []
+        for sub in subs:
+            status = _web_push_send(sub, payload)
+            if status in (200, 201, 202, 204):
+                sent += 1
+            elif status in (404, 410):
+                dead.append(sub.get("endpoint"))
+            else:
+                failed += 1
+        if dead:
+            with PUSH_LOCK:
+                push = load_push()
+                arr = push["trees"].get(tree_id, [])
+                kept = [s for s in arr if s.get("endpoint") not in dead]
+                if kept:
+                    push["trees"][tree_id] = kept
+                else:
+                    push["trees"].pop(tree_id, None)
+                try:
+                    save_push(push)
+                except OSError:
+                    pass
+        print(
+            f"[{now_iso()}] [push] tree={tree_id} count={count} sent={sent} failed={failed} removed={len(dead)}",
+            flush=True,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[{now_iso()}] [push] error tree={tree_id}: {exc}", flush=True)
+
+
+def validate_subscription(sub):
+    if not isinstance(sub, dict):
+        return None
+    endpoint = sub.get("endpoint")
+    keys = sub.get("keys")
+    if not isinstance(endpoint, str) or not isinstance(keys, dict):
+        return None
+    endpoint = endpoint.strip()
+    if not endpoint or len(endpoint) > 1024:
+        return None
+    parsed = urlsplit(endpoint)
+    if parsed.scheme != "https" or not parsed.netloc or len(parsed.netloc) > 255:
+        return None
+    p256dh = keys.get("p256dh")
+    auth = keys.get("auth")
+    try:
+        p256 = _b64url_decode(p256dh)
+        a = _b64url_decode(auth)
+    except ValueError:
+        return None
+    if len(p256) != 65 or p256[0] != 4:
+        return None
+    if len(a) != 16:
+        return None
+    return {"endpoint": endpoint, "keys": {"p256dh": p256dh.strip(), "auth": auth.strip()}}
 
 
 def prune_sessions(store):
@@ -410,7 +726,7 @@ def _login_clear(key):
 
 
 class XmasHandler(BaseHTTPRequestHandler):
-    server_version = "XmasTree/3.0"
+    server_version = "TimeCapsule/4.0"
     sys_version = ""
     protocol_version = "HTTP/1.0"
 
@@ -547,6 +863,98 @@ class XmasHandler(BaseHTTPRequestHandler):
             return False
         return hmac.compare_digest(token.encode("utf-8"), expected.encode("utf-8"))
 
+    # ----- web push endpoints -----
+
+    def handle_push_key(self):
+        keys = get_vapid_keys()
+        if keys is None:
+            self.send_error_json(503, "push_unavailable", "지금은 알림 기능을 사용할 수 없어요.")
+            return
+        self.send_json(200, {"ok": True, "publicKey": keys["public_b64"], "enabled": True})
+
+    def _push_owner_tree(self, data, token):
+        """세션 토큰으로 캡슐 주인을 확인한다. (tree_id, None) 또는 (None, err) 반환."""
+        if not token:
+            return None, (401, "unauthorized", "로그인이 필요해요.")
+        tree_id = data.get("tree_id") if isinstance(data, dict) else None
+        tid = tree_id.strip().lower() if isinstance(tree_id, str) else ""
+        if not TREE_ID_RE.match(tid):
+            return None, (404, "tree_not_found", "타임캡슐을 찾을 수 없어요.")
+        with LOCK:
+            store = load_store()
+            uname = session_user(store, token)
+            user = store["users"].get(uname) if uname else None
+            tree = store["trees"].get(tid)
+        if not uname or not isinstance(user, dict):
+            return None, (401, "unauthorized", "로그인이 필요해요.")
+        if tree is None:
+            return None, (404, "tree_not_found", "타임캡슐을 찾을 수 없어요.")
+        if user.get("tree_id") != tid or tree.get("owner") != uname:
+            return None, (403, "forbidden", "이 타임캡슐의 주인만 알림을 켤 수 있어요.")
+        return tid, None
+
+    def handle_push_subscribe(self, data):
+        token = self.bearer()
+        sub_raw = data.get("subscription") if isinstance(data.get("subscription"), dict) else data
+        sub = validate_subscription(sub_raw)
+        if sub is None:
+            self.send_error_json(400, "bad_subscription", "알림 구독 정보가 올바르지 않아요.")
+            return
+        tid, err = self._push_owner_tree(data, token)
+        if err:
+            self.send_error_json(err[0], err[1], err[2])
+            return
+        entry = {
+            "endpoint": sub["endpoint"],
+            "keys": sub["keys"],
+            "ua": clean_single_line(str(self.headers.get("User-Agent") or ""))[:200],
+            "created_at": now_iso(),
+        }
+        with PUSH_LOCK:
+            push = load_push()
+            arr = [s for s in push["trees"].get(tid, []) if s.get("endpoint") != sub["endpoint"]]
+            while len(arr) >= MAX_PUSH_SUBS_PER_TREE:
+                arr.pop(0)
+            arr.append(entry)
+            push["trees"][tid] = arr
+            try:
+                save_push(push)
+            except OSError:
+                self.send_error_json(500, "save_failed", "알림 설정을 저장하지 못했어요.")
+                return
+            count = len(arr)
+        self.send_json(200, {"ok": True, "count": count})
+
+    def handle_push_unsubscribe(self):
+        token = self.bearer()
+        data, err = self.read_json_body()
+        if err:
+            self.send_error_json(err[0], err[1], err[2])
+            return
+        endpoint = data.get("endpoint")
+        endpoint = endpoint.strip() if isinstance(endpoint, str) else ""
+        if not endpoint or len(endpoint) > 1024:
+            self.send_error_json(400, "bad_request", "구독 주소가 필요해요.")
+            return
+        tid, err = self._push_owner_tree(data, token)
+        if err:
+            self.send_error_json(err[0], err[1], err[2])
+            return
+        with PUSH_LOCK:
+            push = load_push()
+            arr = push["trees"].get(tid, [])
+            kept = [s for s in arr if s.get("endpoint") != endpoint]
+            if kept:
+                push["trees"][tid] = kept
+            else:
+                push["trees"].pop(tid, None)
+            try:
+                save_push(push)
+            except OSError:
+                pass
+            count = len(kept)
+        self.send_json(200, {"ok": True, "count": count})
+
     # ----- verbs -----
 
     def do_OPTIONS(self):
@@ -586,7 +994,14 @@ class XmasHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/healthz":
-            self.send_json(200, {"ok": True, "service": "xmas", "time": now_iso()})
+            self.send_json(
+                200,
+                {"ok": True, "service": "xmas", "time": now_iso(), "unlock_at": UNLOCK_AT_ISO},
+            )
+            return
+
+        if path == "/api/xmas/push/key":
+            self.handle_push_key()
             return
 
         if path == "/api/xmas":
@@ -598,11 +1013,11 @@ class XmasHandler(BaseHTTPRequestHandler):
                     tree_id = vals[0].strip().lower()
                     break
             if not tree_id:
-                # 공용 트리 없음 — 개인 트리 전용 모드
+                # 공용 타임캡슐 없음 — 개인 타임캡슐 전용 모드
                 self.send_json(200, {"ok": True, "mode": "personal_only"})
                 return
             if not TREE_ID_RE.match(tree_id):
-                self.send_error_json(404, "tree_not_found", "트리를 찾을 수 없어요.")
+                self.send_error_json(404, "tree_not_found", "타임캡슐을 찾을 수 없어요.")
                 return
 
             token = self.bearer()
@@ -612,7 +1027,7 @@ class XmasHandler(BaseHTTPRequestHandler):
                 user = "" if admin else session_user(store, token)
                 payload = build_get_payload(store, tree_id, now_kst(), user=user, admin=admin)
             if payload is None:
-                self.send_error_json(404, "tree_not_found", "트리를 찾을 수 없어요.")
+                self.send_error_json(404, "tree_not_found", "타임캡슐을 찾을 수 없어요.")
                 return
             self.send_json(200, payload)
             return
@@ -675,11 +1090,11 @@ class XmasHandler(BaseHTTPRequestHandler):
             )
             return
         if not title:
-            self.send_error_json(400, "title_required", "트리 이름을 적어 주세요.")
+            self.send_error_json(400, "title_required", "타임캡슐 이름을 적어 주세요.")
             return
         if len(title) > TREE_TITLE_MAX:
             self.send_error_json(
-                400, "title_too_long", f"트리 이름은 {TREE_TITLE_MAX}자 이하로 써 주세요."
+                400, "title_too_long", f"타임캡슐 이름은 {TREE_TITLE_MAX}자 이하로 써 주세요."
             )
             return
         if len(greeting) > GREETING_MAX:
@@ -710,7 +1125,7 @@ class XmasHandler(BaseHTTPRequestHandler):
                 self.send_error_json(
                     409,
                     "capacity_full",
-                    "지금은 새 트리를 만들 수 없어요. 잠시 후 다시 시도해 주세요.",
+                    "지금은 새 타임캡슐을 만들 수 없어요. 잠시 후 다시 시도해 주세요.",
                 )
                 return
 
@@ -834,11 +1249,11 @@ class XmasHandler(BaseHTTPRequestHandler):
         color = data.get("color")
         tree_id = data.get("tree_id")
         if not isinstance(tree_id, str) or not tree_id.strip():
-            self.send_error_json(404, "tree_required", "트리 주소가 필요해요.")
+            self.send_error_json(404, "tree_required", "타임캡슐 주소가 필요해요.")
             return
         tree_id = tree_id.strip().lower()
         if not TREE_ID_RE.match(tree_id):
-            self.send_error_json(404, "tree_not_found", "트리를 찾을 수 없어요.")
+            self.send_error_json(404, "tree_not_found", "타임캡슐을 찾을 수 없어요.")
             return
 
         if not author:
@@ -849,15 +1264,15 @@ class XmasHandler(BaseHTTPRequestHandler):
             )
             return
         if not message:
-            self.send_error_json(400, "message_required", "진심 쪽지를 적어 주세요.")
+            self.send_error_json(400, "message_required", "한마디를 적어 주세요.")
             return
         if len(message) > MESSAGE_MAX:
             self.send_error_json(
-                400, "message_too_long", f"쪽지는 {MESSAGE_MAX}자 이하로 써 주세요."
+                400, "message_too_long", f"한마디는 {MESSAGE_MAX}자 이하로 써 주세요."
             )
             return
         if not isinstance(ornament, str) or ornament not in ORNAMENTS:
-            self.send_error_json(400, "bad_ornament", "허용되지 않은 장식 모양이에요.")
+            self.send_error_json(400, "bad_ornament", "허용되지 않은 모양이에요.")
             return
         if not isinstance(color, str):
             self.send_error_json(400, "bad_color", "허용되지 않은 색상이에요.")
@@ -883,20 +1298,20 @@ class XmasHandler(BaseHTTPRequestHandler):
             store = load_store()
             tree = store["trees"].get(tree_id)
             if tree is None:
-                self.send_error_json(404, "tree_not_found", "트리를 찾을 수 없어요.")
+                self.send_error_json(404, "tree_not_found", "타임캡슐을 찾을 수 없어요.")
                 return
             if len(tree["items"]) >= MAX_TREE_ITEMS:
                 self.send_error_json(
                     409,
                     "tree_full",
-                    "이 트리에 장식이 가득 찼어요. 더 이상 달 수 없어요.",
+                    "이 타임캡슐에 한마디가 가득 찼어요. 더 이상 담을 수 없어요.",
                 )
                 return
             if total_ornaments(store) >= MAX_TOTAL_ITEMS:
                 self.send_error_json(
                     409,
                     "xmas_full",
-                    "전체 트리가 가득 찼어요. 더 이상 달 수 없어요.",
+                    "전체 타임캡슐이 가득 찼어요. 더 이상 담을 수 없어요.",
                 )
                 return
             item = {
@@ -915,8 +1330,15 @@ class XmasHandler(BaseHTTPRequestHandler):
                     500, "save_failed", "저장하지 못했어요. 잠시 후 다시 시도해 주세요."
                 )
                 return
+            count_after = len(tree["items"])
 
         self.send_json(201, {"ok": True, "item": public_item(item, False)})
+        try:
+            threading.Thread(
+                target=notify_tree_owner, args=(tree_id, count_after), daemon=True
+            ).start()
+        except Exception:  # noqa: BLE001
+            pass
 
     def handle_feedback(self, data):
         message = clean_message(data.get("message"))
@@ -990,6 +1412,7 @@ class XmasHandler(BaseHTTPRequestHandler):
             "/api/xmas/auth/register",
             "/api/xmas/auth/login",
             "/api/xmas/feedback",
+            "/api/xmas/push/subscribe",
         ):
             self.send_error_json(404, "not_found", "not found")
             return
@@ -1005,6 +1428,8 @@ class XmasHandler(BaseHTTPRequestHandler):
             self.handle_register(data)
         elif path == "/api/xmas/auth/login":
             self.handle_login(data)
+        elif path == "/api/xmas/push/subscribe":
+            self.handle_push_subscribe(data)
         else:
             self.handle_feedback(data)
 
@@ -1013,6 +1438,10 @@ class XmasHandler(BaseHTTPRequestHandler):
     def do_DELETE(self):
         path = self.path_only()
         token = self.bearer()
+
+        if path == "/api/xmas/push/subscribe":
+            self.handle_push_unsubscribe()
+            return
 
         if path.startswith("/api/xmas/trees/"):
             if not token:
@@ -1023,13 +1452,13 @@ class XmasHandler(BaseHTTPRequestHandler):
                 return
             tree_id = path[len("/api/xmas/trees/"):]
             if not TREE_ID_RE.match(tree_id):
-                self.send_error_json(400, "bad_id", "잘못된 트리 id예요.")
+                self.send_error_json(400, "bad_id", "잘못된 타임캡슐 id예요.")
                 return
             with LOCK:
                 store = load_store()
                 tree = store["trees"].get(tree_id)
                 if tree is None:
-                    self.send_error_json(404, "not_found", "해당 트리를 찾을 수 없어요.")
+                    self.send_error_json(404, "not_found", "해당 타임캡슐을 찾을 수 없어요.")
                     return
                 owner = tree.get("owner", "")
                 del store["trees"][tree_id]
@@ -1046,6 +1475,7 @@ class XmasHandler(BaseHTTPRequestHandler):
                     self.send_error_json(500, "save_failed", "삭제하지 못했어요.")
                     return
                 trees_left = len(store["trees"])
+            remove_push_for_tree(tree_id)
             self.send_json(200, {"ok": True, "deleted_tree": tree_id, "trees": trees_left})
             return
 
@@ -1082,10 +1512,10 @@ class XmasHandler(BaseHTTPRequestHandler):
                 if found_item is not None:
                     break
             if found_item is None:
-                self.send_error_json(404, "not_found", "해당 장식을 찾을 수 없어요.")
+                self.send_error_json(404, "not_found", "해당 한마디를 찾을 수 없어요.")
                 return
             if not admin and found_tree.get("owner") != user:
-                self.send_error_json(403, "forbidden", "이 덕담을 삭제할 권한이 없어요.")
+                self.send_error_json(403, "forbidden", "이 한마디를 삭제할 권한이 없어요.")
                 return
 
             remaining = [it for it in found_tree["items"] if it.get("id") != item_id]
@@ -1125,8 +1555,22 @@ def main():
                 save_feedback([])
             except OSError as exc:
                 print(f"  [warn] 피드백 파일 생성 실패: {exc}", flush=True)
+    with PUSH_LOCK:
+        if not PUSH_FILE.exists():
+            try:
+                save_push({"trees": {}})
+            except OSError as exc:
+                print(f"  [warn] 푸시 구독 파일 생성 실패: {exc}", flush=True)
+    try:
+        keys = get_vapid_keys()
+        if keys is None:
+            print("  [warn] Web Push 비활성: cryptography 없음", flush=True)
+        else:
+            print(f"  push  : VAPID ready ({keys['public_b64'][:12]}…)", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] VAPID 초기화 실패: {exc}", flush=True)
     server = XmasHTTPServer((HOST, PORT), XmasHandler)
-    print(f"xmas server listening on http://{HOST}:{PORT}", flush=True)
+    print(f"welcome-2027 server listening on http://{HOST}:{PORT}", flush=True)
     print(f"  index : {INDEX_FILE}", flush=True)
     print(f"  data  : {DATA_FILE}", flush=True)
     print(f"  unlock: {UNLOCK_AT_ISO}", flush=True)
