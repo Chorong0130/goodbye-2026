@@ -28,7 +28,7 @@
 ## 📁 저장소 구조
 
 ```
-daejin-2027/
+goodbye-2026/
 ├── frontend/
 │   ├── index.html              # 단일 파일 프론트엔드 (HTML/CSS/JS + PWA·Web Push UI)
 │   ├── manifest.json           # PWA 매니페스트 (name: 굿바이 2026 · 웰컴 2027)
